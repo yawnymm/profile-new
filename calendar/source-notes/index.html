@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>期末作業-貓咪主題月曆</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="436e5f94-5dce-8038-abd6-de82f36ae162" class="page sans"><header><h1 class="page-title" dir="auto">期末作業-貓咪主題月曆</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody></tbody></table></header><div class="page-body"><h1 id="436e5f94-5dce-80d4-8706-eaf9a60e71f9" class="" dir="auto">2027 月曆｜設計規範與頁面細節整理</h1><p id="436e5f94-5dce-80e8-bccb-e16b6752de43" class="" dir="auto"><a href="https://chatgpt.com/share/6b1f9826-1568-83ee-a1dc-58e80d09abde">封面GPT對話連結</a></p><h2 id="436e5f94-5dce-800c-b2fc-fa5f7475a214" class="" dir="auto">一、視覺傳達設計核心概念</h2><h3 id="436e5f94-5dce-80e8-a29e-cbcb61175afa" class="" dir="auto">1. 風格定調與視覺隱喻（Visual Metaphor）</h3><ul id="436e5f94-5dce-8028-bf02-d27d9b93acad" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題結合</strong>：將「A5 活頁檔案夾」結合平成時代經典文具 <strong>「プロフィール帳（個人資料活頁簿）」</strong> 與 <strong>「2000 年代復古網頁瀏覽器／Windows 98 視窗」</strong>，賦予月曆收藏與檔案歸檔的敘事感。</li></ul><ul id="436e5f94-5dce-803e-8849-e819167a382c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>數位復古框架 × 類比拼貼</strong>：<ul id="436e5f94-5dce-80a0-8986-c0e66301e997" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>古早數位 UI</strong>：視窗標題列（含 <code>—</code>、<code>□</code>、<code>×</code> 按鈕）、網址列、像素游標、Loading 進度條與系統彈出視窗（Alert Box）。</li></ul><ul id="436e5f94-5dce-804b-be52-d338c7dea809" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>平成拼貼層次</strong>：真實貓咪相片加上白色粗描邊（Die-cut 貼紙感）、像素星星、貓掌印與迷你光碟（CD-ROM）點綴，避免過度堆疊雜亂的紙膠帶、重複鼠標或條碼。</li></ul></li></ul><h3 id="436e5f94-5dce-80a9-8e6d-ea17388b60b7" class="" dir="auto">2. 色彩計畫與圖地關係（Figure-Ground）</h3><ul id="436e5f94-5dce-804d-9af1-e07f06edb79a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>統一中求變化（Unity &amp; Variety）</strong>：13 頁共用同一套視窗骨架與像素字體階層，各月依代表貓咪提取專屬高明度粉彩與強調色票（如橘貓配奶油橘、俄羅斯藍貓配霧霾藍與銀灰）。</li></ul><ul id="436e5f94-5dce-80eb-ace2-ea10ea0abd46" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>可讀性與層次</strong>：視窗框線採用深色實線搭配硬邊陰影；月曆格與資料卡文字區鋪設純白或極淺底色，確保手寫與閱讀清晰。</li></ul><h3 id="436e5f94-5dce-80cd-bf10-fd1b4fb2c631" class="" dir="auto">3. 物理裝訂與版面比例規範</h3><ul id="436e5f94-5dce-8006-8778-c04fd663ed1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>A5 尺寸與鏡像留白（Mirror Margin）</strong>：<ul id="436e5f94-5dce-80df-b036-d3b43ab837a4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">正面左側、反面右側預留六孔活頁裝訂安全區（約 <code>1.8–2.2 cm</code>），並印上垂直檔案編號（如 <code>FILE NO. 2027-01</code>），將留白轉化為設計語彙。</li></ul><ul id="436e5f94-5dce-8021-88ed-fe06eb989926" class="bulleted-list" dir="auto"><li style="list-style-type:circle">正反面整版尺寸一致，維持 A5 滿版比例，不留多餘的上下大白邊。</li></ul></li></ul><ul id="436e5f94-5dce-807d-b357-c48859dc90b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面「3：7 黃金分工」</strong>：<ul id="436e5f94-5dce-804e-8213-c8ca7cdb4e56" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>上方 30%（視覺焦點）</strong>：橫向瀏覽器視窗，左側放置大尺寸、具動態感的真實貓咪白邊貼紙，右側放大像素月份數字與英文月份名稱。</li></ul><ul id="436e5f94-5dce-80f5-b120-f5df4c6b129d" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>下方 70%（機能書寫）</strong>：<code>2027 CALENDAR</code> 記事本視窗，採用格子狀排版，保留充足空白方便手寫記事。</li></ul></li></ul><h2 id="436e5f94-5dce-80f1-b3bb-e8a7e5e7b8c8" class="" dir="auto">二、字體系統與 Canva 後製留白規範</h2><p id="436e5f94-5dce-80aa-aae8-e67b2b2cbe1b" class="" dir="auto">為了方便後續在 <strong>Canva</strong> 自行進行中文字體與節日名稱的精細排版，定案規範如下：</p><ol type="1" id="436e5f94-5dce-802d-b7c9-e68a8d3423ac" class="numbered-list" start="1" dir="auto"><li><strong>中文字留白處理</strong>：封面及 1～12 月正反面的所有中文字（包含封面標題、月曆節日文字、背面貓咪品種中文名、基本資料欄位與冷知識內文）<strong>一律留白處理</strong>，不以英文取代，保留乾淨底色供 Canva 疊字。</li></ol><ol type="1" id="436e5f94-5dce-80ca-b7a9-d84928c46b3c" class="numbered-list" start="2" dir="auto"><li><strong>字體風格設定</strong>：<ul id="436e5f94-5dce-8004-bde0-ecb104e33084" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>封面中文字（Canva 製作）</strong>：選用帶有貓咪輕盈感的造型字體（可於筆畫融入貓耳、貓尾元素）。</li></ul><ul id="436e5f94-5dce-80db-b9b7-ea11ba3e9e55" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>數字與英文字母</strong>：全本統一採用<strong>像素風格字體（Pixel Font）</strong>，維持一致的復古數位感。</li></ul></li></ol><h2 id="436e5f94-5dce-80b6-9ba5-d8e6a98cd81e" class="" dir="auto">三、節日標記與圖示階層（Iconography）</h2><p id="436e5f94-5dce-80f4-808a-c64d30f94730" class="" dir="auto"><a href="https://chatgpt.com/share/6b1f9845-092c-83ec-a20c-b3a6b2ac32c0">節日相關對話連結</a></p><p id="436e5f94-5dce-8004-9eb9-cc714b2e0ee4" class="" dir="auto">正面月曆格採用統一的方格排版與一致的數字大小，透過顏色與小圖示區分節日性質，且不佔滿整個日期格：</p><ul id="436e5f94-5dce-805f-a298-fb21fbcd1d3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>台灣國定假日與週六日例假日</strong>：日期數字一律標示為<strong>紅色</strong>。</li></ul><ul id="436e5f94-5dce-80b1-926a-e956d0c0d601" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>特殊節日貓咪印記</strong>：凡遇國定假日、國際貓咪／動物節日或西洋節日，在<strong>日期數字右側</strong>加上迷你的<strong>貓耳</strong>或<strong>貓爪印</strong>小圖示作為視覺提示，下方空間留白供 Canva 填入節日名稱。</li></ul><h2 id="436e5f94-5dce-800e-a588-c47b424e1b90" class="" dir="auto">四、關於貓咪的知識點</h2><p id="436e5f94-5dce-8080-a5a1-f9fe1f938ed9" class="" dir="auto"><a href="https://chatgpt.com/share/6b1f97f1-bf7c-83ee-bba3-aa2ff68ed3f5">貓咪相關GPT對話連結</a></p><table id="436e5f94-5dce-8034-b213-d6d96fa70910" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="436e5f94-5dce-80bc-861a-cad821d88dd6" dir="ltr"><th id="\Po@" class="simple-table-header-color simple-table-header">月份</th><th id="EHXG" class="simple-table-header-color simple-table-header">貓咪品種／主題</th><th id="NTUb" class="simple-table-header-color simple-table-header">冷知識</th></tr></thead><tbody><tr id="436e5f94-5dce-804b-b608-f97f01bdd05f" dir="ltr"><td id="\Po@" class="">1 月</td><td id="EHXG" class="">三花貓</td><td id="NTUb" class="">貓咪的鬍鬚是雷達</td></tr><tr id="436e5f94-5dce-8062-9e58-d7d2ab0502ab" dir="ltr"><td id="\Po@" class="">2 月</td><td id="EHXG" class="">橘貓</td><td id="NTUb" class="">貓咪是睡眠大師</td></tr><tr id="436e5f94-5dce-8009-bb0a-e82991ebf71e" dir="ltr"><td id="\Po@" class="">3 月</td><td id="EHXG" class="">英國短毛貓</td><td id="NTUb" class="">貓咪的舌頭有倒刺</td></tr><tr id="436e5f94-5dce-80bd-a1f1-d91a113e2d45" dir="ltr"><td id="\Po@" class="">4 月</td><td id="EHXG" class="">乳牛貓</td><td id="NTUb" class="">貓咪真的會空中轉體</td></tr><tr id="436e5f94-5dce-807c-8aeb-ed2eb997420a" dir="ltr"><td id="\Po@" class="">5 月</td><td id="EHXG" class="">狸花貓</td><td id="NTUb" class="">貓咪真的有九條命嗎？</td></tr><tr id="436e5f94-5dce-8098-99c8-c57be19a41fb" dir="ltr"><td id="\Po@" class="">6 月</td><td id="EHXG" class="">暹羅貓</td><td id="NTUb" class="">貓咪通常有 18 根腳趾</td></tr><tr id="436e5f94-5dce-808c-916b-f30949c912da" dir="ltr"><td id="\Po@" class="">7 月</td><td id="EHXG" class="">布偶貓</td><td id="NTUb" class="">貓咪的耳朵超級靈敏</td></tr><tr id="436e5f94-5dce-80de-b985-cec5f575b06c" dir="ltr"><td id="\Po@" class="">8 月</td><td id="EHXG" class="">米克斯貓</td><td id="NTUb" class="">貓咪的肉球也會流汗</td></tr><tr id="436e5f94-5dce-8089-8a28-e2769c5efcc5" dir="ltr"><td id="\Po@" class="">9 月</td><td id="EHXG" class="">波斯貓</td><td id="NTUb" class="">呼嚕聲不一定代表開心</td></tr><tr id="436e5f94-5dce-8032-9efd-db79fc1c0766" dir="ltr"><td id="\Po@" class="">10 月</td><td id="EHXG" class="">黑貓</td><td id="NTUb" class="">貓咪喝水其實很有技巧</td></tr><tr id="436e5f94-5dce-8064-b056-c1852d36b3f5" dir="ltr"><td id="\Po@" class="">11 月</td><td id="EHXG" class="">俄羅斯藍貓</td><td id="NTUb" class="">貓咪的眼睛會發光</td></tr><tr id="436e5f94-5dce-8059-9528-e3e63181ddae" dir="ltr"><td id="\Po@" class="">12 月</td><td id="EHXG" class="">緬因貓</td><td id="NTUb" class="">貓咪會用臉頰蓋章</td></tr></tbody></table><h1 id="436e5f94-5dce-80e7-bd79-cd020d113bef" class="" dir="auto">2027 貓咪主題月曆設計規劃</h1><h2 id="436e5f94-5dce-8077-a2fb-cfebd9a2186e" class="" dir="auto">一、設計主題</h2><p id="436e5f94-5dce-806b-9863-e4ae0d382a1f" class="" dir="auto"><strong>2027 CAT ARCHIVE｜喵星人收藏檔案</strong></p><p id="436e5f94-5dce-8075-9716-c07acd0fb1ff" class="" dir="auto">以「收藏 12 隻不同貓咪的年度資料庫」作為核心概念，將整本月曆的封面設計成一本充滿復古電腦介面、日系平成 Y2K 元素與貓咪貼紙的收藏手帳。</p><p id="436e5f94-5dce-804b-85da-f7de2bdeb221" class="" dir="auto">希望呈現出像是打開一台古早電腦，進入一個專門收藏貓咪照片與資料的資料庫的感覺。</p><h3 id="436e5f94-5dce-8074-a85f-c2c6c8caacb4" class="" dir="auto">核心風格</h3><ul id="436e5f94-5dce-80ad-8115-e9a1bdd26f6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日系平成風格（Heisei Retro）</li></ul><ul id="436e5f94-5dce-8098-9c9c-f23faa653636" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Y2K 千禧年復古風</li></ul><ul id="436e5f94-5dce-8059-9459-f9fc06cfdaa8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可愛拼貼風（Scrapbook Collage）</li></ul><ul id="436e5f94-5dce-8001-8b89-f2db42501ec4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古電腦介面（Retro Computer UI）</li></ul><ul id="436e5f94-5dce-8093-9833-c30be61b4810" class="bulleted-list" dir="auto"><li style="list-style-type:disc">像素藝術（Pixel Art）</li></ul><ul id="436e5f94-5dce-8080-83c6-cc1404296cbb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">貓咪貼紙與拍貼風格（Cat Stickers / Photo Booth）</li></ul><p id="436e5f94-5dce-80a1-ad58-fdb216d8a29f" class="" dir="auto">整體視覺以可愛、活潑、懷舊、收藏感為主，不希望過度科技化或呈現太冰冷的電腦介面。</p><hr id="436e5f94-5dce-8034-ab1f-dab7bb5386b5" dir="auto"/><h2 id="436e5f94-5dce-80db-86fb-c36dbd9f8c99" class="" dir="auto">二、基本規格</h2><table id="436e5f94-5dce-8001-9548-f3fbb620ad87" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="436e5f94-5dce-80bd-817d-d28234e26dc2" dir="ltr"><th id="gwhx" class="simple-table-header-color simple-table-header">項目</th><th id="&gt;GgR" class="simple-table-header-color simple-table-header">規格</th></tr></thead><tbody><tr id="436e5f94-5dce-8000-b380-ea0cb282b648" dir="ltr"><td id="gwhx" class="">成品尺寸</td><td id="&gt;GgR" class="">A5 直式</td></tr><tr id="436e5f94-5dce-808b-9a5b-c412d2c58382" dir="ltr"><td id="gwhx" class="">尺寸大小</td><td id="&gt;GgR" class="">148 × 210 mm</td></tr><tr id="436e5f94-5dce-80a8-aff5-ecb2bfd78e61" dir="ltr"><td id="gwhx" class="">設計形式</td><td id="&gt;GgR" class="">單面封面</td></tr><tr id="436e5f94-5dce-80b9-94dd-da701c54ab0d" dir="ltr"><td id="gwhx" class="">背面</td><td id="&gt;GgR" class="">留白</td></tr><tr id="436e5f94-5dce-8039-87b3-c6a66ba66dea" dir="ltr"><td id="gwhx" class="">主題</td><td id="&gt;GgR" class="">2027 CAT ARCHIVE</td></tr><tr id="436e5f94-5dce-8088-83fe-ec79445e3194" dir="ltr"><td id="gwhx" class="">主要視覺</td><td id="&gt;GgR" class="">多隻真實貓咪照片拼貼</td></tr><tr id="436e5f94-5dce-8087-85c9-d757a81b623f" dir="ltr"><td id="gwhx" class="">輔助風格</td><td id="&gt;GgR" class="">Y2K 電腦介面、像素裝飾、復古手帳</td></tr></tbody></table><hr id="436e5f94-5dce-80b2-b793-ead472ce3f99" dir="auto"/><h2 id="436e5f94-5dce-80f4-990f-c8ffbaf430e5" class="" dir="auto">三、封面主要視覺元素</h2><h3 id="436e5f94-5dce-808e-9ca5-e17963420e1f" class="" dir="auto">1. 復古電腦瀏覽器外框</h3><p id="436e5f94-5dce-8089-9536-f6ff79f929fe" class="" dir="auto">以古早電腦的網頁瀏覽器視窗作為封面的主要框架。</p><p id="436e5f94-5dce-8098-a386-ec9737587022" class="" dir="auto">設計方向：</p><ul id="436e5f94-5dce-80df-b62e-cd6ed9e6360b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用復古 Windows 或早期網頁視窗的外觀。</li></ul><ul id="436e5f94-5dce-8053-8e01-eef35175b176" class="bulleted-list" dir="auto"><li style="list-style-type:disc">上方設置標題列與視窗控制按鈕。</li></ul><ul id="436e5f94-5dce-8030-a1fb-da1676792011" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以使用立體邊框、像素線條與陰影。</li></ul><ul id="436e5f94-5dce-8080-a8d9-f44e7f20de9b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓整個封面看起來像一個正在開啟的 CAT ARCHIVE 資料庫。</li></ul><h3 id="436e5f94-5dce-8033-9fa1-f08a0c801ed3" class="" dir="auto">2. Y2K 拍貼框</h3><p id="436e5f94-5dce-8045-9924-c9465ebb40ff" class="" dir="auto">在瀏覽器視窗內加入類似日系拍貼機的相片拼貼設計。</p><p id="436e5f94-5dce-807c-85ac-f90ea5a67a0b" class="" dir="auto">設計方向：</p><ul id="436e5f94-5dce-80d5-97bf-e8f7fd163df7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多張貓咪照片以不同大小排列。</li></ul><ul id="436e5f94-5dce-80d0-a6cd-f28390c84476" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以使用傾斜、重疊、錯落的方式呈現。</li></ul><ul id="436e5f94-5dce-8019-9411-e9a537edb3a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">照片可以有拍貼框、貼紙邊框或小型裝飾。</li></ul><ul id="436e5f94-5dce-80f4-853e-f46b8ead8a69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不要排列得過於整齊，保留手帳拼貼的隨性感。</li></ul><h3 id="436e5f94-5dce-8046-a117-ed1e0ee0f50c" class="" dir="auto">3. 貓咪照片拼貼</h3><p id="436e5f94-5dce-8006-8379-fe37b4500a24" class="" dir="auto">封面最重要的主視覺。</p><p id="436e5f94-5dce-800c-a2c2-c862fa100d93" class="" dir="auto">使用 12 種不同貓咪的真實照片，呈現年度貓咪收藏的概念。</p><p id="436e5f94-5dce-80de-a53b-c7938b3a805e" class="" dir="auto">12 種貓咪：</p><ol type="1" id="436e5f94-5dce-80c4-adf7-f1f43ff4f580" class="numbered-list" start="1" dir="auto"><li>三花貓</li></ol><ol type="1" id="436e5f94-5dce-807a-a980-d9f5435e5407" class="numbered-list" start="2" dir="auto"><li>橘貓</li></ol><ol type="1" id="436e5f94-5dce-800f-8b73-c3429ee4f878" class="numbered-list" start="3" dir="auto"><li>英國短毛貓</li></ol><ol type="1" id="436e5f94-5dce-802c-9678-f170f7d20db8" class="numbered-list" start="4" dir="auto"><li>乳牛貓／賓士貓</li></ol><ol type="1" id="436e5f94-5dce-80bc-bb30-e4de590e6ab0" class="numbered-list" start="5" dir="auto"><li>狸花貓／虎斑貓</li></ol><ol type="1" id="436e5f94-5dce-801d-bb64-ea1936dbc4ed" class="numbered-list" start="6" dir="auto"><li>暹羅貓</li></ol><ol type="1" id="436e5f94-5dce-80d2-bc40-d41a9c90503a" class="numbered-list" start="7" dir="auto"><li>布偶貓</li></ol><ol type="1" id="436e5f94-5dce-80df-a7a5-c8876cec5695" class="numbered-list" start="8" dir="auto"><li>米克斯貓</li></ol><ol type="1" id="436e5f94-5dce-8052-9a8b-e3a06bc600c9" class="numbered-list" start="9" dir="auto"><li>波斯貓</li></ol><ol type="1" id="436e5f94-5dce-8097-a85e-f671d223da52" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li>黑貓</li></ol><ol type="1" id="436e5f94-5dce-8013-83cb-c1a18df9c38b" class="numbered-list numbered-list-digits-2" start="11" dir="auto"><li>俄羅斯藍貓</li></ol><ol type="1" id="436e5f94-5dce-801b-8b0d-c9ad8ee1e942" class="numbered-list numbered-list-digits-2" start="12" dir="auto"><li>緬因貓</li></ol><p id="436e5f94-5dce-807d-92a6-e818aa337937" class="" dir="auto">設計要求：</p><ul id="436e5f94-5dce-80ec-950a-e626e86fd564" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每隻貓咪都要有自己的視覺空間。</li></ul><ul id="436e5f94-5dce-8096-9044-d3f34abee25b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以使用不同大小的照片，製造主次層次。</li></ul><ul id="436e5f94-5dce-808b-a14f-ec989fdf1c8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">盡量呈現不同毛色與外觀特色。</li></ul><ul id="436e5f94-5dce-801e-8b68-f83fb3d9b6a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配貼紙感的外框，但不要讓裝飾遮住貓咪的臉部。</li></ul><ul id="436e5f94-5dce-805c-9e41-e789fd2e4ee3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">12 隻貓咪應該能夠辨識，不要過度重疊。</li></ul><h3 id="436e5f94-5dce-8040-ab88-e886625e7f5c" class="" dir="auto">4. 像素進度條</h3><p id="436e5f94-5dce-80fe-af65-d5e57df4ae42" class="" dir="auto">在封面底部增加一條復古電腦風格的像素進度條。</p><p id="436e5f94-5dce-80f3-8a02-d175d1d79380" class="" dir="auto">文字建議：</p><p id="436e5f94-5dce-80c7-984c-fd888365c657" class="" dir="auto"><code>12/12 FILES COLLECTED!</code></p><p id="436e5f94-5dce-807a-b359-cbc09da7fcf2" class="" dir="auto">代表已經完成 12 隻貓咪的年度收藏。</p><p id="436e5f94-5dce-80f4-8e72-c7f55aac9782" class="" dir="auto">可以使用：</p><ul id="436e5f94-5dce-8058-9df7-ff53aa751229" class="bulleted-list" dir="auto"><li style="list-style-type:disc">像素方塊進度條</li></ul><ul id="436e5f94-5dce-80df-86c7-dedcca9edfbd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粉紅與粉藍色交錯</li></ul><ul id="436e5f94-5dce-804b-b472-e07de551c7c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">小型肉球或星星作為進度裝飾</li></ul><hr id="436e5f94-5dce-800a-9a02-e8e4776e5f4e" dir="auto"/><h2 id="436e5f94-5dce-8081-9f0f-dd16e027fc83" class="" dir="auto">四、文字與標題設計</h2><h3 id="436e5f94-5dce-80fe-954f-e411716475ba" class="" dir="auto">主要標題</h3><p id="436e5f94-5dce-804e-8d87-eeae5a2d3809" class="" dir="auto"><strong>2027 CAT ARCHIVE</strong></p><p id="436e5f94-5dce-80ca-9ff7-e88babe1413d" class="" dir="auto">作為封面最主要的標題，使用像素風格英文字體。</p><h3 id="436e5f94-5dce-8018-b30e-d2a9445e287c" class="" dir="auto">中文副標題</h3><p id="436e5f94-5dce-80a1-885f-c94c54e1307b" class="" dir="auto"><strong>喵星人收藏檔案</strong></p><p id="436e5f94-5dce-80ae-8398-fac3e1ba5373" class="" dir="auto">中文字可以加入貓耳、貓尾巴等線條設計，讓文字更有貓咪特色。</p><h3 id="436e5f94-5dce-802a-af77-e53146172399" class="" dir="auto">其他輔助文字</h3><p id="436e5f94-5dce-806c-975a-eaa32a298b02" class="" dir="auto">可以使用以下文字作為裝飾：</p><ul id="436e5f94-5dce-8007-9833-c8a393714afc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CAT DATABASE</li></ul><ul id="436e5f94-5dce-80e7-b962-d76060700654" class="bulleted-list" dir="auto"><li style="list-style-type:disc">12 CATS COLLECTION</li></ul><ul id="436e5f94-5dce-80ef-ba43-f965bbb7614c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">OPEN YOUR CAT FILES</li></ul><ul id="436e5f94-5dce-80f4-9e02-f1d86534cf22" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MEOW MEOW MEOW!</li></ul><ul id="436e5f94-5dce-8098-857b-f2287a1b9704" class="bulleted-list" dir="auto"><li style="list-style-type:disc">12/12 FILES COLLECTED!</li></ul><ul id="436e5f94-5dce-806f-89e4-e69562e64f87" class="bulleted-list" dir="auto"><li style="list-style-type:disc">EST. 2027</li></ul><p id="436e5f94-5dce-80e9-8562-e7a1f5e4ac98" class="" dir="auto">輔助文字不需要全部放入，依照版面空間選擇即可。</p><hr id="436e5f94-5dce-80b0-8880-e794d6a347b6" dir="auto"/><h2 id="436e5f94-5dce-80a5-90ff-c72093f5781d" class="" dir="auto">五、配色規劃</h2><p id="436e5f94-5dce-80f3-a4dd-d76b52224399" class="" dir="auto">封面以粉紅、粉藍、奶油白為主要色彩，營造平成時期的日系可愛感。</p><table id="436e5f94-5dce-802d-a3c6-df703a53c69c" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="436e5f94-5dce-8075-b477-db526c3607c0" dir="ltr"><th id="BGg&lt;" class="simple-table-header-color simple-table-header">色彩</th><th id="HyKl" class="simple-table-header-color simple-table-header">使用方式</th></tr></thead><tbody><tr id="436e5f94-5dce-80f7-bfa6-c1b35630bd0d" dir="ltr"><td id="BGg&lt;" class="">粉紅色</td><td id="HyKl" class="">主要裝飾、標題、貼紙</td></tr><tr id="436e5f94-5dce-8067-a1be-ee3b643b4ae0" dir="ltr"><td id="BGg&lt;" class="">粉藍色</td><td id="HyKl" class="">棋盤格、介面裝飾</td></tr><tr id="436e5f94-5dce-8086-8f3b-cd2100f6c35c" dir="ltr"><td id="BGg&lt;" class="">奶油白</td><td id="HyKl" class="">背景、瀏覽器視窗</td></tr><tr id="436e5f94-5dce-800c-a452-d49c48365f57" dir="ltr"><td id="BGg&lt;" class="">深莓紅</td><td id="HyKl" class="">重要文字與標題</td></tr><tr id="436e5f94-5dce-80a3-af4b-e065b93ebc8a" dir="ltr"><td id="BGg&lt;" class="">深咖啡</td><td id="HyKl" class="">文字、邊框</td></tr><tr id="436e5f94-5dce-8007-8144-ed6c2a3127e2" dir="ltr"><td id="BGg&lt;" class="">淺黃色</td><td id="HyKl" class="">星星、裝飾小物</td></tr></tbody></table><h3 id="436e5f94-5dce-8045-abac-c29cbe6c63f3" class="" dir="auto">背景設計</h3><ul id="436e5f94-5dce-80a1-96af-d1493ea695e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粉藍與粉紅棋盤格。</li></ul><ul id="436e5f94-5dce-80ea-860e-e5a274f49d60" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以搭配奶油白底色。</li></ul><ul id="436e5f94-5dce-80ca-bd2f-fc4233d69c42" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免整個背景過於複雜，必須保留標題與貓咪照片的辨識度。</li></ul><hr id="436e5f94-5dce-80fb-ac26-f204ee0ef5c9" dir="auto"/><h2 id="436e5f94-5dce-80d1-a15d-c345c3a5c0e5" class="" dir="auto">六、裝飾素材</h2><p id="436e5f94-5dce-80ad-a6fa-d0abd36ea7bf" class="" dir="auto">可以加入以下元素，增加 Y2K 與手帳拼貼感：</p><table id="436e5f94-5dce-8098-8509-d4958ee62966" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="436e5f94-5dce-80b2-8b2c-e164d1de9f0d" dir="ltr"><th id="mWtH" class="simple-table-header-color simple-table-header">元素</th><th id="tiQc" class="simple-table-header-color simple-table-header">設計用途</th></tr></thead><tbody><tr id="436e5f94-5dce-804a-8530-e83b240e0239" dir="ltr"><td id="mWtH" class="">光碟 CD</td><td id="tiQc" class="">千禧年科技復古感</td></tr><tr id="436e5f94-5dce-8063-80c7-dc91630b5baa" dir="ltr"><td id="mWtH" class="">像素星星</td><td id="tiQc" class="">增加可愛裝飾</td></tr><tr id="436e5f94-5dce-80ab-9264-c6f6322f2045" dir="ltr"><td id="mWtH" class="">貓掌印</td><td id="tiQc" class="">呼應貓咪主題</td></tr><tr id="436e5f94-5dce-80e6-abd9-fba271d4cf95" dir="ltr"><td id="mWtH" class="">貓咪貼紙</td><td id="tiQc" class="">增加拼貼層次</td></tr><tr id="436e5f94-5dce-80c0-b371-ebcf9001bdda" dir="ltr"><td id="mWtH" class="">像素愛心</td><td id="tiQc" class="">增加平成可愛風格</td></tr><tr id="436e5f94-5dce-8087-b91d-e09154ab9882" dir="ltr"><td id="mWtH" class="">復古資料夾</td><td id="tiQc" class="">呼應 CAT ARCHIVE 概念</td></tr><tr id="436e5f94-5dce-8074-b267-f5f2f39dd320" dir="ltr"><td id="mWtH" class="">小型視窗按鈕</td><td id="tiQc" class="">強化電腦介面感</td></tr></tbody></table><p id="436e5f94-5dce-805a-bf2b-db09920bc2fa" class="" dir="auto">注意：避免重複使用過多鼠標、條碼等元素，讓視覺焦點保持在貓咪與收藏主題上。</p><hr id="436e5f94-5dce-80fe-b394-fa1dcd402f31" dir="auto"/><h2 id="436e5f94-5dce-80a4-84d4-cd9c158bc678" class="" dir="auto">七、建議排版順序</h2><p id="436e5f94-5dce-800f-8487-cdb719847fdd" class="" dir="auto">整體可以按照以下閱讀順序安排：</p><ol type="1" id="436e5f94-5dce-80af-9b2b-ced10605a84e" class="numbered-list" start="1" dir="auto"><li><strong>最上方：</strong> CAT ARCHIVE 或 2027 標題。</li></ol><ol type="1" id="436e5f94-5dce-8022-b9cb-ff63dd2638f7" class="numbered-list" start="2" dir="auto"><li><strong>中間主要區域：</strong> 多隻貓咪的拍貼式照片拼貼。</li></ol><ol type="1" id="436e5f94-5dce-806e-8975-e366b186c6b4" class="numbered-list" start="3" dir="auto"><li><strong>周圍裝飾：</strong> 光碟、像素星星、貓掌印、愛心及小貼紙。</li></ol><ol type="1" id="436e5f94-5dce-8077-9ec9-fb978eca096c" class="numbered-list" start="4" dir="auto"><li><strong>下方：</strong> 12/12 FILES COLLECTED 像素進度條。</li></ol><ol type="1" id="436e5f94-5dce-80cf-841d-e3380496359a" class="numbered-list" start="5" dir="auto"><li><strong>背景：</strong> 粉藍粉紅棋盤格與復古瀏覽器視窗。</li></ol><p id="436e5f94-5dce-8004-9899-d1da24d50564" class="" dir="auto">排版不需要完全對稱，可以運用大小不一的照片、傾斜角度及重疊元素，營造手帳拼貼的自然感。</p><hr id="436e5f94-5dce-8075-b1f5-fb29f9df8d02" dir="auto"/><h2 id="436e5f94-5dce-80d4-8ee1-f06bc6b9ea99" class="" dir="auto">八、封面設計需要注意的事項</h2><ul id="436e5f94-5dce-8075-823b-dfa991193c3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">封面為 A5 直式，148 × 210 mm。</li></ul><ul id="436e5f94-5dce-8065-9b84-f2fbe7ac776c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">只有正面需要設計，背面留白。</li></ul><ul id="436e5f94-5dce-8037-a83d-d6db7e5cc290" class="bulleted-list" dir="auto"><li style="list-style-type:disc">12 隻貓咪都需要出現在封面。</li></ul><ul id="436e5f94-5dce-80f4-bf80-d657971e94cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">貓咪照片以真實照片貼紙感呈現，不要全部轉換成像素插畫。</li></ul><ul id="436e5f94-5dce-80cb-a714-fef2e1354dd4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">像素元素主要作為輔助裝飾。</li></ul><ul id="436e5f94-5dce-801b-86a0-dded35e19498" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留粉紅、粉藍、奶油白的平成 Y2K 氛圍。</li></ul><ul id="436e5f94-5dce-8087-8769-e24f0d25308d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古電腦介面作為外框，不要讓介面元素搶走貓咪主視覺。</li></ul><ul id="436e5f94-5dce-80ea-b133-e4cc1adc005d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題必須清楚，避免裝飾遮擋文字。</li></ul><ul id="436e5f94-5dce-80c7-8696-c01847b95f47" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留足夠的視覺留白，避免所有元素都擠在一起。</li></ul><hr id="436e5f94-5dce-800c-a3f7-f331981ec3ad" dir="auto"/><h2 id="436e5f94-5dce-809b-b378-dd339a1aaa3d" class="" dir="auto">九、封面核心概念總結</h2><p id="436e5f94-5dce-80c3-a601-d3461d5eb927" class="" dir="auto">這本月曆的封面不只是標示年份與主題，而是希望讓使用者一打開，就像進入一個收藏了 12 隻不同貓咪的復古電腦資料庫。</p><p id="436e5f94-5dce-80c8-9e14-c61c54a2fba4" class="" dir="auto">透過真實貓咪照片、日系拍貼風格、Y2K 復古介面、像素裝飾與手帳拼貼，將整本月曆塑造成一份具有收藏價值的 CAT ARCHIVE。</p><p id="436e5f94-5dce-80ab-af8f-e6340a91e4e9" class="" dir="auto"><strong>2027 CAT ARCHIVE — 12 CATS, 12 MONTHS, ONE YEAR OF MEOW.</strong></p><h2 id="436e5f94-5dce-80bb-9af8-f2657f022851" class="" dir="auto">十、全冊 13 頁（封面＋1～12 月）版面細節清單</h2><p id="436e5f94-5dce-8081-98b4-c16e96b8c4b7" class="" dir="auto"><a href="https://share.gemini.google/cA1IapZ8vGHJ">貓咪主題月曆內頁及設計gemini對話連結</a></p><h3 id="436e5f94-5dce-808f-8137-eea3d49dcec0" class="" dir="auto">第 2 張｜1 月・三花貓（雙面設計）</h3><ul id="436e5f94-5dce-80b4-b39e-d802f52d4edb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題色票</strong>：奶油粉橘 × 暖焦糖棕 × 牛奶白</li></ul><ul id="436e5f94-5dce-8077-82c1-d61b7921783d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面（左，3：7 比例）</strong>：<ul id="436e5f94-5dce-8031-bee0-c22317a27a0e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">左側六孔活頁裝訂邊與垂直像素編號 <code>FILE NO. 2027-01</code>。</li></ul><ul id="436e5f94-5dce-80b5-8563-f3bd15679d7f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">上方 <code>FILE_01.EXE</code> 視窗內貼上大尺寸躍動姿態三花貓真實相片貼紙，右側為放大像素字 <code>01 JANUARY</code>。</li></ul><ul id="436e5f94-5dce-802b-a87b-c81d4f4a597e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">下方月曆格以紅色像素數字標示週六日與 <code>01/01</code>（元旦），並於 <code>01/01</code>、<code>01/22</code>（回答貓咪問題日）日期右側加上貓耳／貓爪標記。</li></ul></li></ul><ul id="436e5f94-5dce-80b7-be7b-da7d9113542c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反面（右）</strong>：<ul id="436e5f94-5dce-8008-94f7-cdbe8bd642bd" class="bulleted-list" dir="auto"><li style="list-style-type:circle">右側鏡像活頁裝訂邊。</li></ul><ul id="436e5f94-5dce-804c-9e9e-e0875a1cf51c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">上半部檔案視窗 <code>FILE NO. 01</code> 與 <code>CALICO CAT</code>（中文品種名留白）、無貼紙白邊的正臉三花貓證件大頭貼、白／橘／黑三色毛色色票，右側保留基本資料欄位與像素肉球量表。</li></ul><ul id="436e5f94-5dce-802b-a653-d0f762fc8c87" class="bulleted-list" dir="auto"><li style="list-style-type:circle">中段為加寬版「冷知識」視窗（留白供填入 <strong>#1 貓咪的鬍鬚是雷達</strong>）。</li></ul><ul id="436e5f94-5dce-8079-ac34-d9102d6d04d1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">底部為 <code>MONTHLY LOG</code> 方格筆記區。</li></ul></li></ul><h3 id="436e5f94-5dce-807b-a485-ffccd12d3914" class="" dir="auto">第 3 張｜2 月・橘貓（雙面設計）</h3><ul id="436e5f94-5dce-80ec-b995-d67c38a97188" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題色票</strong>：暖陽橘 × 奶油黃 × 焦糖褐</li></ul><ul id="436e5f94-5dce-8043-a794-fa510c71259b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面（左，3：7 比例）</strong>：<ul id="436e5f94-5dce-80f4-9e34-c1e76d39d646" class="bulleted-list" dir="auto"><li style="list-style-type:circle">左側裝訂邊 <code>FILE NO. 2027-02</code>；上方 <code>FILE_02.EXE</code> 視窗貼上伸展姿態橘貓真實相片貼紙與放大像素字 <code>02 FEBRUARY</code>。</li></ul><ul id="436e5f94-5dce-8095-b4d1-d20d85c65c50" class="bulleted-list" dir="auto"><li style="list-style-type:circle">下方月曆格以紅色像素數字標示週六日及 <code>02/05</code>（除夕）至 <code>02/08</code>（春節初三）、<code>02/28</code>（和平紀念日），並於上述假日與 <code>02/17</code>（歐洲貓之日）、<code>02/22</code>（日本貓之日）日期右側加上貓耳／貓爪標記。</li></ul></li></ul><ul id="436e5f94-5dce-80d9-a8c0-f8c153a4b007" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反面（右）</strong>：<ul id="436e5f94-5dce-802f-9725-ff52eafe3d71" class="bulleted-list" dir="auto"><li style="list-style-type:circle">右側鏡像裝訂邊；檔案視窗 <code>FILE NO. 02</code> 與 <code>ORANGE CAT</code>、正臉橘貓證件大頭貼與三色毛色色票、基本資料欄位與像素肉球量表。</li></ul><ul id="436e5f94-5dce-8088-9039-e1814562ef2e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">加寬版「冷知識」視窗（供填入 <strong>#2 貓咪是睡眠大師</strong>）＋底部 <code>MONTHLY LOG</code> 方格筆記區。</li></ul></li></ul><h3 id="436e5f94-5dce-80f5-97fb-c57f15ea4dde" class="" dir="auto">第 4 張｜3 月・英國短毛貓（雙面設計）</h3><ul id="436e5f94-5dce-8066-a71e-fb0ff0d73174" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題色票</strong>：霧藍灰 × 櫻花粉 × 銀灰</li></ul><ul id="436e5f94-5dce-8038-ae9e-d9a8aed9e5d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面（左，3：7 比例）</strong>：<ul id="436e5f94-5dce-8074-8b56-fbab3b2a7923" class="bulleted-list" dir="auto"><li style="list-style-type:circle">左側裝訂邊 <code>FILE NO. 2027-03</code>；上方 <code>FILE_03.EXE</code> 視窗貼上舉爪互動姿態英短真實相片貼紙與放大像素字 <code>03 MARCH</code>。</li></ul><ul id="436e5f94-5dce-80d4-b6c5-ccae1fa7b34c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">下方月曆格以紅色像素數字標示週六日例假日，並於 <code>03/01</code>（俄羅斯貓之日）、<code>03/28</code>（尊重貓咪日）日期右側加上貓耳／貓爪標記。</li></ul></li></ul><ul id="436e5f94-5dce-80cb-87b2-eefcc59b676f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反面（右）</strong>：<ul id="436e5f94-5dce-8066-a03a-fc08bc821750" class="bulleted-list" dir="auto"><li style="list-style-type:circle">右側鏡像裝訂邊；檔案視窗 <code>FILE NO. 03</code> 與 <code>BRITISH SHORTHAIR</code>、正臉英短證件大頭貼與藍灰銀色票、基本資料欄位與像素肉球量表。</li></ul><ul id="436e5f94-5dce-8080-b891-e4ff0c2665c7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">加寬版「冷知識」視窗（供填入 <strong>#3 貓咪的舌頭有倒刺</strong>）＋底部 <code>MONTHLY LOG</code> 方格筆記區。</li></ul></li></ul><h3 id="436e5f94-5dce-80db-b973-de0652a6554b" class="" dir="auto">第 5 張｜4 月・乳牛貓／賓士貓（雙面設計）</h3><ul id="436e5f94-5dce-8099-b1bf-d4a73ef71759" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題色票</strong>：粉薰衣草紫 × 牛奶白 × 炭黑</li></ul><ul id="436e5f94-5dce-80f6-8382-c66f71075b4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面（左，3：7 比例）</strong>：<ul id="436e5f94-5dce-8041-894f-d02bc7261397" class="bulleted-list" dir="auto"><li style="list-style-type:circle">左側裝訂邊 <code>FILE NO. 2027-04</code>；上方 <code>FILE_04.EXE</code> 視窗貼上歪頭探看姿態乳牛貓真實相片貼紙與放大像素字 <code>04 APRIL</code>。</li></ul><ul id="436e5f94-5dce-80d2-a144-c46eb7e91ff2" class="bulleted-list" dir="auto"><li style="list-style-type:circle">下方月曆格以紅色像素數字標示週六日及 <code>04/04</code>（兒童節／台灣貓節）、<code>04/05</code>（清明節），並於日期右側加上貓耳／貓爪標記。</li></ul></li></ul><ul id="436e5f94-5dce-80b0-9702-c7805376a647" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反面（右）</strong>：<ul id="436e5f94-5dce-8094-8647-d31112cc800d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">右側鏡像裝訂邊；檔案視窗 <code>FILE NO. 04</code> 與 <code>BICOLOR CAT</code>、正臉賓士貓證件大頭貼與黑／白／粉三色毛色色票、基本資料欄位與像素肉球量表。</li></ul><ul id="436e5f94-5dce-8058-bc8b-faeebfc5c023" class="bulleted-list" dir="auto"><li style="list-style-type:circle">加寬版「冷知識」視窗（供填入 <strong>#4 貓咪真的會空中轉體</strong>）＋底部 <code>MONTHLY LOG</code> 方格筆記區。</li></ul></li></ul><h3 id="436e5f94-5dce-80cb-a1d0-ea3fe97ffb51" class="" dir="auto">第 6 張｜5 月・狸花貓／虎斑貓（雙面設計）</h3><ul id="436e5f94-5dce-8018-83ca-e416e7d0cb60" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題色票</strong>：薄荷綠 × 抹茶奶油 × 大地棕</li></ul><ul id="436e5f94-5dce-803b-a3ee-c98afbda58d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面（左，3：7 比例）</strong>：<ul id="436e5f94-5dce-80db-8eff-de3c6158a919" class="bulleted-list" dir="auto"><li style="list-style-type:circle">左側裝訂邊 <code>FILE NO. 2027-05</code>；上方 <code>FILE_05.EXE</code> 視窗貼上側身回望姿態虎斑貓真實相片貼紙與放大像素字 <code>05 MAY</code>。</li></ul><ul id="436e5f94-5dce-8016-a28d-c6ebf0a2f689" class="bulleted-list" dir="auto"><li style="list-style-type:circle">下方月曆格以紅色像素數字標示週六日及 <code>05/01</code>（勞動節），並於 <code>05/01</code>、<code>05/30</code>（國際抱抱貓日）日期右側加上貓耳／貓爪標記。</li></ul></li></ul><ul id="436e5f94-5dce-80c3-aab8-cbba8cfeaeed" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反面（右）</strong>：<ul id="436e5f94-5dce-80be-b5ff-ce5d33f9b875" class="bulleted-list" dir="auto"><li style="list-style-type:circle">右側鏡像裝訂邊；檔案視窗 <code>FILE NO. 05</code> 與 <code>TABBY CAT</code>、正臉虎斑貓證件大頭貼與大地棕三色毛色色票、基本資料欄位與像素肉球量表。</li></ul><ul id="436e5f94-5dce-80c0-ba77-c178e2a6a76e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">加寬版「冷知識」視窗（供填入 <strong>#5 貓咪真的有九條命嗎？</strong>）＋底部 <code>MONTHLY LOG</code> 方格筆記區。</li></ul></li></ul><h3 id="436e5f94-5dce-8053-a5d7-cac7e8ea340b" class="" dir="auto">第 7 張｜6 月・暹羅貓（雙面設計）</h3><ul id="436e5f94-5dce-8048-b15f-fee6a27af552" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題色票</strong>：晴空水藍 × 拿鐵米色 × 焦糖深褐</li></ul><ul id="436e5f94-5dce-80bf-98c7-d5bb0bb4be7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面（左，3：7 比例）</strong>：<ul id="436e5f94-5dce-80e3-9550-fcc6a63ec7fa" class="bulleted-list" dir="auto"><li style="list-style-type:circle">左側裝訂邊 <code>FILE NO. 2027-06</code>；上方 <code>FILE_06.EXE</code> 視窗貼上歪頭撒嬌姿態暹羅貓真實相片貼紙與放大像素字 <code>06 JUNE</code>。</li></ul><ul id="436e5f94-5dce-8036-a290-e81eb75017bb" class="bulleted-list" dir="auto"><li style="list-style-type:circle">下方月曆格以紅色像素數字標示週六日及 <code>06/09</code>（端午節），並於 <code>06/04</code>（美國擁抱貓咪日）、<code>06/09</code> 日期右側加上貓耳／貓爪標記。</li></ul></li></ul><ul id="436e5f94-5dce-80d5-816d-fefd018af399" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反面（右）</strong>：<ul id="436e5f94-5dce-80a7-8acc-ccfc0368c8a7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">右側鏡像裝訂邊；檔案視窗 <code>FILE NO. 06</code> 與 <code>SIAMESE CAT</code>、正臉暹羅貓證件大頭貼與米／褐／藍三色毛色色票、基本資料欄位與像素肉球量表。</li></ul><ul id="436e5f94-5dce-8079-966d-c8fe6624ce58" class="bulleted-list" dir="auto"><li style="list-style-type:circle">加寬版「冷知識」視窗（供填入 <strong>#6 每隻貓都有專屬鼻紋</strong>）＋底部 <code>MONTHLY LOG</code> 方格筆記區。</li></ul></li></ul><h3 id="436e5f94-5dce-805f-a449-da8c522d5d8c" class="" dir="auto">第 8 張｜7 月・布偶貓（雙面設計）</h3><ul id="436e5f94-5dce-8085-8f29-c1c75f065e90" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題色票</strong>：冰河藍 × 棉花糖粉 × 雪白</li></ul><ul id="436e5f94-5dce-80ce-b718-ee0bfc82acb4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面（左，3：7 比例）</strong>：<ul id="436e5f94-5dce-8029-a378-e8e492ed33d5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">左側裝訂邊 <code>FILE NO. 2027-07</code>；上方 <code>FILE_07.EXE</code> 視窗貼上側躺慵懶姿態布偶貓真實相片貼紙與放大像素字 <code>07 JULY</code>。</li></ul><ul id="436e5f94-5dce-8091-b877-ed66fecb22f3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">下方月曆格以紅色像素數字標示週六日例假日，並於 <code>07/10</code>（國際小貓日）日期右側加上貓耳／貓爪標記。</li></ul></li></ul><ul id="436e5f94-5dce-808d-9096-e56282ecf280" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反面（右）</strong>：<ul id="436e5f94-5dce-8083-a1c1-ff2a983a66a7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">右側鏡像裝訂邊；檔案視窗 <code>FILE NO. 07</code> 與 <code>RAGDOLL CAT</code>、正臉布偶貓證件大頭貼與白／灰／藍三色毛色色票、基本資料欄位與像素肉球量表。</li></ul><ul id="436e5f94-5dce-8091-b523-f6e01d2b0922" class="bulleted-list" dir="auto"><li style="list-style-type:circle">加寬版「冷知識」視窗（供填入 <strong>#7 貓咪的耳朵超級靈敏</strong>）＋底部 <code>MONTHLY LOG</code> 方格筆記區。</li></ul></li></ul><h3 id="436e5f94-5dce-80d4-bf10-eb6ef17621c2" class="" dir="auto">第 9 張｜8 月・米克斯貓（雙面設計）</h3><ul id="436e5f94-5dce-80ff-a5ef-d6b88db1a5f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題色票</strong>：奶油杏黃 × 珊瑚粉 × 暖茶褐</li></ul><ul id="436e5f94-5dce-8068-8562-d4f9ffc1ac8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面（左，3：7 比例）</strong>：<ul id="436e5f94-5dce-805b-935d-e8654d6329d7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">左側裝訂邊 <code>FILE NO. 2027-08</code>；上方 <code>FILE_08.EXE</code> 視窗貼上捲尾坐姿台灣米克斯真實相片貼紙與放大像素字 <code>08 AUGUST</code>。</li></ul><ul id="436e5f94-5dce-8053-bf8f-f0740916f8de" class="bulleted-list" dir="auto"><li style="list-style-type:circle">下方月曆格以紅色像素數字標示週六日及 <code>08/01</code>（原住民族日），並於 <code>08/01</code>、<code>08/08</code>（國際貓咪日）、<code>08/17</code>（黑貓感謝日）、<code>08/26</code>（國際狗狗日）日期右側加上貓耳／貓爪標記。</li></ul></li></ul><ul id="436e5f94-5dce-805e-bd8e-e03a519a787e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反面（右）</strong>：<ul id="436e5f94-5dce-8092-8330-c75a7ca528bc" class="bulleted-list" dir="auto"><li style="list-style-type:circle">右側鏡像裝訂邊；檔案視窗 <code>FILE NO. 08</code> 與 <code>MIXED BREED</code>、正臉米克斯證件大頭貼與三色毛色色票、基本資料欄位與像素肉球量表。</li></ul><ul id="436e5f94-5dce-8085-8e0d-faf9262486db" class="bulleted-list" dir="auto"><li style="list-style-type:circle">加寬版「冷知識」視窗（供填入 <strong>#8 貓咪的肉球也會流汗</strong>）＋底部 <code>MONTHLY LOG</code> 方格筆記區。</li></ul></li></ul><h3 id="436e5f94-5dce-8012-bc5c-f72e218a0d64" class="" dir="auto">第 10 張｜9 月・波斯貓（雙面設計）</h3><ul id="436e5f94-5dce-803a-9aac-f7267d260733" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題色票</strong>：玫瑰粉 × 淡丁香紫 × 香檳奶油</li></ul><ul id="436e5f94-5dce-80da-89ae-c55888162a93" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面（左，3：7 比例）</strong>：<ul id="436e5f94-5dce-80f3-83be-dc0c701b4845" class="bulleted-list" dir="auto"><li style="list-style-type:circle">左側裝訂邊 <code>FILE NO. 2027-09</code>；上方 <code>FILE_09.EXE</code> 視窗貼上蓬鬆圓臉波斯貓真實相片貼紙與放大像素字 <code>09 SEPTEMBER</code>。</li></ul><ul id="436e5f94-5dce-800b-8e62-ff15d0a56069" class="bulleted-list" dir="auto"><li style="list-style-type:circle">下方月曆格以紅色像素數字標示週六日及 <code>09/15</code>（中秋節）、<code>09/28</code>（教師節），並於 <code>09/01</code>（橘貓感謝日）、<code>09/15</code>、<code>09/28</code>、<code>09/29</code>（日本招財貓之日）日期右側加上貓耳／貓爪標記。</li></ul></li></ul><ul id="436e5f94-5dce-801a-a16f-ecb69579905a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反面（右）</strong>：<ul id="436e5f94-5dce-8015-9fc3-f3cf49b0a7c0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">右側鏡像裝訂邊；檔案視窗 <code>FILE NO. 09</code> 與 <code>PERSIAN CAT</code>、正臉波斯貓證件大頭貼與象牙白／粉／金三色毛色色票、基本資料欄位與像素肉球量表。</li></ul><ul id="436e5f94-5dce-80bb-af4f-fb5f2a6492ec" class="bulleted-list" dir="auto"><li style="list-style-type:circle">加寬版「冷知識」視窗（供填入 <strong>#9 呼嚕聲不一定代表開心</strong>）＋底部 <code>MONTHLY LOG</code> 方格筆記區。</li></ul></li></ul><h3 id="436e5f94-5dce-802e-8e5e-ceb60b997c6f" class="" dir="auto">第 11 張｜10 月・黑貓（雙面設計）</h3><ul id="436e5f94-5dce-8061-a5b7-ce5923236def" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題色票</strong>：南瓜橘 × 夜空深紫 × 亮金黃</li></ul><ul id="436e5f94-5dce-807d-b981-d0e0fe59fe7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面（左，3：7 比例）</strong>：<ul id="436e5f94-5dce-80cf-8960-e25b55b7f7d9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">左側裝訂邊 <code>FILE NO. 2027-10</code>；上方 <code>FILE_10.EXE</code> 視窗貼上靈氣黑貓真實相片貼紙與放大像素字 <code>10 OCTOBER</code>。</li></ul><ul id="436e5f94-5dce-809c-a3a7-df27292e5dd3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">下方月曆格以紅色像素數字標示週六日及 <code>10/10</code>（國慶日）、<code>10/25</code>（臺灣光復節），並於 <code>10/04</code>（世界動物日）、<code>10/10</code>、<code>10/25</code>、<code>10/29</code>（美國全國貓咪日）、<code>10/31</code>（萬聖節）日期右側加上貓耳／貓爪標記。</li></ul></li></ul><ul id="436e5f94-5dce-802b-aa80-eaef6def9371" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反面（右）</strong>：<ul id="436e5f94-5dce-8003-be78-ea6fb9a8cfb2" class="bulleted-list" dir="auto"><li style="list-style-type:circle">右側鏡像裝訂邊；檔案視窗 <code>FILE NO. 10</code> 與 <code>BLACK CAT</code>、正臉黑貓證件大頭貼與炭黑／紅褐／亮金三色毛色色票、基本資料欄位與像素肉球量表。</li></ul><ul id="436e5f94-5dce-8010-8b4f-fbf20738c4f9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">加寬版「冷知識」視窗（供填入 <strong>#10 貓咪喝水其實很有技巧</strong>）＋底部 <code>MONTHLY LOG</code> 方格筆記區。</li></ul></li></ul><h3 id="436e5f94-5dce-809d-ac3a-ddc8eea3250f" class="" dir="auto">第 12 張｜11 月・俄羅斯藍貓（雙面設計）</h3><ul id="436e5f94-5dce-80d4-90b3-daf9c007c8fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題色票</strong>：霧霾藍 × 銀灰 × 祖母綠</li></ul><ul id="436e5f94-5dce-80dc-a274-d0697eb415aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面（左，3：7 比例）</strong>：<ul id="436e5f94-5dce-800c-bf1c-cad4070e8edb" class="bulleted-list" dir="auto"><li style="list-style-type:circle">左側裝訂邊 <code>FILE NO. 2027-11</code>；上方 <code>FILE_11.EXE</code> 視窗貼上俄羅斯藍貓真實相片貼紙與放大像素字 <code>11 NOVEMBER</code>。</li></ul><ul id="436e5f94-5dce-80d8-9b13-cfc9bacc0401" class="bulleted-list" dir="auto"><li style="list-style-type:circle">下方月曆格以紅色像素數字標示週六日例假日，並於 <code>11/17</code>（義大利黑貓日）日期右側加上貓耳／貓爪標記。</li></ul></li></ul><ul id="436e5f94-5dce-80ca-8925-ce9b9fa4017c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反面（右）</strong>：<ul id="436e5f94-5dce-80ca-8f5c-d508a5d76a2c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">右側鏡像裝訂邊；檔案視窗 <code>FILE NO. 11</code> 與 <code>RUSSIAN BLUE</code>、正臉俄羅斯藍貓證件大頭貼與銀藍／深灰／亮綠三色毛色色票、基本資料欄位與像素肉球量表。</li></ul><ul id="436e5f94-5dce-80fb-8a54-d32ce7f90a63" class="bulleted-list" dir="auto"><li style="list-style-type:circle">加寬版「冷知識」視窗（供填入 <strong>#11 貓咪的眼睛會發光</strong>）＋底部 <code>MONTHLY LOG</code> 方格筆記區。</li></ul></li></ul><h3 id="436e5f94-5dce-8080-a46d-da6971688b7f" class="" dir="auto">第 13 張｜12 月・緬因貓（雙面設計）</h3><ul id="436e5f94-5dce-8068-9c07-f1124794d1f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題色票</strong>：聖誕紅 × 松針綠 × 積雪白</li></ul><ul id="436e5f94-5dce-80f0-a79b-f020995ba7f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>正面（左，3：7 比例）</strong>：<ul id="436e5f94-5dce-80f1-9345-f5e3745d86ea" class="bulleted-list" dir="auto"><li style="list-style-type:circle">左側裝訂邊 <code>FILE NO. 2027-12</code>；上方 <code>FILE_12.EXE</code> 視窗貼上巨型長毛緬因貓真實相片貼紙與放大像素字 <code>12 DECEMBER</code>。</li></ul><ul id="436e5f94-5dce-80c0-a8b9-f4354651c0d6" class="bulleted-list" dir="auto"><li style="list-style-type:circle">下方月曆格以紅色像素數字標示週六日及 <code>12/25</code>（行憲紀念日／聖誕節），並於 <code>12/15</code>（國際貓奴日）、<code>12/25</code> 日期右側加上貓耳／貓爪標記。</li></ul></li></ul><ul id="436e5f94-5dce-80bc-9c1d-e1d95dcbff53" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反面（右）</strong>：<ul id="436e5f94-5dce-802c-9cd7-d625293fad9d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">右側鏡像裝訂邊；檔案視窗 <code>FILE NO. 12</code> 與 <code>MAINE COON</code>、正臉緬因貓證件大頭貼與暖棕／蓬鬆灰／金黃三色毛色色票、基本資料欄位與像素肉球量表。</li></ul><ul id="436e5f94-5dce-8062-9310-ccf539138e49" class="bulleted-list" dir="auto"><li style="list-style-type:circle">加寬版「冷知識」視窗（供填入 <strong>#12 貓咪會用臉頰蓋章</strong>）＋底部 <code>MONTHLY LOG</code> 方格筆記區。</li></ul></li></ul><h2 id="436e5f94-5dce-8094-afb6-f304c8900773" class="" dir="auto">十一、整理圖卡</h2><figure id="436e5f94-5dce-80d7-8bf6-f807df50ff02" class="image" data-notion-image="Gemini_Generated_Image_ijm19dijm19dijm1.jpeg" dir="ltr"><a href="Gemini_Generated_Image_ijm19dijm19dijm1.jpeg"><img style="width:704.0000610351562px" src="Gemini_Generated_Image_ijm19dijm19dijm1.jpeg"/></a></figure><h2 id="436e5f94-5dce-80bb-ba2a-d7bf4a188c43" class="" dir="auto">十二、綜整心得</h2><p id="436e5f94-5dce-80d5-b865-e66e2d67accb" class="" dir="auto">在製作月曆的過程中，我先與 GPT 討論主題並確認整體構想的可行性，再轉到 Gemini 進行後續的討論與圖片生成，因為當時有 Gemini Pro 版本可以使用，所以想說或許能夠更方便地進行生圖，不過，最近 AI 的更新頻率非常高，不同平台也各有使用上的限制。例如：GPT 的對話內容累積太多時，便需要重新開啟新的對話延續討論；而在圖片生成方面，也無法一次產出太多圖片。因此，為了避免 AI 混淆內容或搞錯製作重點，我將不同的製作項目分散在多個對話中進行。</p><p id="436e5f94-5dce-80b1-a0cb-dc6be68044a1" class="" dir="auto">在尋找月曆主題時，我認為這是整個過程中最容易的一個部分。因為自己本身就非常喜歡貓咪，加上之前的作業也曾經以貓咪作為設計主題，所以很自然地就決定以貓咪作為這次月曆的核心。貓咪也是台灣日常生活中很常見的動物之一，我希望透過這次的作品，讓大家認識不同種類與花色的貓咪，了解牠們各自的特徵、名稱，以及一些有趣的冷知識，進一步增加大家對貓咪的認識，也希望能讓更多人喜歡並關注這個物種。</p><p id="436e5f94-5dce-8097-a5d8-eb4fa8b13246" class="" dir="auto">我認為整個製作過程中最困難的部分是圖片生成。Gemini 在生圖時經常出現內容錯誤或圖片重複的問題，即使已經使用 Pro 版本，並且提供相當完整、精確的提示詞，只要一次生成的圖片數量太多，仍然很容易出現錯字、字體錯誤，以及排版不理想等情況。因此，在經過多次嘗試與修改後，我最後選擇先讓 AI 協助生成所有需要的圖片，再自行使用繪圖軟體調整字體、文字內容及知識重點，才能讓成品更符合原本的設計需求。</p><p id="436e5f94-5dce-8083-a406-cee3fcd4b10c" class="" dir="auto">比起過去沒有 AI 輔助的設計經驗，我認為現在使用 AI 確實能夠節省許多排版與製作上的時間和精力，不僅能更快速地產出自己想要的圖片與設計，也能迅速取得設計相關知識、主題資料及延伸補充。即使遇到英文資料，也可以透過 AI 協助閱讀與理解，大幅減少資料整理所花費的時間。不過，這次的經驗也讓我更加確定，設計不能完全交由 AI 負責，仍然需要自己思考、判斷及調整。另外，我也發現不同 AI 平台的運作方式有所差異，與它們溝通時，需要使用不同的語氣與提示詞，才能盡可能獲得符合期待的結果。以這次的使用經驗來說，我個人認為 GPT 在對話理解、邏輯整理及回應速度上都比 Gemini 更加順暢，即使使用的是免費版本，整體操作體驗也讓我覺得相當不錯。</p><p id="436e5f94-5dce-804f-b52f-c0f4c896c85e" class="" dir="auto">整體而言，這次的月曆製作對我來說是一次有趣且新鮮的體驗，也讓我學習到月曆排版其實有許多需要注意的細節。例如，裝飾元素與主題圖片不能占據過多比例，否則容易影響日期資訊的呈現；整體設計也不能過於花俏，否則反而會顯得雜亂。適度安排裝飾、圖片與文字的比例，才能在保留主題特色的同時，兼顧美觀與實用性，製作出可愛又容易閱讀的月曆。</p><p id="436e5f94-5dce-80e1-a98d-ffd5342bafe7" class="" dir="auto">而在 AI 共學的部分，我認為提示詞的內容、表達方式，以及選擇使用的 AI 工具，都會影響最後能否獲得自己想要的結果。AI 確實能成為設計過程中很好的輔助工具，幫助我們提升效率、拓展想法並快速取得資訊，但它並不能完全取代人的思考與判斷。使用者仍然需要具備自己的想法、批判能力及辨別資訊正確性的能力，才能真正善用 AI，而不是單純依賴 AI 完成所有工作。</p><p id="436e5f94-5dce-80fd-b0ba-d943e03b2016" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
