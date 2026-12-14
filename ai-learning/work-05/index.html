@@ -1,0 +1,818 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>canva設計1｜AI 共學紀錄</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="整理兔兔貼紙與草莓蛋糕宣傳海報的設計討論、視覺層次及 Canva 製作思考。" name="description"/><style>
+.ai-learning-return{position:fixed!important;right:18px!important;bottom:18px!important;z-index:999999!important;display:inline-flex!important;align-items:center!important;gap:8px!important;padding:10px 16px!important;border:2px solid #bd668b!important;border-radius:999px!important;background:#fffafc!important;color:#8f315c!important;text-decoration:none!important;font-family:'Zen Maru Gothic','Noto Sans TC',sans-serif!important;font-size:14px!important;font-weight:900!important;line-height:1.4!important;box-shadow:3px 4px 0 #dca1bc!important;transition:transform .2s,background .2s!important}
+.ai-learning-return:hover{background:#fff2bc!important;transform:translateY(-3px)!important}
+@media(max-width:600px){.ai-learning-return{right:10px!important;bottom:10px!important;padding:8px 12px!important;font-size:12px!important}}
+</style></head><body><a aria-label="返回個人作品集的 AI 共學區" class="ai-learning-return" href="../../index.html#ai-learning">← 返回 AI 共學</a><article class="page sans" id="7c2e5f94-5dce-82cb-b61c-817ce8457701"><header><h1 class="page-title" dir="auto">兔兔貼紙設計討論重點整理</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody></tbody></table></header><div class="page-body"><h1 class="" dir="auto" id="40ae5f94-5dce-81c9-9c19-d5853c321d51">canva設計 重點整理</h1><p class="" dir="auto" id="40ae5f94-5dce-810b-8fff-c2a9c1ab9f6b">主要用途：數位貼圖、社群圖片</p><p class="" dir="auto" id="40ae5f94-5dce-814a-b259-c6a2a13b6809"><a href="https://chatgpt.com/share/6ae5f025-8a18-83e8-bafe-b8b7d661b2f0">貼圖對話連結</a> <a href="https://chatgpt.com/share/6ae5f041-7dc0-83ec-9de1-e56d7cecd76e">宣傳海報對話連結</a> </p><hr dir="auto" id="40ae5f94-5dce-8170-b573-e65e225896eb"/><h2 class="" dir="auto" id="40ae5f94-5dce-80e1-b6f7-e7fd01eac114">貼紙設計 對話重點整理</h2><h2 class="" dir="auto" id="40ae5f94-5dce-819a-9c15-c72f104fed8c">目錄</h2><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8156-aa6e-ff7ccf819a00" start="1" type="1"><li>作品定位與設計目標</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-812b-aadd-c518bb4a27ae" start="2" type="1"><li>整體視覺層次與閱讀順序</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-814c-a96c-d0935a41a356" start="3" type="1"><li>標題字體：童年蠟筆手繪感</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-81ba-93a0-dc92db1bbc0f" start="4" type="1"><li>背景與留白</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-81d7-b937-ff641b2318d5" start="5" type="1"><li>兔兔主體</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8111-b503-ea6c87185317" start="6" type="1"><li>裝飾元素與版面配置</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8137-802c-e72439fdce69" start="7" type="1"><li>色彩與材質統一</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8148-ad09-d3758e0c625e" start="8" type="1"><li>Canva 免費版操作流程</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8174-bdb6-f4dbf71c8ff8" start="9" type="1"><li>最後版本的取捨與建議</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="40ae5f94-5dce-8157-b856-c60c6ef38613" start="10" type="1"><li>Canva 搜尋關鍵字整理</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="40de5f94-5dce-808e-8d60-e033a3cdcdf6" start="11" type="1"><li>圖卡</li></ol><hr dir="auto" id="40ae5f94-5dce-8146-be26-f5d3191e56d1"/><h2 class="" dir="auto" id="40ae5f94-5dce-817e-b28d-d95433cd3339">1. 作品定位與設計目標</h2><p class="" dir="auto" id="40ae5f94-5dce-81d5-bcf1-f5714e73c35c">這張作品以一隻有著藍、粉紅色耳朵、彩色手腳與黃色花朵的兔兔為主角，搭配橘色「USAHANA」標題、水彩背景及各種手繪裝飾。</p><h3 class="" dir="auto" id="40ae5f94-5dce-8103-997a-e6f4ad60d52b">核心風格</h3><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81a1-b8b2-e0cb7c4d097b"><li style="list-style-type:disc"><strong>童年蠟筆塗鴉：</strong> 線條略微不規則、保留顆粒與手繪痕跡。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-817f-83b7-e47d31faafce"><li style="list-style-type:disc"><strong>柔和水彩：</strong> 以粉紅、奶油黃等柔和色彩營造溫暖氛圍。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8188-8a8a-f177ff9e2c8f"><li style="list-style-type:disc"><strong>可愛角色貼紙：</strong> 兔兔是主要視覺焦點，周圍裝飾負責增加趣味。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-81e6-b688-e16e677b10be">設計目標</h3><p class="" dir="auto" id="40ae5f94-5dce-8186-8da8-ce63cfdbf8ee">不是把所有可愛素材都放進畫面，而是讓元素彼此呼應，建立清楚的主次關係。整體應該像小朋友在圖畫紙上自由畫畫，但仍具有安排過的構圖與閱讀順序。</p><hr dir="auto" id="40ae5f94-5dce-81da-9630-e98fe139b8d8"/><h2 class="" dir="auto" id="40ae5f94-5dce-81a5-884c-d4e0da8f09fe">2. 整體視覺層次與閱讀順序</h2><p class="" dir="auto" id="40ae5f94-5dce-81a4-9302-c275db863f2f">建議觀眾的視線依照以下順序移動：</p><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-81f7-9c5c-da2a7d016aa8" start="1" type="1"><li><strong>標題 USAHANA：</strong> 第一時間傳達活潑、童趣的氣氛。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-810b-9f01-f7a859d247b9" start="2" type="1"><li><strong>兔兔角色：</strong> 注意角色表情、彩色耳朵、四肢及頭上的黃色花朵。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-811c-89f7-df3baad57e27" start="3" type="1"><li><strong>周圍裝飾：</strong> 星星、花朵、愛心、水果與蠟筆塗鴉，補充故事感與可愛氛圍。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8109-90f0-c90cef7e40a7" start="4" type="1"><li><strong>背景水彩：</strong> 作為整體氣氛，不應比標題和兔兔更搶眼。</li></ol><p class="" dir="auto" id="40ae5f94-5dce-812e-bf84-c18f6f7231bb"><strong>核心原則：主角清楚、標題易讀、裝飾有主次、背景適度退後。</strong></p><hr dir="auto" id="40ae5f94-5dce-81f7-be9b-e1eef80bad84"/><h2 class="" dir="auto" id="40ae5f94-5dce-8146-88fa-c3b3e86ec757">3. 標題字體：童年蠟筆手繪感</h2><h3 class="" dir="auto" id="40ae5f94-5dce-81f4-905b-f9f1f0b9166d">3.1 想呈現的字體特徵</h3><p class="" dir="auto" id="40ae5f94-5dce-81e8-a892-d0091255c1d0">標題希望像小時候拿蠟筆在圖畫紙上寫字，而不是一般工整的電腦字體或霓虹燈效果。</p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-815c-9b8c-fbae7c5427b9"><li style="list-style-type:disc">筆畫粗細略有變化。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-812f-8f83-c23437887f99"><li style="list-style-type:disc">字母形狀可以不完全工整，但仍要容易辨識。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81ba-b127-d6bcad9c0fef"><li style="list-style-type:disc">保留蠟筆顆粒、摩擦紙張的質感。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81e1-a154-d357f3631e1b"><li style="list-style-type:disc">字母可以有少量高低差與角度變化。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8158-ad84-d877270e8892"><li style="list-style-type:disc">不規則要有節奏，避免每個字母都過度傾斜。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-8163-b43f-f62fa264d842">3.2 已選定的方向</h3><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-812e-a8cb-d239fe10626e"><li style="list-style-type:disc">保留橘色蠟筆字的質感。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8121-8cdf-e3ed1b228dbc"><li style="list-style-type:disc">保留弧形標題，不必換回一般電腦字體。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81be-ad08-d1596e2ce3a0"><li style="list-style-type:disc">不需要再加粉紅色雙層描邊、霓虹或厚重陰影。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8144-81f9-fa72cbcd6557"><li style="list-style-type:disc">橘色建議參考：<code>#E98C53</code>。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-811f-b8ab-e1c5be8fed0b">3.3 標題排版要注意</h3><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81fa-b6ee-d8cad0feca0d"><li style="list-style-type:disc">中央字母（例如 H、A）可以比較直，兩側逐漸向外傾斜。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81bb-85f4-d72379ffc707"><li style="list-style-type:disc">左右兩端不要下墜太多，以免靠近兔兔耳朵。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8135-be93-d59e9aa77ac6"><li style="list-style-type:disc">字母大小要有自然變化，但不能差距過大。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8133-ba0e-fed0c048bc33"><li style="list-style-type:disc">字距要均衡，避免有些字母擠在一起、有些距離太遠。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-817e-b1c9-d2f3f0a33766"><li style="list-style-type:disc">字母間的小圓點若太醒目，可以縮小約 20%～30%，或減少數量。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81f4-a549-d351f21f6d70"><li style="list-style-type:disc">標題要留出與兔兔耳朵之間的空間。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-8106-b6d0-df09afee543b">3.4 字體修改順序</h3><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-81d2-af00-c1e0ac3bccd8" start="1" type="1"><li>先確認字母本身清楚可辨識。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-81b9-a88e-d622abd99beb" start="2" type="1"><li>調整字母大小與字距。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-81e1-90e4-c02e75a4510f" start="3" type="1"><li>再調整單個字母的旋轉角度。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8125-8e26-f67707903980" start="4" type="1"><li>最後檢查整體弧度與標題寬度。</li></ol><blockquote class="" dir="auto" id="40ae5f94-5dce-81ac-bc4c-f320e9f0fa1d">不要為了追求手繪感而把字母弄得太凌亂。重點是「有一點笨拙、有一點童趣，但仍然讀得懂」。</blockquote><hr dir="auto" id="40ae5f94-5dce-8116-94be-c4d6a69eeee6"/><h2 class="" dir="auto" id="40ae5f94-5dce-8174-af22-fc49aa21a215">4. 背景與留白</h2><h3 class="" dir="auto" id="40ae5f94-5dce-81b0-9ff9-cb9ee3624aae">4.1 水彩背景</h3><p class="" dir="auto" id="40ae5f94-5dce-816e-b82b-dab4bcb23099">原本的水彩背景是作品特色，應保留，不需要改成單色背景。</p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8175-a0b2-dea1395ad504"><li style="list-style-type:disc">背景負責營造溫暖、柔和的氣氛。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8198-8c10-f84d6694007a"><li style="list-style-type:disc">如果水彩元素可單獨選取，可嘗試將透明度調至約 65%～80%，再依實際效果微調。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81dc-8907-df2afa5b3db1"><li style="list-style-type:disc">如果背景是單張圖片，不必強行分開修改；可以在兔兔周圍增加柔和的奶油白留白區。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-81c1-9074-f8ada43ce001">4.2 主角周圍的留白</h3><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81c4-b44c-e633e5061d5d"><li style="list-style-type:disc">兔兔耳朵、頭部與身體的外輪廓應清楚。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8159-ad0f-e224861ed92a"><li style="list-style-type:disc">避免白色蠟筆塗鴉緊貼或重疊兔兔耳朵。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-811d-adbc-fd851129c2c6"><li style="list-style-type:disc">可以用奶油白色、不規則的簡單形狀做柔和底襯，但不要大到成為另一個主體。</li></ul><p class="" dir="auto" id="40ae5f94-5dce-8157-bc4d-da9d53144361">參考色：<code>#FFF9E8</code>。</p><h3 class="" dir="auto" id="40ae5f94-5dce-810c-afdd-dfa52c48986a">4.3 背景裝飾的密度</h3><p class="" dir="auto" id="40ae5f94-5dce-81ac-81ed-f06406b60d50">背景有水彩、白色蠟筆塗鴉與彩色元素時，要注意不要讓每個區域都被填滿。保留一些沒有裝飾的空間，能讓畫面更舒服，也能凸顯兔兔。</p><hr dir="auto" id="40ae5f94-5dce-8167-b805-c411e642af53"/><h2 class="" dir="auto" id="40ae5f94-5dce-8156-b8b7-e3be743ca855">5. 兔兔主體</h2><p class="" dir="auto" id="40ae5f94-5dce-819a-8f33-f93f24a798c1">兔兔是整張貼紙最重要的角色，已經具有明確的辨識度，不需要大幅重新設計。</p><h3 class="" dir="auto" id="40ae5f94-5dce-811b-ab40-ee8f19d3fe54">建議保留</h3><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-818d-8428-f475c100e965"><li style="list-style-type:disc">藍色與粉紅色的耳朵。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8166-8aaa-de524f5833b1"><li style="list-style-type:disc">頭上的黃色花朵。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-816b-a2f7-e2f876754cfc"><li style="list-style-type:disc">藍色眼睛與粉紅色嘴巴。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-814a-a9f0-c1b7a74472f5"><li style="list-style-type:disc">不同顏色的手腳與身體配色。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81e8-b283-f54b30e01236"><li style="list-style-type:disc">原本柔和、略帶顆粒的手繪輪廓。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-81e9-a802-d94a091339c6">修改時注意</h3><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8163-a8fa-ec3389dd874e"><li style="list-style-type:disc">不要讓背景塗鴉蓋住兔兔的輪廓。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8106-bbd6-ce410cda5a7d"><li style="list-style-type:disc">不必為兔兔增加太多額外描邊或陰影。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8138-9272-ebeda0226650"><li style="list-style-type:disc">不建議再大幅放大角色，以免壓縮周圍裝飾的空間。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81fa-8d33-e6b45ef2b6e7"><li style="list-style-type:disc">兔兔的表情與輪廓應維持清楚，避免周圍素材搶走注意力。</li></ul><hr dir="auto" id="40ae5f94-5dce-815d-b0b4-cacbbd3ee231"/><h2 class="" dir="auto" id="40ae5f94-5dce-81d9-951b-ff10e1f38dc3">6. 裝飾元素與版面配置</h2><p class="" dir="auto" id="40ae5f94-5dce-8124-b094-fc3b3483ab2e">裝飾的目的，是襯托主角、增加童趣，而不是填滿所有空白。</p><h3 class="" dir="auto" id="40ae5f94-5dce-81e1-b45a-d908668cb78c">6.1 左側裝飾</h3><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81a8-beca-dd5d3996c6f0"><li style="list-style-type:disc">黃色星星可以作為主要裝飾。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81fa-ba25-c391f5bfe92d"><li style="list-style-type:disc">藍色花朵與粉紅色花朵可保留，但要注意大小與間距。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-814f-af36-c8c4a8bf2414"><li style="list-style-type:disc">避免星星、花朵全部集中在同一小區域。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81b4-9d81-db6f9a7a53bf"><li style="list-style-type:disc">可讓大、中、小元素形成層次：一個較大的裝飾搭配少量小裝飾。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-81f6-9519-f7ceb1ea5c01">6.2 右側裝飾</h3><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-816c-82a2-dd4084370a19"><li style="list-style-type:disc">水果、花朵與彩色塗鴉可以增加豐富度。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8182-bd28-c312dfedea46"><li style="list-style-type:disc">橘色與紫色的抽象塗鴉顏色較濃，若太醒目，可縮小、移動或減少其中一個。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8106-a4b5-ffe4ea21b0ee"><li style="list-style-type:disc">水果與花朵要保留適當間距，避免右側過於擁擠。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-81e4-a21e-c816203dca5d">6.3 上方留白</h3><p class="" dir="auto" id="40ae5f94-5dce-81a6-9a50-ebb3f05537c9">上方空間可以少量加入：</p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8118-ad1e-d976c0c94654"><li style="list-style-type:disc">小蠟筆星星或閃光。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81e2-bd50-c80e1cf7f986"><li style="list-style-type:disc">粉紅色小愛心。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81f6-9ae9-fef2b52b6228"><li style="list-style-type:disc">短短的動態線。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-815d-a357-d2976eefb70b"><li style="list-style-type:disc">少量點點或小型花朵。</li></ul><p class="" dir="auto" id="40ae5f94-5dce-81f4-a746-d0aef45e609c">裝飾配置建議：標題附近可放 3～5 個小型元素，左右稍微錯開，不要排成整齊直線，也不要再加入大型圖案或第二個搶眼標題。</p><h3 class="" dir="auto" id="40ae5f94-5dce-817e-a5ea-d0134faa66fb">6.4 裝飾數量與大小</h3><p class="" dir="auto" id="40ae5f94-5dce-815f-88e6-ddb5d0e3c3bc">可以用以下層級控制視覺重量：</p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81a2-8924-cda69a877971"><li style="list-style-type:disc"><strong>大型裝飾：</strong> 少量，負責主要視覺陪襯，例如星星或一朵花。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81e6-99fb-c4e102415b0d"><li style="list-style-type:disc"><strong>中型裝飾：</strong> 補充畫面左右平衡。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8172-a54a-c32f6798e07f"><li style="list-style-type:disc"><strong>小型裝飾：</strong> 點點、閃光、短線，少量填補空隙。</li></ul><p class="" dir="auto" id="40ae5f94-5dce-812e-a3ae-f2e7c43579f6">不必每一類都放很多。若某個元素沒有增加故事感、平衡感或視覺節奏，就可以考慮刪除。</p><hr dir="auto" id="40ae5f94-5dce-81bd-b58a-ed60315476ac"/><h2 class="" dir="auto" id="40ae5f94-5dce-8194-8d87-e5cbc48a9cdd">7. 色彩與材質統一</h2><h3 class="" dir="auto" id="40ae5f94-5dce-812c-97c8-d897ebdf4216">7.1 參考色彩</h3><table class="simple-table" dir="ltr" id="40ae5f94-5dce-813b-a3df-d7dc6ae260f1"><thead class="simple-table-header"><tr dir="ltr" id="40ae5f94-5dce-81e3-ada7-c9d42da4a096"><th class="simple-table-header-color simple-table-header" id="xUBw">顏色</th><th class="simple-table-header-color simple-table-header" id="&gt;`PT">參考色碼</th><th class="simple-table-header-color simple-table-header" id="jPCl">建議用途</th></tr></thead><tbody><tr dir="ltr" id="40ae5f94-5dce-81b5-abe9-f09262f22cc6"><td class="" id="xUBw">蠟筆橘</td><td class="" id="&gt;`PT"><code>#E98C53</code></td><td class="" id="jPCl">標題、少量線條裝飾</td></tr><tr dir="ltr" id="40ae5f94-5dce-814b-8996-ef3357cd3200"><td class="" id="xUBw">珊瑚粉</td><td class="" id="&gt;`PT"><code>#E98291</code></td><td class="" id="jPCl">愛心、粉色小裝飾</td></tr><tr dir="ltr" id="40ae5f94-5dce-81d1-8c19-d76240709b94"><td class="" id="xUBw">奶茶橘</td><td class="" id="&gt;`PT"><code>#D88B55</code></td><td class="" id="jPCl">較柔和的文字或塗鴉</td></tr><tr dir="ltr" id="40ae5f94-5dce-810f-acb6-d95a73e43672"><td class="" id="xUBw">奶油白</td><td class="" id="&gt;`PT"><code>#FFF9E8</code></td><td class="" id="jPCl">留白區、柔和底襯</td></tr><tr dir="ltr" id="40ae5f94-5dce-81d6-b97d-e391ee6284ed"><td class="" id="xUBw">深藍</td><td class="" id="&gt;`PT">依角色原圖為準</td><td class="" id="jPCl">兔兔輪廓與角色主色</td></tr></tbody></table><p class="" dir="auto" id="40ae5f94-5dce-819d-b27a-ee3e381cf586">以上為搭配建議色，不是對原圖的精確取樣。</p><h3 class="" dir="auto" id="40ae5f94-5dce-81c9-a3ab-c683e5d381c2">7.2 材質統一</h3><p class="" dir="auto" id="40ae5f94-5dce-8188-8718-ce970fb12b35">作品可以同時使用不同材質，但要有共同的手繪語言：</p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81ed-8b72-e12272dc83df"><li style="list-style-type:disc">背景：柔和水彩暈染。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8178-9c1f-f4332e4a864b"><li style="list-style-type:disc">標題：橘色蠟筆筆觸。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8169-8ac8-d25f61c79241"><li style="list-style-type:disc">角色：柔和顆粒感、清楚輪廓。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-812c-bdfa-fd14ea26a8b0"><li style="list-style-type:disc">裝飾：蠟筆、手繪線條或簡單塗鴉。</li></ul><p class="" dir="auto" id="40ae5f94-5dce-8198-8334-ec3d31bfa92d">避免突然加入過於乾淨的科技感圖示、金屬質感、厚重陰影或與整體風格差異太大的素材。</p><hr dir="auto" id="40ae5f94-5dce-814c-bba7-e19a5a43fd1f"/><h2 class="" dir="auto" id="40ae5f94-5dce-81f3-ada2-f9e6f6d90636">8. Canva 免費版操作流程</h2><h3 class="" dir="auto" id="40ae5f94-5dce-81f0-8315-c578b4504884">8.1 修改前先建立副本</h3><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-818a-a52c-ddbe8c636a49" start="1" type="1"><li>開啟原始 Canva 設計。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8147-929a-eed503fed12b" start="2" type="1"><li>使用「建立副本」或複製設計，保留原稿。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-815d-98c2-d53536a5e7c8" start="3" type="1"><li>先確認背景、兔兔、標題與裝飾能否分別選取。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-81f3-8e09-c2a77f72c8d5" start="4" type="1"><li>若整張圖已合併成單一圖片，避免直接刪除局部；可保留底圖，再疊加新的裝飾元素。</li></ol><h3 class="" dir="auto" id="40ae5f94-5dce-81c0-969a-e416aadcec6f">8.2 調整背景</h3><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-819b-ae4a-f4d74179d0f8" start="1" type="1"><li>點選可獨立編輯的水彩元素。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8126-a516-d06789e489a6" start="2" type="1"><li>使用上方透明度功能。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-81e6-866d-e4bb12eb40af" start="3" type="1"><li>先試 65%～80%，再依畫面效果調整。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-81f6-bfff-ff1d878054d2" start="4" type="1"><li>若背景是單張圖片，可考慮以低透明度奶油白形狀營造主角附近的留白。</li></ol><h3 class="" dir="auto" id="40ae5f94-5dce-81f8-95ee-efa8dfd0893b">8.3 新增裝飾</h3><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8113-a4ce-cb5088848eca" start="1" type="1"><li>打開「元素」。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-81c6-9f32-d4c6921f1767" start="2" type="1"><li>輸入英文或中文搜尋詞。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-81a7-9141-f48ea75a83d8" start="3" type="1"><li>優先選擇沒有皇冠或 Pro 標示的免費素材。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8102-943b-f9cf64831a04" start="4" type="1"><li>調整顏色、尺寸、旋轉角度與位置。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8162-a8bb-f23ba24d88cb" start="5" type="1"><li>使用「位置」或圖層功能，確認素材在背景、兔兔或文字的正確前後順序。</li></ol><h3 class="" dir="auto" id="40ae5f94-5dce-81e7-ba28-f0d0ed0fc904">8.4 編輯標題</h3><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8167-a7df-fbbc172659f5"><li style="list-style-type:disc">若標題是文字框：調整字體、字距、文字效果與弧度；不同字體可用的效果可能不同。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8146-bbac-fc41ef0d824c"><li style="list-style-type:disc">若標題由獨立字母組成：逐一調整大小、間距與旋轉角度。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8145-838b-fc0dfa2b3c40"><li style="list-style-type:disc">若標題是圖片：無法直接像文字一樣改字型，需要替換素材或重新建立標題。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-816b-8482-f340a3949a1c">8.5 免費版注意事項</h3><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8134-9288-c5da3658a48b"><li style="list-style-type:disc">Canva 字體與素材庫會更新，搜尋結果和可用性可能不同。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8145-909e-e7de9b97d45b"><li style="list-style-type:disc">有皇冠或 Pro 標示的元素通常不是免費素材。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8192-9a0c-d23a91a72134"><li style="list-style-type:disc">透明背景下載通常屬於 Pro 功能；免費版可使用純色或保留背景的 PNG。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8135-a495-d3fda32c0dff"><li style="list-style-type:disc">一般社群圖可下載 PNG，維持正方形畫布即可。</li></ul><hr dir="auto" id="40ae5f94-5dce-816a-adb6-ce10286fc8bb"/><h2 class="" dir="auto" id="40ae5f94-5dce-8171-8fb3-cca5e92da406">9. 最後版本的取捨與建議</h2><h3 class="" dir="auto" id="40ae5f94-5dce-81d0-96a0-d42ad904945e">9.1 標題下方波浪線的比較</h3><p class="" dir="auto" id="40ae5f94-5dce-8169-a8f4-c0d6722bb9ca">曾比較兩個版本：</p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8129-8cb8-ef0631af008b"><li style="list-style-type:disc"><strong>版本一：沒有橘色波浪線。</strong></li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81bb-938c-f3c3b81eb3e4"><li style="list-style-type:disc">版本二：在標題下方加入橘色波浪線。</li></ul><p class="" dir="auto" id="40ae5f94-5dce-8165-90fe-e3ecf7cad652">最後較推薦<strong>版本一（沒有波浪線）</strong>，原因：</p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81da-9acb-dfac949061dd"><li style="list-style-type:disc">標題與兔兔耳朵之間較輕盈，有呼吸感。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81cf-9ae7-c4575fb36097"><li style="list-style-type:disc">不會讓標題區域變得太厚重。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-815c-b935-ec1be001c61b"><li style="list-style-type:disc">能保留原本蠟筆字的特色，不需要再增加一條相似色的裝飾線。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-816c-9970-ed15b5924ac2"><li style="list-style-type:disc">上方已有愛心、小花等元素，無須再加太多線條。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-8155-8eb4-dcb7f2086a41">9.2 上方裝飾</h3><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81ac-9283-ee3fcf618d66"><li style="list-style-type:disc">可以保留粉紅色愛心，作為標題左側的輕巧裝飾。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-81a3-84f0-e8043abf35f2"><li style="list-style-type:disc">愛心可稍微調整位置，避免太靠近兔兔耳朵。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-811f-bb6e-e4f3edcf7ba5"><li style="list-style-type:disc">右上角灰色花朵若與其他素材線條差異太大，可換成較粗、較柔和的蠟筆花朵；若整體看起來協調，也可以保留。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8174-a883-f9790313c67a"><li style="list-style-type:disc">不建議再加第二個大型標題或大型圖案。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-810c-a279-ca9cb28be4f6">9.3 最後一輪修改優先順序</h3><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-813e-bc59-fa0f24b580f6" start="1" type="1"><li>先檢查標題字母是否清楚、大小與間距是否自然。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8126-ace9-ee84c52e433a" start="2" type="1"><li>檢查標題與兔兔耳朵之間的距離。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-810c-af3c-cdb30be1a60c" start="3" type="1"><li>移開會干擾兔兔輪廓的背景塗鴉。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8102-b26b-d0221f7cd0b3" start="4" type="1"><li>檢查左右裝飾的視覺重量是否平衡。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8132-aa54-ccc9ae9b5181" start="5" type="1"><li>刪除或縮小過於醒目的抽象塗鴉。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8154-b83e-e0ff6ba3a143" start="6" type="1"><li>最後才補上少量小星星、愛心或動態線。</li></ol><hr dir="auto" id="40ae5f94-5dce-8177-b896-f8a1a8bc5e68"/><h2 class="" dir="auto" id="40ae5f94-5dce-812d-95b9-fb908bfc3a6f">10. Canva 搜尋關鍵字整理</h2><table class="simple-table" dir="ltr" id="40ae5f94-5dce-8174-8327-c2b9dfbe74fa"><thead class="simple-table-header"><tr dir="ltr" id="40ae5f94-5dce-8166-807f-d33d717feb8e"><th class="simple-table-header-color simple-table-header" id="\TaQ">素材需求</th><th class="simple-table-header-color simple-table-header" id="c&gt;@w">英文搜尋關鍵字</th><th class="simple-table-header-color simple-table-header" id="yJc@">中文搜尋關鍵字</th></tr></thead><tbody><tr dir="ltr" id="40ae5f94-5dce-81a1-8993-c5e5237e76b6"><td class="" id="\TaQ">蠟筆筆觸</td><td class="" id="c&gt;@w"><code>crayon texture</code>, <code>crayon stroke</code>, <code>wax crayon</code></td><td class="" id="yJc@">蠟筆筆觸、蠟筆紋理</td></tr><tr dir="ltr" id="40ae5f94-5dce-814d-b462-ee1830568604"><td class="" id="\TaQ">蠟筆塗鴉</td><td class="" id="c&gt;@w"><code>crayon scribble</code>, <code>crayon doodle</code></td><td class="" id="yJc@">蠟筆塗鴉</td></tr><tr dir="ltr" id="40ae5f94-5dce-81b8-8481-c0eb41e40d4e"><td class="" id="\TaQ">小星星</td><td class="" id="c&gt;@w"><code>doodle star</code>, <code>hand drawn tiny stars</code></td><td class="" id="yJc@">手繪星星、小星星塗鴉</td></tr><tr dir="ltr" id="40ae5f94-5dce-8197-b34b-e1c81b5c7ed5"><td class="" id="\TaQ">閃光</td><td class="" id="c&gt;@w"><code>crayon sparkle</code>, <code>tiny sparkle doodle</code></td><td class="" id="yJc@">蠟筆閃光、手繪閃光</td></tr><tr dir="ltr" id="40ae5f94-5dce-8176-b58f-f4f1cca81090"><td class="" id="\TaQ">花朵</td><td class="" id="c&gt;@w"><code>doodle flower</code>, <code>crayon flower</code></td><td class="" id="yJc@">手繪花朵、蠟筆花朵</td></tr><tr dir="ltr" id="40ae5f94-5dce-8102-b6a3-cfb815e9fbd8"><td class="" id="\TaQ">愛心</td><td class="" id="c&gt;@w"><code>crayon heart</code>, <code>hand drawn heart doodle</code></td><td class="" id="yJc@">蠟筆愛心、手繪愛心</td></tr><tr dir="ltr" id="40ae5f94-5dce-81b2-a742-ec8abfda350b"><td class="" id="\TaQ">動態線</td><td class="" id="c&gt;@w"><code>motion lines doodle</code>, <code>hand drawn swoosh</code></td><td class="" id="yJc@">手繪動態線、蠟筆曲線</td></tr><tr dir="ltr" id="40ae5f94-5dce-81fc-a122-def5b6efcbfb"><td class="" id="\TaQ">點點</td><td class="" id="c&gt;@w"><code>hand drawn dots</code>, <code>doodle dots</code></td><td class="" id="yJc@">手繪點點</td></tr><tr dir="ltr" id="40ae5f94-5dce-8182-8f9b-fb989711670e"><td class="" id="\TaQ">不規則底襯</td><td class="" id="c&gt;@w"><code>organic blob</code>, <code>hand drawn blob</code></td><td class="" id="yJc@">不規則色塊、手繪雲朵</td></tr><tr dir="ltr" id="40ae5f94-5dce-818c-99d2-cdd9d346666f"><td class="" id="\TaQ">紙張質感</td><td class="" id="c&gt;@w"><code>torn paper</code>, <code>paper cutout</code></td><td class="" id="yJc@">撕紙、紙張拼貼</td></tr></tbody></table><p class="" dir="auto" id="40ae5f94-5dce-8117-b126-c0ce0c370fa8"><strong>搜尋提醒：</strong> 優先選擇免費素材，並確認素材的線條粗細、顆粒感與作品原有風格一致。不要只因為素材可愛就加入。</p><h2 class="" dir="auto" id="40de5f94-5dce-809e-b841-c7ed4ce477e3">11.圖卡</h2><figure class="image" data-notion-image="%E5%85%94%E5%85%94%E8%B2%BC%E7%B4%99%E8%A8%AD%E8%A8%88%E8%A8%8E%E8%AB%96%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/8149.png" dir="ltr" id="40de5f94-5dce-8056-b79c-c2aa8c9742e3"><a href="%E5%85%94%E5%85%94%E8%B2%BC%E7%B4%99%E8%A8%AD%E8%A8%88%E8%A8%8E%E8%AB%96%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/8149.png"><img src="%E5%85%94%E5%85%94%E8%B2%BC%E7%B4%99%E8%A8%AD%E8%A8%88%E8%A8%8E%E8%AB%96%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/8149.png" style="width:1254px"/></a></figure><hr dir="auto" id="40ae5f94-5dce-81a1-8577-f18639aa1728"/><h2 class="" dir="auto" id="40ae5f94-5dce-81ca-a70a-e1a7200f42e2">核心設計原則總結</h2><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-81c3-9ec6-fbc13588bcc9" start="1" type="1"><li><strong>主角清楚：</strong> 兔兔是整張貼紙的中心，不讓裝飾搶走注意力。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-816f-bd90-e17f8f811111" start="2" type="1"><li><strong>標題有個性：</strong> 保留橘色蠟筆字的童年感，但仍要清楚好讀。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8141-b853-d70a74d75840" start="3" type="1"><li><strong>背景要退後：</strong> 水彩負責營造氣氛，適度留白讓角色突出。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-816f-b78b-f11a041b9d18" start="4" type="1"><li><strong>裝飾有主次：</strong> 大型元素少量、小型元素點綴，左右保持平衡。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8168-8da9-dc54c0959a7c" start="5" type="1"><li><strong>材質要呼應：</strong> 水彩、蠟筆與手繪塗鴉可以並存，但要有一致的視覺語言。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8100-b636-e1f2105f0c83" start="6" type="1"><li><strong>減法比加法重要：</strong> 空白不一定要填滿；每個元素都應該有存在的理由。</li></ol><blockquote class="" dir="auto" id="40ae5f94-5dce-81d6-a7b3-eb2d42af15ba">最後記住：這張貼紙最吸引人的地方，是它像童年圖畫本一樣自然、可愛又有一點不完美。修改時要讓設計更完整，而不是把原本的手繪個性磨掉。</blockquote><hr dir="auto" id="40ae5f94-5dce-80df-aac4-de41cb7d8850"/><h1 class="" dir="auto" id="40ae5f94-5dce-80a0-a850-f0a8e644015a">草莓蛋糕宣傳海報｜設計討論重點整理</h1><h2 class="" dir="auto" id="40ae5f94-5dce-80d8-ae23-cadd5374f985">目錄</h2><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-80ea-a8e3-edf14750e9de" start="1" type="1"><li>海報設計定位</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8052-a065-f47996c21054" start="2" type="1"><li>整體視覺與閱讀順序</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8078-809d-ebd3d9362a82" start="3" type="1"><li>各區塊設計重點<ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8067-a3bf-d79c3c1f2a14"><li style="list-style-type:disc">標題</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8057-a69d-de3cc230e6a5"><li style="list-style-type:disc">購買資訊視窗</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-809a-9b01-d3bcb80180b9"><li style="list-style-type:disc">裝飾元素</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8083-b8ad-d80af1c472a9"><li style="list-style-type:disc">蛋糕主視覺</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-807a-9786-d3bc38a4dc4f"><li style="list-style-type:disc">價格區塊</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80bb-8249-d6e42e2c1460"><li style="list-style-type:disc">配色與版面</li></ul></li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8043-ae55-e0137083b89e" start="4" type="1"><li>Canva 免費版素材搜尋關鍵字</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-803c-a8bd-cecf22d8d6f0" start="5" type="1"><li>修改優先順序</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8003-8796-d17c681062a2" start="6" type="1"><li>設計核心觀念</li></ol><ol class="numbered-list" dir="auto" id="40de5f94-5dce-80b3-bbcd-cf799b3d4bdd" start="7" type="1"><li>圖卡</li></ol><hr dir="auto" id="40ae5f94-5dce-80a7-9a69-c02623c5dfdc"/><h2 class="" dir="auto" id="40ae5f94-5dce-80d7-8e94-d753c34d1e20">1. 海報設計定位</h2><h3 class="" dir="auto" id="40ae5f94-5dce-8047-a0ec-cea4aaac52ca">核心風格</h3><p class="" dir="auto" id="40ae5f94-5dce-8053-a4cf-cabaa8f34519"><strong>復古電玩 × 粉紅甜點 × 90 年代電腦介面感</strong></p><p class="" dir="auto" id="40ae5f94-5dce-8048-8d36-cd41afd968b9">海報以寫實的草莓蛋糕照片作為商品主角，搭配像素字體、復古電腦視窗、滑鼠游標和 8-bit 裝飾，形成「在復古電腦介面中發現一份草莓蛋糕」的視覺概念。</p><h3 class="" dir="auto" id="40ae5f94-5dce-8005-9144-ef9b196630fa">設計原則</h3><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-809b-b730-ed6739771090"><li style="list-style-type:disc">保留復古電腦介面與寫實蛋糕之間的反差，這是海報最有辨識度的特色。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8004-917d-c8e29e2419b3"><li style="list-style-type:disc">以粉紅色、奶油色為主，莓果紅與青藍色作為局部強調色。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-801b-bcf4-e75fa128f40a"><li style="list-style-type:disc">盡量使用像素、幾何、矩形或階梯狀造型，維持視覺語言一致。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-802a-a7b0-d4e7fd510b9a"><li style="list-style-type:disc">不需要一直增加新素材；後期應以整理、刪減和統一風格為主。</li></ul><h2 class="" dir="auto" id="40ae5f94-5dce-804a-b6f7-e272016be4c8">2. 整體視覺與閱讀順序</h2><p class="" dir="auto" id="40ae5f94-5dce-8058-b8f0-eb61d750074e">建議讓觀眾依照以下順序閱讀：</p><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-800e-8b8f-fc6857d47073" start="1" type="1"><li><strong>主標題：</strong> 先辨識商品是 Strawberry Cake。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-807e-a11b-ed5dc2d56ff0" start="2" type="1"><li><strong>購買資訊：</strong> 接著看到電話與網站等訂購方式。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-808d-8c93-cb5f30c3ea6b" start="3" type="1"><li><strong>裝飾與游標：</strong> 利用像素閃光和滑鼠游標，將視線從視窗帶往蛋糕。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8093-9f6d-f44cfe7d651e" start="4" type="1"><li><strong>蛋糕照片：</strong> 清楚看見商品外觀，成為主要視覺焦點。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-804c-a4fe-f0f0ca983234" start="5" type="1"><li><strong>價格：</strong> 最後看到售價，形成購買誘因。</li></ol><p class="" dir="auto" id="40ae5f94-5dce-8052-adde-c9cbaa4cf775">標題、蛋糕和價格都要清楚，但不要讓價格貼紙或標題比商品本身更搶眼。蛋糕仍應是整張海報最重要的商品主體。</p><h2 class="" dir="auto" id="40ae5f94-5dce-80f4-8bed-ccab2625d478">3. 各區塊設計重點</h2><h3 class="" dir="auto" id="40ae5f94-5dce-807e-90fc-df0785eabefb">3.1 標題</h3><p class="" dir="auto" id="40ae5f94-5dce-8080-8e9f-edbce4a72e13"><strong>目前方向：</strong> 保留 <code>STRAWBERRY CAKE</code> 的復古像素／科技感字體，以及桃紅、青藍錯位陰影。</p><p class="" dir="auto" id="40ae5f94-5dce-80e2-bbf2-ced70823e117"><strong>設計注意：</strong></p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80eb-9756-eefad266dfe6"><li style="list-style-type:disc">標題左右不要太貼近畫布邊緣，保留適當呼吸空間。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8070-a8ec-fe0c7422592d"><li style="list-style-type:disc">若標題過度搶眼，可小幅縮小約 5–8%，但不要破壞原本的視覺特色。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80cd-a8cc-ecd8b9c94007"><li style="list-style-type:disc">兩行文字之間保持清楚間距，避免陰影彼此干擾。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80ca-bda0-d36e8ab098a2"><li style="list-style-type:disc">不必更換目前已建立風格的主標題字體。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-8005-af15-c4eeca707494">3.2 購買資訊視窗</h3><p class="" dir="auto" id="40ae5f94-5dce-808c-b208-cbfea8ec26a9"><strong>目前方向：</strong> 以復古電腦視窗呈現訂購資訊，保留視窗外框、捲軸和右下方的像素手指游標。</p><p class="" dir="auto" id="40ae5f94-5dce-801d-907a-eea180ef41f1"><strong>資訊層次：</strong></p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80ef-b7ea-c1d83fd37f49"><li style="list-style-type:disc">主標題：<code>HOW TO BUY?</code></li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8037-8c7d-e194d03e07a5"><li style="list-style-type:disc">次標題：<code>ORDER INFORMATION</code></li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8023-bdc9-ddd8f593920c"><li style="list-style-type:disc">主要內容：電話與網站</li></ul><p class="" dir="auto" id="40ae5f94-5dce-8044-bbc2-e7ff27f7464d"><strong>設計注意：</strong></p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8057-bc1e-fd56d12d9b32"><li style="list-style-type:disc"><code>ORDER INFORMATION</code> 比重複商品名稱更精簡，能讓視窗資訊更清楚。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80db-b206-e16b445a564d"><li style="list-style-type:disc">文字不要過長或擠滿欄位，保持易讀。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80d0-bada-c057a8e4418e"><li style="list-style-type:disc">電話、定位圖示最好使用相同風格：可全部採像素圖示，或全部採簡潔線條圖示。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80a6-95cf-ce55d26ce724"><li style="list-style-type:disc">避免一個圖示是像素風、另一個卻是立體 App 圖示，造成視覺不一致。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8037-ba0d-eecad4de0579"><li style="list-style-type:disc">確認電話號碼及網站正確，並實際測試網站能否開啟。海報上的網址曾讀作 <code>goodtteatcake.com</code>，定稿前務必核對實際網址拼寫。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-8023-8cbf-ebd903859f6f">3.3 裝飾元素</h3><p class="" dir="auto" id="40ae5f94-5dce-800e-a6e6-e398a726136e">目前使用的元素包括像素兔子、愛心、蝴蝶結、十字形符號、四角星／閃光和滑鼠游標。</p><p class="" dir="auto" id="40ae5f94-5dce-80cf-bcbd-f301f5a45b97"><strong>建議保留：</strong></p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-804e-91c0-d3049d3d51cd"><li style="list-style-type:disc">像素兔子：有角色感，可繼續放在電腦視窗附近，像是從視窗後面探出來。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80f7-9093-f66acc2233fe"><li style="list-style-type:disc">像素愛心：可保留大小不同的一大一小，形成一組裝飾。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8036-8cf5-e7cf177ec05c"><li style="list-style-type:disc">像素閃光：適合放在標題周圍或視窗與蛋糕之間，帶出電玩特效感。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8099-81ad-f765e435d094"><li style="list-style-type:disc">滑鼠游標：可引導視線，並呼應「點擊訂購」的概念。</li></ul><p class="" dir="auto" id="40ae5f94-5dce-8015-a68b-f6d1487e0647"><strong>建議調整：</strong></p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8069-9c2a-f133500f3dc7"><li style="list-style-type:disc">十字形裝飾數量不要太多，避免看起來像重複壁紙，也可能讓人聯想到醫療符號。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80b5-afdb-cb80cc644e89"><li style="list-style-type:disc">可用四角星、像素閃光或少量像素點點取代部分十字形。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-803f-8f9e-ef2198c4a119"><li style="list-style-type:disc">裝飾不要平均散布；應有疏密變化，避免每個角落都同樣熱鬧。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80f7-a383-d00e66c2f0cb"><li style="list-style-type:disc">左側蝴蝶結偏手繪線條風，與其他像素元素有些差異。可改用像素蝴蝶結，或減少數量、只保留一個。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80f7-aa04-ebb2a41ae601"><li style="list-style-type:disc">裝飾應陪襯商品，不要遮住蛋糕或與標題搶焦點。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-808f-aec5-cca02448426c">3.4 蛋糕主視覺</h3><p class="" dir="auto" id="40ae5f94-5dce-8073-9fa3-e8c15fea349b"><strong>目前方向：</strong> 使用寫實蛋糕照片，與像素背景形成反差。</p><p class="" dir="auto" id="40ae5f94-5dce-80cf-af03-c33ed4811632"><strong>設計注意：</strong></p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80b6-90a4-c76379508d16"><li style="list-style-type:disc">蛋糕應維持為整張海報的主要視覺焦點。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80ea-9e62-cb29dedfbcc7"><li style="list-style-type:disc">盡量保留蛋糕完整外觀，包括側面奶油、底部擠花和底座。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-808d-9aeb-d33278eb27d5"><li style="list-style-type:disc">避免價格框或其他裝飾遮住過多商品細節。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-805d-a0f4-febe4dd9f6be"><li style="list-style-type:disc">蛋糕周圍可以保留少量空間，讓商品輪廓更清楚。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8024-9b39-e07c366bd383"><li style="list-style-type:disc">可利用游標與少量像素閃光，讓視線從電腦視窗自然移向蛋糕，營造商品像是從螢幕中登場的感覺。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-80d7-a5ab-de64b94d3a66">3.5 價格區塊</h3><p class="" dir="auto" id="40ae5f94-5dce-803a-a13a-c814a338b578"><strong>修改方向：</strong> 從原本較突兀的紅色爆炸貼紙，改為粉紅／莓果色系的像素價格框。這是整體風格統一的重要調整。</p><p class="" dir="auto" id="40ae5f94-5dce-80f3-8a00-c26a4d33670b"><strong>目前建議：</strong></p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-808f-b75e-f826bb45b39f"><li style="list-style-type:disc">保留像素階梯邊角與矩形框造型。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8091-8ebb-ea4f445f79a5"><li style="list-style-type:disc">以淺粉紅或奶油色作為內部底色，搭配莓果紅邊框和文字。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-808f-be04-fbe1ce888202"><li style="list-style-type:disc">價格框可再小幅縮小約 5%，避免遮住蛋糕太多。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80d0-b2cb-fe55a34f83d7"><li style="list-style-type:disc">保持 <code>$800</code> 清楚醒目，但不要讓價格區塊的視覺重量超過蛋糕。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8019-8eb8-e7c48293e866"><li style="list-style-type:disc">邊框、<code>NEW PRICE</code> 和 <code>$800</code> 的紅色盡量統一，不要同時使用太多不同紅色。</li></ul><p class="" dir="auto" id="40ae5f94-5dce-8010-ab67-c2f60dd46b5c"><strong>曾討論的顏色參考：</strong></p><table class="simple-table" dir="ltr" id="40ae5f94-5dce-800d-b62c-cb18aae3f91d"><thead class="simple-table-header"><tr dir="ltr" id="40ae5f94-5dce-80bf-9dc1-eb43a4a50f64"><th class="simple-table-header-color simple-table-header" id="hF}X">色彩</th><th class="simple-table-header-color simple-table-header" id="&lt;@~Z">HEX</th><th class="simple-table-header-color simple-table-header" id="}Ygc">用途</th></tr></thead><tbody><tr dir="ltr" id="40ae5f94-5dce-801f-a760-f49626f56d41"><td class="" id="hF}X">莓果紅</td><td class="" id="&lt;@~Z"><code>#D94A67</code></td><td class="" id="}Ygc">價格框邊框與價格文字，可作為統一色</td></tr><tr dir="ltr" id="40ae5f94-5dce-8003-9e0a-fb337564536f"><td class="" id="hF}X">桃紅色</td><td class="" id="&lt;@~Z"><code>#E85BAF</code></td><td class="" id="}Ygc">呼應電腦視窗及粉紅裝飾</td></tr><tr dir="ltr" id="40ae5f94-5dce-8040-9aee-ff76316c3136"><td class="" id="hF}X">深櫻桃紅</td><td class="" id="&lt;@~Z"><code>#A92D48</code></td><td class="" id="}Ygc">少量強調色，呼應蛋糕上的櫻桃</td></tr></tbody></table><p class="" dir="auto" id="40ae5f94-5dce-8075-a420-f6c9fc8b226b">以上是可嘗試的色票，不必全部同時使用；以莓果紅作為價格區塊的統一色是較推薦的方向。</p><p class="" dir="auto" id="40ae5f94-5dce-8007-af91-d4e4fd36efb5"><strong>價格文字注意：</strong></p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8012-8667-deb09a73c755"><li style="list-style-type:disc">若確實是新調整的價格，可使用 <code>NEW PRICE</code>。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8057-9ea8-fc64747542d6"><li style="list-style-type:disc">若只是一般售價，則可改用 <code>PRICE</code> 或 <code>CAKE PRICE</code>，避免文字資訊不精確。</li></ul><h3 class="" dir="auto" id="40ae5f94-5dce-8029-8eaf-fc26fabe2db5">3.6 整體配色與版面</h3><p class="" dir="auto" id="40ae5f94-5dce-80a0-830f-c13c2a26af3b"><strong>建議色彩角色：</strong></p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80ee-a3e3-e0cf717b9221"><li style="list-style-type:disc">主色：粉紅、奶油色。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8018-a891-dfb2e1a232e4"><li style="list-style-type:disc">輔色：桃紅、莓果紅。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8044-a7b4-f4db06d7dc1e"><li style="list-style-type:disc">點綴色：青藍色，可呼應標題的錯位陰影。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80da-9f12-f1a262e5710e"><li style="list-style-type:disc">深色文字：選擇深莓紅或深色，確保資訊可讀。</li></ul><p class="" dir="auto" id="40ae5f94-5dce-80e1-9661-f07d2c7de22f"><strong>版面注意：</strong></p><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80e7-ad90-c62ac8e66509"><li style="list-style-type:disc">上方棋盤格與下方棋盤格可以互相呼應，但不要讓背景裝飾壓過商品。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80c2-b62f-c1d69a396f5c"><li style="list-style-type:disc">中間留白不必全部填滿，重點是讓視窗、游標與蛋糕之間有視覺連結。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-8015-af56-caf9681ac4b8"><li style="list-style-type:disc">若要補充中間空間，優先使用少量像素閃光或簡短商品標語，不要堆疊太多圖案。</li></ul><ul class="bulleted-list" dir="auto" id="40ae5f94-5dce-80a9-b4ea-fd93406ad2f3"><li style="list-style-type:disc">可讓畫面有疏有密：標題與視窗較集中，蛋糕周圍保留適量空間。</li></ul><h2 class="" dir="auto" id="40ae5f94-5dce-8044-a8a2-c43f902d7c5c">4. Canva 免費版素材搜尋關鍵字</h2><p class="" dir="auto" id="40ae5f94-5dce-80c4-92ba-e732a18b3a16">以下關鍵字可在 Canva「元素」搜尋欄使用。搜尋後可利用免費素材篩選，並留意是否有皇冠標誌（代表付費素材）。</p><h3 class="" dir="auto" id="40ae5f94-5dce-80c3-98e5-f2c0c64dd75c">像素風裝飾</h3><table class="simple-table" dir="ltr" id="40ae5f94-5dce-8052-9864-f33ee31debc7"><thead class="simple-table-header"><tr dir="ltr" id="40ae5f94-5dce-8069-a2c7-c45b9c4fcf23"><th class="simple-table-header-color simple-table-header" id="HTsB">英文關鍵字</th><th class="simple-table-header-color simple-table-header" id="K_}x">可搜尋的素材</th></tr></thead><tbody><tr dir="ltr" id="40ae5f94-5dce-8002-a2e4-e427b263e4af"><td class="" id="HTsB"><code>Pixel Sparkle</code></td><td class="" id="K_}x">像素閃光</td></tr><tr dir="ltr" id="40ae5f94-5dce-803e-b3da-ee8f3f7a3930"><td class="" id="HTsB"><code>Pixel Star</code></td><td class="" id="K_}x">像素星星</td></tr><tr dir="ltr" id="40ae5f94-5dce-80f3-bffb-d0026178a113"><td class="" id="HTsB"><code>8 Bit Sparkle</code></td><td class="" id="K_}x">8-bit 閃亮特效</td></tr><tr dir="ltr" id="40ae5f94-5dce-80ca-a1e4-fb0d48671b7a"><td class="" id="HTsB"><code>Pixel Heart</code></td><td class="" id="K_}x">像素愛心</td></tr><tr dir="ltr" id="40ae5f94-5dce-8030-baef-f8603c9bd6ce"><td class="" id="HTsB"><code>Pixel Dots</code></td><td class="" id="K_}x">像素點點</td></tr><tr dir="ltr" id="40ae5f94-5dce-80a4-b47e-ef527d166c91"><td class="" id="HTsB"><code>Pixel Squares</code></td><td class="" id="K_}x">像素方塊</td></tr><tr dir="ltr" id="40ae5f94-5dce-8019-ab23-d74b5fb305a4"><td class="" id="HTsB"><code>Pixel Cursor</code></td><td class="" id="K_}x">像素滑鼠游標</td></tr><tr dir="ltr" id="40ae5f94-5dce-8082-a299-efe7a42f18dc"><td class="" id="HTsB"><code>Pixel Arrow</code></td><td class="" id="K_}x">像素箭頭</td></tr></tbody></table><h3 class="" dir="auto" id="40ae5f94-5dce-80ed-8de4-e464740291da">復古電腦介面</h3><table class="simple-table" dir="ltr" id="40ae5f94-5dce-8027-85de-cb90f68a839c"><thead class="simple-table-header"><tr dir="ltr" id="40ae5f94-5dce-805d-bac5-c27df6b28b45"><th class="simple-table-header-color simple-table-header" id="kxtR">英文關鍵字</th><th class="simple-table-header-color simple-table-header" id="ePJb">可搜尋的素材</th></tr></thead><tbody><tr dir="ltr" id="40ae5f94-5dce-8004-a4c2-d97d34177475"><td class="" id="kxtR"><code>Retro Computer Window</code></td><td class="" id="ePJb">復古電腦視窗</td></tr><tr dir="ltr" id="40ae5f94-5dce-80c7-ace6-d9a544cdbc5f"><td class="" id="kxtR"><code>Pixel Window</code></td><td class="" id="ePJb">像素視窗</td></tr><tr dir="ltr" id="40ae5f94-5dce-80e1-bb6a-d9c5bc210c5e"><td class="" id="kxtR"><code>Pixel Dialog Box</code></td><td class="" id="ePJb">像素對話框／彈出視窗</td></tr><tr dir="ltr" id="40ae5f94-5dce-80f1-9187-e82378687e36"><td class="" id="kxtR"><code>Pixel Border</code></td><td class="" id="ePJb">像素邊框</td></tr><tr dir="ltr" id="40ae5f94-5dce-8070-aca3-e1b82461f4c1"><td class="" id="kxtR"><code>Pixel Frame</code></td><td class="" id="ePJb">像素框線</td></tr><tr dir="ltr" id="40ae5f94-5dce-8057-b086-f412453ffcf5"><td class="" id="kxtR"><code>Pixel Loading Bar</code></td><td class="" id="ePJb">像素載入條</td></tr><tr dir="ltr" id="40ae5f94-5dce-80a1-9b21-cc1e54a8140e"><td class="" id="kxtR"><code>Retro Progress Bar</code></td><td class="" id="ePJb">復古進度條</td></tr></tbody></table><h3 class="" dir="auto" id="40ae5f94-5dce-8093-a660-f18dcdb00113">甜點相關元素</h3><table class="simple-table" dir="ltr" id="40ae5f94-5dce-80c0-a215-d439e7717044"><thead class="simple-table-header"><tr dir="ltr" id="40ae5f94-5dce-8066-ab66-db3bff3e18ba"><th class="simple-table-header-color simple-table-header" id="ntlI">英文關鍵字</th><th class="simple-table-header-color simple-table-header" id="ivOi">可搜尋的素材</th></tr></thead><tbody><tr dir="ltr" id="40ae5f94-5dce-8011-8f55-c689f6b935af"><td class="" id="ntlI"><code>Pixel Cherry</code></td><td class="" id="ivOi">像素櫻桃</td></tr><tr dir="ltr" id="40ae5f94-5dce-803a-be0e-c18301294b8c"><td class="" id="ntlI"><code>Pixel Strawberry</code></td><td class="" id="ivOi">像素草莓</td></tr><tr dir="ltr" id="40ae5f94-5dce-8046-82d1-df6fbee876b5"><td class="" id="ntlI"><code>Pixel Dessert</code></td><td class="" id="ivOi">像素甜點</td></tr><tr dir="ltr" id="40ae5f94-5dce-80fd-b26b-dac65b1a822b"><td class="" id="ntlI"><code>8 Bit Cake</code></td><td class="" id="ivOi">8-bit 蛋糕</td></tr><tr dir="ltr" id="40ae5f94-5dce-80f4-a253-ecb490cc7f76"><td class="" id="ntlI"><code>Pixel Bow</code></td><td class="" id="ivOi">像素蝴蝶結</td></tr><tr dir="ltr" id="40ae5f94-5dce-802b-b45e-f3df94fe765a"><td class="" id="ntlI"><code>Pink Ribbon</code></td><td class="" id="ivOi">粉紅緞帶／蝴蝶結</td></tr></tbody></table><h3 class="" dir="auto" id="40ae5f94-5dce-800c-8443-dccab9ce9185">背景與紋理</h3><table class="simple-table" dir="ltr" id="40ae5f94-5dce-8097-9ec5-c804b0a35e8c"><thead class="simple-table-header"><tr dir="ltr" id="40ae5f94-5dce-80c1-8016-df032fec9d6c"><th class="simple-table-header-color simple-table-header" id="HnHb">英文關鍵字</th><th class="simple-table-header-color simple-table-header" id="k^Se">可搜尋的素材</th></tr></thead><tbody><tr dir="ltr" id="40ae5f94-5dce-80f8-a550-d2ca8c1617b0"><td class="" id="HnHb"><code>Pixel Checkerboard</code></td><td class="" id="k^Se">像素棋盤格</td></tr><tr dir="ltr" id="40ae5f94-5dce-8029-800c-cbbb35098bd0"><td class="" id="HnHb"><code>Retro Halftone</code></td><td class="" id="k^Se">復古網點紋理</td></tr><tr dir="ltr" id="40ae5f94-5dce-801b-ac25-f5f5f209f78f"><td class="" id="HnHb"><code>Pink Grain Texture</code></td><td class="" id="k^Se">粉色顆粒質感</td></tr><tr dir="ltr" id="40ae5f94-5dce-8092-8c13-e35bbe811106"><td class="" id="HnHb"><code>8 Bit Gradient</code></td><td class="" id="k^Se">像素漸層</td></tr><tr dir="ltr" id="40ae5f94-5dce-80d4-84ec-e286437174c3"><td class="" id="HnHb"><code>Retro Computer Grid</code></td><td class="" id="k^Se">復古電腦網格</td></tr><tr dir="ltr" id="40ae5f94-5dce-805b-aaff-d87c759c9ef7"><td class="" id="HnHb"><code>Pixel Sparkle Trail</code></td><td class="" id="k^Se">像素閃光軌跡</td></tr></tbody></table><p class="" dir="auto" id="40ae5f94-5dce-8065-85bd-d92972871109"><strong>優先搜尋的六個關鍵字：</strong> <code>Pixel Sparkle</code>、<code>Pixel Heart</code>、<code>Pixel Cursor</code>、<code>Pixel Dialog Box</code>、<code>Pixel Cherry</code>、<code>Pixel Border</code>。</p><h2 class="" dir="auto" id="40ae5f94-5dce-808d-92d1-ec54e3dbead6">5. 修改優先順序</h2><p class="" dir="auto" id="40ae5f94-5dce-8034-9b8f-debac620c33c">建議按照以下順序調整，避免一次修改太多而失去原本風格：</p><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-806a-8aef-d7cc61360518" start="1" type="1"><li><strong>統一圖示風格：</strong> 電話與定位圖示選擇同一套像素風或線條風。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8097-acd6-c427a53f1b92" start="2" type="1"><li><strong>調整價格框：</strong> 統一邊框與價格文字顏色；必要時再縮小約 5%，減少遮擋蛋糕。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8048-ba08-c5fea992e69e" start="3" type="1"><li><strong>整理背景裝飾：</strong> 減少重複十字形，加入少量像素閃光或點點。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8018-bd7c-d8ae672aaaf1" start="4" type="1"><li><strong>統一蝴蝶結風格：</strong> 改成像素蝴蝶結，或減少手繪蝴蝶結的數量。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-80d9-9d9a-c4d3d02523c4" start="5" type="1"><li><strong>檢查購買資訊：</strong> 精簡文字、確認電話與網站正確。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8083-9818-e769f3e70c6e" start="6" type="1"><li><strong>最後檢查視覺動線：</strong> 確認視線能從標題移到購買資訊，再到蛋糕與價格。</li></ol><h2 class="" dir="auto" id="40ae5f94-5dce-80cb-8cc7-dc1e76df6774">6. 設計核心觀念</h2><p class="" dir="auto" id="40ae5f94-5dce-8031-9816-d8f080c63254">這張海報最值得保留的特色是「復古電腦介面 × 寫實草莓蛋糕」的反差。後續修改不必一直增加素材，而應更重視以下四件事：</p><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8046-b22d-c57ca5e1570c" start="1" type="1"><li><strong>形狀一致：</strong> 多使用矩形、像素邊框、階梯狀邊角和幾何圖形。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8065-a518-e69d9bf5d367" start="2" type="1"><li><strong>顏色一致：</strong> 以粉紅、奶油色為主，莓果紅和青藍色少量點綴。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8006-a0ad-cfba605bad07" start="3" type="1"><li><strong>風格一致：</strong> 像素元素為主，避免混入太多不同風格的手繪或立體圖示。</li></ol><ol class="numbered-list" dir="auto" id="40ae5f94-5dce-8036-898c-e28fffc2e3c7" start="4" type="1"><li><strong>資訊清楚：</strong> 購買方式、商品主體與價格各自有明確位置和層次。</li></ol><p class="" dir="auto" id="40ae5f94-5dce-8058-aaad-d921d42704c2"><strong>最終設計方向：</strong> 保留復古電玩感，讓電腦視窗像訂購介面、游標像正在點擊購買，而蛋糕像是從螢幕中登場。每個元素都應該有功能，不只是為了填滿空間而存在。</p><h2 class="" dir="auto" id="40de5f94-5dce-806a-9764-d4ec778d1623">7.圖卡</h2><figure class="image" data-notion-image="%E5%85%94%E5%85%94%E8%B2%BC%E7%B4%99%E8%A8%AD%E8%A8%88%E8%A8%8E%E8%AB%96%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/8148.png" dir="ltr" id="40de5f94-5dce-80e3-9085-cfa199b3053f"><a href="%E5%85%94%E5%85%94%E8%B2%BC%E7%B4%99%E8%A8%AD%E8%A8%88%E8%A8%8E%E8%AB%96%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/8148.png"><img src="%E5%85%94%E5%85%94%E8%B2%BC%E7%B4%99%E8%A8%AD%E8%A8%88%E8%A8%8E%E8%AB%96%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/8148.png" style="width:1024px"/></a></figure><h1 class="" dir="auto" id="40ae5f94-5dce-8048-8d4c-dce18043d363">整體設計對話後心得</h1><p class="" dir="auto" id="40ae5f94-5dce-806f-b13b-d13a3bf9958a">因為我本身有使用過canva製作簡報和相關設計，所以對於操作頁面也算熟悉，在跟AI做對話的時候主要是希望他針對我做的設計方面有甚麼視覺上更好的修改和設計，我覺得AI在給予我元素讓我使用和調整版面上有很大的幫助，我有很多不知道的關鍵詞和製作方式，這也省了很多在製作的時間，修改上也比自己做設計來的快速且有效，不過我也沒有完全依照上面的指示做修改，有些部分我認為他修改後不好看我就自己有再做調整，AI在使用上還是有相對不好用的地方，雖然可以學到新的修改方式，但她的說明和想法很一致，因為我是免費版的關係所以他的思考邏輯都是同樣的，在使用上還有有不方便之處。</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
