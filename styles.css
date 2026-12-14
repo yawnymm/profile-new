@@ -24,3 +24,38 @@ body,button,input,textarea,select{font-family:var(--body)}
 @keyframes cat-bob{50%{transform:translateY(-4px)}}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px}.avatar-wrap{width:min(92%,480px)}.reading-cat{right:10px;top:auto;bottom:16px;transform:none;padding:6px 10px 6px 6px}.reading-cat-art{width:28px;height:28px}.reading-cat-label{font-size:12px}}
 @media(max-width:480px){.avatar-wrap{width:90%}.avatar-sticker{right:-8px;bottom:10px;font-size:11px}.reading-cat{bottom:12px;right:10px}}
+
+
+/* AI learning section: follows the existing Y2K pink / pixel-cat portfolio system. */
+.learning-section{padding-top:58px;padding-bottom:68px}
+.learning-intro{margin:0 0 26px;background:#fff2f8}
+.learning-intro-inner{padding:22px 26px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+.learning-stamp{display:inline-block;background:var(--yellow);border:1.5px solid #e5b85b;border-radius:20px;padding:3px 11px;color:var(--berry);font-family:var(--pixel);font-size:11px;letter-spacing:.04em}
+.learning-intro-inner h3{margin:8px 0 5px;color:var(--berry);font-size:22px;font-weight:900}
+.learning-intro-inner p{margin:0;max-width:760px;font-size:14px;line-height:1.8}
+.learning-cat{min-width:180px;text-align:center;color:var(--berry);background:var(--yellow);border:2px dashed #dba75b;border-radius:18px;padding:15px 18px;transform:rotate(2deg)}
+.learning-cat span{display:block;font-size:31px;line-height:1.4}
+.learning-cat small{display:block;font-family:var(--pixel);font-size:10px;letter-spacing:.04em}
+.learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.learning-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);border:2px solid var(--border);border-radius:19px;box-shadow:4px 5px 0 #dca1bc;transition:transform .2s,box-shadow .2s}
+.learning-card:hover{transform:translateY(-4px);box-shadow:5px 8px 0 #dca1bc}
+.learning-cover{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(135deg,#ffe8f2,#fff2bc);border-bottom:1.5px solid var(--border)}
+.learning-cover img{width:100%;height:100%;display:block;object-fit:contain;padding:8px;transition:transform .3s}
+.learning-card:hover .learning-cover img{transform:scale(1.025)}
+.learning-number{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#fffaf0eF;border:1.5px solid var(--border);color:var(--berry);font-family:var(--pixel);font-size:13px;font-weight:bold;box-shadow:2px 2px 0 #dca1bc}
+.learning-open{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fffafc;border:2px solid var(--border);color:var(--berry);font-size:19px;box-shadow:2px 3px 0 #dca1bc;transition:.2s}
+.learning-card:hover .learning-open{background:var(--hot);color:#fff;transform:rotate(8deg)}
+.learning-info{display:flex;flex-direction:column;flex:1;padding:15px 17px 17px}
+.learning-tag{font-family:var(--pixel);font-size:10px;letter-spacing:.04em;color:var(--berry)}
+.learning-info h3{min-height:2.5em;margin:4px 0 7px;color:var(--berry);font-size:18px;line-height:1.4;font-weight:900;overflow-wrap:anywhere}
+.learning-info p{margin:0 0 12px;font-size:13px;line-height:1.7;flex:1}
+.learning-link{align-self:flex-start;color:#b04776;font-size:13px;font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.learning-link:hover{color:var(--hot)}
+.learning-footnote{text-align:center;margin:24px 0 0;color:#986177;font-size:12px}
+.learning-footnote span{color:var(--hot)}
+@media(max-width:900px){.learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.learning-section{padding-top:45px}.learning-intro-inner{grid-template-columns:1fr}.learning-cat{justify-self:center;min-width:190px}}
+@media(max-width:560px){.learning-grid{grid-template-columns:1fr}.learning-info h3{min-height:0}.learning-info{padding:15px 16px}.learning-intro-inner{padding:18px}.learning-intro-inner h3{font-size:20px}}
+
+/* Calendar project card: preserve the complete A5 cover artwork. */
+.calendar-feature .work-image{background:#fff0f6}.calendar-feature .work-image img{object-fit:contain;padding:10px;background:#fff0f6}
