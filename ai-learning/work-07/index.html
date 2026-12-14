@@ -1,0 +1,818 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>金星設計獎分析與貓咪水杯製作草稿｜AI 共學紀錄</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="從金星設計獎得獎包裝出發，分析評選標準，並發展貓咪造型環保吸管杯的參賽構想。" name="description"/><style>
+.ai-learning-return{position:fixed!important;right:18px!important;bottom:18px!important;z-index:999999!important;display:inline-flex!important;align-items:center!important;gap:8px!important;padding:10px 16px!important;border:2px solid #bd668b!important;border-radius:999px!important;background:#fffafc!important;color:#8f315c!important;text-decoration:none!important;font-family:'Zen Maru Gothic','Noto Sans TC',sans-serif!important;font-size:14px!important;font-weight:900!important;line-height:1.4!important;box-shadow:3px 4px 0 #dca1bc!important;transition:transform .2s,background .2s!important}
+.ai-learning-return:hover{background:#fff2bc!important;transform:translateY(-3px)!important}
+@media(max-width:600px){.ai-learning-return{right:10px!important;bottom:10px!important;padding:8px 12px!important;font-size:12px!important}}
+</style></head><body><a aria-label="返回個人作品集的 AI 共學區" class="ai-learning-return" href="../../index.html#ai-learning">← 返回 AI 共學</a><article class="page sans" id="2d4e5f94-5dce-835e-ad43-81516c6a3b54"><header><h1 class="page-title" dir="auto">金星設計獎分析與貓咪環保杯參賽構想紀錄</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 class="" dir="auto" id="416e5f94-5dce-8146-80fe-da1b4c6ac9f4">一、討論起點：從得獎作品學習包裝設計</h2><p class="" dir="auto" id="416e5f94-5dce-813f-8de6-f6232839f5dd">這次討論以台灣金星設計獎 2021 年「大眾零售商品包裝設計類／學生組」優異獎作品 <strong>《運動內衣－蝴蝶造型手提包裝》</strong> 為參考，希望透過分析得獎作品，理解包裝設計如何結合創意、美感、功能與市場應用，並將觀察轉化成自己的參賽構想。</p><h3 class="" dir="auto" id="416e5f94-5dce-8179-b1e4-e87ca4e20ccb">參考作品基本資料</h3><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8197-8631-c7e4337d946a"><li style="list-style-type:disc"><strong>作品名稱：</strong> 運動內衣－蝴蝶造型手提包裝</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81f7-8c53-f79cd71711fd"><li style="list-style-type:disc"><strong>競賽年度：</strong> 2021</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8129-b99f-e9edd50c6ab0"><li style="list-style-type:disc"><strong>競賽類別：</strong> 大眾零售商品包裝設計類</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81c0-b72b-f115573f1490"><li style="list-style-type:disc"><strong>參賽組別：</strong> 學生組</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-814d-bbb6-c541b38741e9"><li style="list-style-type:disc"><strong>獲獎結果：</strong> 優異獎</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8123-b1d8-caa6587cd9ea"><li style="list-style-type:disc"><strong>作品團隊：</strong> 台南應用科技大學視覺傳達設計系學生團隊</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81fb-8d23-f54365bbf36e"><li style="list-style-type:disc"><strong>作品頁面：</strong> <a href="https://taiwantstar.com/info">https://taiwantstar.com/info</a></li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-80af-b436-dc60adca3942"><li style="list-style-type:disc"><a href="https://chatgpt.com/share/6af57dea-bc60-83ee-b0ed-17b7fb815ec1">與GPT對話連結</a></li></ul><h3 class="" dir="auto" id="416e5f94-5dce-8174-a207-eb6e4aeef8e7">作品特色觀察</h3><p class="" dir="auto" id="416e5f94-5dce-8118-a858-f0312c5753d2">作品以蝴蝶作為包裝的主要造型，並將蝴蝶的自然特徵轉化成包裝結構與使用功能：</p><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81ad-bb93-cfc8f5e0a1f0" start="1" type="1"><li><strong>翅膀成為包裝外殼：</strong> 蝴蝶翅膀不只是印在包裝上的裝飾，而是構成整體外型的重要部分。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-810b-843b-cd7d5731ab58" start="2" type="1"><li><strong>觸角意象轉化為提把：</strong> 將蝴蝶特徵與手提功能結合，使造型與用途產生關聯。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8185-b56e-c78430ce7038" start="3" type="1"><li><strong>收合與展開形成視覺變化：</strong> 消費者打開包裝後，能看見蝴蝶展翅的樣貌，讓開箱過程也成為設計體驗。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8152-a291-d112bcb7060c" start="4" type="1"><li><strong>多層結構創造立體感：</strong> 黑色外框與內部彩色圖案相互搭配，透過層次、鏤空與輪廓變化呈現翅膀的豐富感。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8109-923f-c13c2d9b640e" start="5" type="1"><li><strong>色彩與圖案具有自然感：</strong> 翅膀圖案由多種色彩、形狀及紋理組合而成，不是單一色塊，呼應蝴蝶翅膀的多樣性。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81ca-ad21-f046a96c442e" start="6" type="1"><li><strong>品牌形象與造型呼應：</strong> 作品可見 Be Fairy 品牌標誌；蝴蝶、自然、輕盈與優雅等意象，能與品牌形象形成聯想。</li></ol><h3 class="" dir="auto" id="416e5f94-5dce-815e-bd58-f2429c470028">自己對作品的初步解讀</h3><p class="" dir="auto" id="416e5f94-5dce-81e0-a948-f2dc9f8df44a">我認為蝴蝶不只象徵美麗與優雅，也可以延伸為女性的自由、舒展與自信。運動內衣與女性身體活動、舒適及自在有關，因此「展翅」能成為產品意象的延伸。蝴蝶也讓人聯想到台灣豐富的自然生態，不過在沒有設計者原始說明的情況下，這應視為觀者的延伸解讀，而非確定的創作原意。</p><hr dir="auto" id="416e5f94-5dce-81ab-863a-daa5344171ba"/><h2 class="" dir="auto" id="416e5f94-5dce-815d-8b11-c560cee756a4">二、金星設計獎的四項評分標準</h2><p class="" dir="auto" id="416e5f94-5dce-81ae-a0ea-fecd43cd0c6e">本次討論採用以下四項評分標準作為作品分析依據：</p><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8185-823d-c1b618855170" start="1" type="1"><li><strong>美感性：</strong> 視覺品質、色彩、構圖、整體美學。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81e6-a2f0-c82dd1601633" start="2" type="1"><li><strong>創意性：</strong> 設計概念是否具有新意與創新性。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8196-92af-ca9d09719eb9" start="3" type="1"><li><strong>應用性：</strong> 市場需求、商業開發可能及生活應用價值。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81a5-9b03-f970f8550974" start="4" type="1"><li><strong>技術性：</strong> 製作技術、材料、功能與技術成熟度。</li></ol><p class="" dir="auto" id="416e5f94-5dce-8161-a5ec-ef87431a25c3">分析時要區分「作品目前呈現出的優點」與「仍需要測試或證明的部分」，不能把推測當成評審的正式意見。</p><h2 class="" dir="auto" id="416e5f94-5dce-8160-b482-fcce1a4a7e8c">三、蝴蝶包裝的四項評分分析</h2><h3 class="" dir="auto" id="416e5f94-5dce-8112-89bc-c8d55b6bd3d0">1. 美感性</h3><p class="" dir="auto" id="416e5f94-5dce-8162-b906-e3cd4d8eadba"><strong>優勢：</strong></p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-812a-a1b2-c14f4d510db0"><li style="list-style-type:disc">蝴蝶輪廓清楚，辨識度高。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81ef-a076-ddc0ac7448de"><li style="list-style-type:disc">黑色外框與粉紅、藍、綠、橘等色彩形成對比，讓內部圖案更突出。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81d2-8083-ca34aa08fa9c"><li style="list-style-type:disc">翅膀圖案具有多樣的形狀、色彩及紋理，呈現類似自然翅膀的豐富層次。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81b2-8073-d368824a0e8f"><li style="list-style-type:disc">多層結構與鏤空安排增加立體感。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8171-95eb-c684c4620418"><li style="list-style-type:disc">蝴蝶造型與品牌所帶出的自然、輕盈意象具有一致性。</li></ul><p class="" dir="auto" id="416e5f94-5dce-8153-bb58-e1a006fe049f"><strong>可再檢視之處：</strong></p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8157-b765-f5df9d5c1b74"><li style="list-style-type:disc">翅膀內部圖案較豐富，是否需要更明確的視覺主次？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-810f-8989-db888bd6760f"><li style="list-style-type:disc">品牌標誌與商品資訊是否足夠清楚？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81f6-b9c5-e879009af8bb"><li style="list-style-type:disc">消費者遠距離觀看時，是否能同時辨認造型與品牌？</li></ul><h3 class="" dir="auto" id="416e5f94-5dce-81b1-88a3-de63344c1711">2. 創意性</h3><p class="" dir="auto" id="416e5f94-5dce-8132-a276-f1dc7f462a49"><strong>優勢：</strong></p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8137-9a92-e2fc57b44a0c"><li style="list-style-type:disc">將蝴蝶翅膀轉化為包裝外殼，而不是只將蝴蝶印在普通包裝上。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8193-9696-cac17954fed5"><li style="list-style-type:disc">將蝴蝶特徵與手提功能結合。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-813e-b71f-df509e0f23ae"><li style="list-style-type:disc">透過收合、展開的過程，讓消費者參與包裝造型的變化。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81c7-9b1d-e368ea5b3bc1"><li style="list-style-type:disc">造型、結構及開箱體驗彼此連結，概念容易被理解與記住。</li></ul><p class="" dir="auto" id="416e5f94-5dce-81ee-bd69-f89b64b3970f"><strong>可再深化之處：</strong></p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8104-a17c-e7b9be53cd3f"><li style="list-style-type:disc">蝴蝶也能用於香水、化妝品、飾品等商品，仍可思考它與運動內衣之間是否有更專屬的連結。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-815b-a292-fabafc4e9db4"><li style="list-style-type:disc">若能把展翅意象與女性運動、身體自由、舒適及自信連結，概念會更完整。</li></ul><h3 class="" dir="auto" id="416e5f94-5dce-81d2-adbc-cc89a3771f18">3. 應用性</h3><p class="" dir="auto" id="416e5f94-5dce-8197-bce9-cfe5e3f4dea3"><strong>優勢：</strong></p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-814e-b13e-f4c8b3100eeb"><li style="list-style-type:disc">特殊外型能提高商品辨識度，讓產品在一般服飾包裝中更容易吸引注意。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-810b-94cc-c27dff248eaa"><li style="list-style-type:disc">包裝可能增加品牌記憶與分享意願。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8182-bbe2-ceefc10b3f4c"><li style="list-style-type:disc">展開效果能提升開箱體驗。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-813e-bca1-d97b961cdfbf"><li style="list-style-type:disc">若材質與結構耐用，包裝有機會在拆封後繼續使用。</li></ul><p class="" dir="auto" id="416e5f94-5dce-818f-a20c-e9ce481d0199"><strong>需要驗證之處：</strong></p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81bd-b6a1-d567ade233bb"><li style="list-style-type:disc">特殊輪廓、多層結構及加工程序是否提高成本？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-819b-bfe6-f902e99fbbfc"><li style="list-style-type:disc">是否容易收納、堆疊、倉儲及運輸？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8122-a325-ee9f2dfca342"><li style="list-style-type:disc">是否能有效保護商品，兼顧防塵、防潮與衛生？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8137-88ed-cb6b91a698c9"><li style="list-style-type:disc">消費者是否真的願意持續使用包裝？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-811c-850c-ec50d7e5cab3"><li style="list-style-type:disc">品牌是否有合適的價格定位與市場客群？</li></ul><p class="" dir="auto" id="416e5f94-5dce-819e-928a-e1c6a8a4fea9">應用性不等於「越便宜越好」，而是設計是否能創造值得使用、值得採用的價值，以及是否有合理的市場發展方式。</p><h3 class="" dir="auto" id="416e5f94-5dce-8189-be46-d27934faee2f">4. 技術性</h3><p class="" dir="auto" id="416e5f94-5dce-8183-8dde-cd1d953e3180"><strong>已呈現的部分：</strong></p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8135-8a28-ef537aa062e2"><li style="list-style-type:disc">作品有實體造型與收折示意，不只停留在平面圖像。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-811b-b1f8-d200ab18417a"><li style="list-style-type:disc">有考慮展開、收合後的尺寸變化。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81de-92b1-fce99d103272"><li style="list-style-type:disc">多層結構、鏤空輪廓與提把整合，呈現一定的結構設計能力。</li></ul><p class="" dir="auto" id="416e5f94-5dce-81ab-b1d5-c575f96e146e"><strong>仍需驗證的部分：</strong></p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81a1-88b3-d649d1aefbc7"><li style="list-style-type:disc">多次收折後是否容易破損？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-811c-9037-c32a6cde6804"><li style="list-style-type:disc">提把與接合處能否承受商品重量？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81dd-806b-e5b1710b9b72"><li style="list-style-type:disc">材料是否適合實際使用？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-814d-909d-f82cbf25aa45"><li style="list-style-type:disc">特殊裁切與組裝是否能穩定製作？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8127-9aff-d8916695b4a3"><li style="list-style-type:disc">消費者能否直覺地展開、收折及攜帶？</li></ul><h3 class="" dir="auto" id="416e5f94-5dce-8114-9dbb-e58085ada3b3">綜合判斷</h3><p class="" dir="auto" id="416e5f94-5dce-8183-95b7-e0494f971ed3">這件作品最突出的部分是創意性與美感性：蝴蝶造型具有辨識度，並且成功與包裝結構及開箱體驗結合。相較之下，商業量產、材料成本、耐用度、運輸及實際使用情境，從目前可見的作品資料還無法充分判斷。</p><p class="" dir="auto" id="416e5f94-5dce-8179-8e0c-c3671c7b30b9">因此，作品獲得優異獎而非更高獎項的原因，只能提出合理推測，不能當成評審的正式評語。可能的差距包括：產品問題解決程度尚未充分說明、量產與市場定位資料不足，以及結構耐用性與技術成熟度仍需要更多測試。</p><hr dir="auto" id="416e5f94-5dce-8190-9211-f2d4cbd6faf2"/><h2 class="" dir="auto" id="416e5f94-5dce-81b0-85f1-c202590f0e52">四、對設計與商業化的看法</h2><p class="" dir="auto" id="416e5f94-5dce-814f-b2d9-c5f6033dc39e">討論過程中，我提出自己的看法：<strong>好的設計不應只為了便宜與大量生產，也應該優先追求創意。</strong> 如果所有商品都只追求成本最低、形式普通且容易大量複製，設計就可能失去創造新可能的意義。</p><p class="" dir="auto" id="416e5f94-5dce-81f1-bc9c-d0317f4240a7">一開始具有創意的產品，可能因為新穎、製作方式尚未成熟或市場尚未認識，而有較高的成本。但只要產品確實好用、具有價值，透過口碑、網路分享與消費者使用經驗，就有機會逐漸擴大市場。</p><p class="" dir="auto" id="416e5f94-5dce-810b-8fba-d102cf6fd546">這裡也要區分兩種成本：</p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81da-bf52-fa7da271fee2"><li style="list-style-type:disc"><strong>行銷成本：</strong> 口碑與社群分享可能帶來曝光，降低部分宣傳成本。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-810f-aaea-c6f9f6663738"><li style="list-style-type:disc"><strong>生產成本：</strong> 仍需要透過製程改善、材料採購、標準化及規模經濟，才有機會降低單位成本。</li></ul><p class="" dir="auto" id="416e5f94-5dce-813e-8d89-ffc5a4e32bb0">因此，設計不必一開始就大量生產，也可以先以限定款、聯名款或小規模測試確認市場反應，再逐步改善製程。</p><h3 class="" dir="auto" id="416e5f94-5dce-8158-9733-f6b62a760ea3">對四項評分標準的進一步理解</h3><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81fb-a9f4-cef27ee83d35"><li style="list-style-type:disc"><strong>美感性：</strong> 是否具有完整的視覺品質與美學表現。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-813e-a997-e22558c3cab3"><li style="list-style-type:disc"><strong>創意性：</strong> 是否提出不同於既有產品的新想法。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81a3-b4c9-ff8a809658fd"><li style="list-style-type:disc"><strong>應用性：</strong> 是否創造值得消費者使用、品牌採用的實際價值，而不只是追求低價。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81ef-954a-ce0f73770e70"><li style="list-style-type:disc"><strong>技術性：</strong> 是否有能力將創意轉化為可實現、可使用的產品，而不只是看能否大量生產。</li></ul><p class="" dir="auto" id="416e5f94-5dce-81fa-91a0-d503d88b756d">我的核心想法是：<strong>設計不只是讓創意適應市場，也可以透過創意讓市場看見新的可能。</strong> 商業化需要考慮成本與實際條件，但不應在創作一開始就犧牲所有創新。</p><hr dir="auto" id="416e5f94-5dce-81f7-9691-fd953dd7ec5a"/><h2 class="" dir="auto" id="416e5f94-5dce-81d8-9baf-ec69592a0fe6">五、自己的參賽構想：貓咪造型環保吸管杯</h2><h3 class="" dir="auto" id="416e5f94-5dce-81cf-99c3-cf8e0be63243">核心概念</h3><p class="" dir="auto" id="416e5f94-5dce-81ce-9985-f7474885575e">以貓咪為主要造型，將貓咪的身體特徵轉化為環保杯的外觀與功能，結合可重複使用的飲用杯、品牌聯名及動物保護倡議。</p><p class="" dir="auto" id="416e5f94-5dce-814f-ad1f-f3ea2f2aada3">作品希望不只是一個可愛的貓咪杯，而是讓消費者在日常使用環保杯的同時，認識流浪動物、領養代替購買、反對棄養及虐待動物等議題。</p><h3 class="" dir="auto" id="416e5f94-5dce-8149-9802-f5ceb9e45296">產品造型與功能</h3><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81d8-b9d8-ee8fe8b5eb51" start="1" type="1"><li><strong>貓咪杯身：</strong> 以坐姿貓咪作為杯子的外部造型，並可發展橘貓、虎斑、三花、賓士貓、布偶貓等不同花色及款式。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-816a-982a-e4b737e313ea" start="2" type="1"><li><strong>尾巴提把：</strong> 尾巴從杯身側面延伸，依照原始草稿向外彎曲，再往上回勾，作為手提把；不使用時也希望能掛在包包或掛勾上。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81a1-98f4-cc1878ee0333" start="3" type="1"><li><strong>吸管：</strong> 吸管可以搭配同款貓咪的毛色或斑紋，讓杯身與配件形成完整的視覺系統。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81bb-ba6b-fdc33b3c753b" start="4" type="1"><li><strong>貓咪吸管套：</strong> 不是單純裝飾，而是一隻小貓抱住吸管的造型。吸管套能完整罩住吸管開口，不使用時防止灰塵及異物進入；飲用時可以取下或移開。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81d9-86f7-e6e7cedc2bcc" start="5" type="1"><li><strong>杯身內外結構：</strong> 內部希望使用 304 不鏽鋼，負責實際飲用、耐用及清潔；外部則以貓咪造型為主，兼顧美觀與握持使用。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81ca-bd7e-f4a5edfcb902" start="6" type="1"><li><strong>重複使用：</strong> 產品定位為可長期使用的環保杯，而不是一次性使用後丟棄的商品。</li></ol><h3 class="" dir="auto" id="416e5f94-5dce-81d0-8c39-f4b409468507">對原始草稿的修正與確認</h3><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81b2-8e46-c608030657f7"><li style="list-style-type:disc">尾巴必須保留草稿中的彎曲方式：由杯身右側延伸，向外形成弧線，再往上回勾，而不是改成一般直立把手或簡單圓環。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-813c-83e7-d11aa731af18"><li style="list-style-type:disc">吸管套必須是「小貓抱著吸管」的造型，並具有完整遮住吸管開口、防塵的功能。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8159-a7f2-f4351a13ec88"><li style="list-style-type:disc">杯身以坐姿貓咪為主體，外觀可以依照不同貓咪品種或花色發展系列。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81dd-814a-f3cead3d7b50"><li style="list-style-type:disc">外部負責造型，內部以 304 不鏽鋼作為實用的飲用內膽；兩者需要整合成可清潔、可重複使用的產品。</li></ul><h3 class="" dir="auto" id="416e5f94-5dce-817a-b53e-cd1e602bd70d">產品設計需要研究的問題</h3><p class="" dir="auto" id="416e5f94-5dce-818e-b12d-f75a50a835b7"><strong>尾巴提把：</strong></p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81d6-84ed-c111b39d3e33"><li style="list-style-type:disc">手指是否容易穿入及握持？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81d8-af7e-e21d010d908c"><li style="list-style-type:disc">裝滿飲料後，尾巴與杯身的連接處是否能承重？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-818a-ac39-cda916fd614c"><li style="list-style-type:disc">掛在包包或掛勾時，杯子是否穩定？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8126-b9bc-db2e012b60f1"><li style="list-style-type:disc">尾巴是否容易碰撞、勾到物品或造成重心偏移？</li></ul><p class="" dir="auto" id="416e5f94-5dce-8120-b82b-c2df0a71aa95"><strong>杯身與內膽：</strong></p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8140-a474-e684c133ad52"><li style="list-style-type:disc">杯底是否平穩，放在桌面時會不會傾倒？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81ea-ad9b-f380220fbafd"><li style="list-style-type:disc">內膽與外部造型如何固定？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8132-a776-e36eeaa8273e"><li style="list-style-type:disc">杯口、杯蓋及吸管是否密合、防漏？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81db-9d6f-dddf7ebe7d48"><li style="list-style-type:disc">貓咪耳朵、四肢等凸出部位是否容易碰撞或損壞？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81fe-be6a-d32edcff64a9"><li style="list-style-type:disc">內部是否平滑、容易清洗，不會因外觀造型產生衛生死角？</li></ul><p class="" dir="auto" id="416e5f94-5dce-81fc-ad59-cdeae0f22940"><strong>吸管套：</strong></p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8100-bff6-fb5a1f870028"><li style="list-style-type:disc">能否完整覆蓋吸管開口？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-818f-970e-c60a482f616d"><li style="list-style-type:disc">是否容易拆卸、移動與清洗？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-818b-b5f2-d5f94d2c697b"><li style="list-style-type:disc">是否能避免使用時遺失？</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8163-bd6b-f5992bcc2bcf"><li style="list-style-type:disc">材料是否適合接觸食品，並避免藏污納垢？</li></ul><p class="" dir="auto" id="416e5f94-5dce-8108-9061-f71bb1f42900"><strong>材料與環保：</strong></p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81a4-830a-dc34101a5f8d"><li style="list-style-type:disc">研究 304 不鏽鋼內膽及外部造型材料的搭配。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81c6-ae32-e6e5080312e6"><li style="list-style-type:disc">評估重量、耐用度、成本、加工方式及清潔便利性。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81fd-93e3-f227d7186dee"><li style="list-style-type:disc">確認杯子是否能讓消費者長期使用，真正減少一次性杯具與吸管的使用。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81e0-bfff-f8de77299c72"><li style="list-style-type:disc">包裝本身也應避免不必要的材料與過度包裝。</li></ul><hr dir="auto" id="416e5f94-5dce-816d-bf3e-f4d46716d0ea"/><h2 class="" dir="auto" id="416e5f94-5dce-8119-b035-eef21de16965">六、品牌合作與動物保護倡議</h2><h3 class="" dir="auto" id="416e5f94-5dce-81c1-ae6e-eed292bb4363">1. 與手搖飲品牌合作</h3><p class="" dir="auto" id="416e5f94-5dce-810a-a188-d7f5dff51eab">希望與手搖飲店合作，讓環保杯不只是一件單獨販售的商品，而是能融入日常消費情境。</p><p class="" dir="auto" id="416e5f94-5dce-8187-836f-f3e96f224ae4">可能的合作方式：</p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-81ff-82f6-c1a2bca09965"><li style="list-style-type:disc">消費者自備或使用指定環保杯購買飲料，搭配說出倡議口號 <strong>「保護動物人人有責」</strong>，即可折抵部分費用。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-819e-9e0c-fff2e694d592"><li style="list-style-type:disc">手搖飲店販售貓咪環保杯，並推出飲料加環保杯的套餐或聯名組合，增加商品曝光與使用機會。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8100-971e-e84fc9b6bf96"><li style="list-style-type:disc">透過不同貓咪花色推出系列款，吸引消費者認識並收藏，但仍以實際使用為主要目的。</li></ul><h3 class="" dir="auto" id="416e5f94-5dce-8169-a760-e03a12f20bfc">2. 與動保協會或動物之家合作</h3><p class="" dir="auto" id="416e5f94-5dce-81ff-a177-f77fa1f9c8f8">希望邀請動物保護團體參與企劃，讓公益理念有實際合作對象與資訊來源。</p><p class="" dir="auto" id="416e5f94-5dce-814e-8600-fc4a93c1aff8">可能的合作方向：</p><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8106-b077-f74b98108f0f"><li style="list-style-type:disc">在商品或包裝上加入 QR Code，連結合作團體網站，讓消費者查看領養資訊、動物照護及動保相關內容。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8179-a546-f008390d7c2d"><li style="list-style-type:disc">透過預購頁面或商品介紹，讓消費者認識流浪動物與領養代替購買的理念。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8196-953a-f6fe3dacec6b"><li style="list-style-type:disc">規劃將部分收益捐助動物之家或合作團體，並清楚說明捐款方式、比例及使用去向。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8194-b218-c2e09c63676a"><li style="list-style-type:disc">與動保團體合作宣導活動，分享待領養動物資訊及正確飼養觀念。</li></ul><ul class="bulleted-list" dir="auto" id="416e5f94-5dce-8194-abea-c213b7d7f340"><li style="list-style-type:disc">爭取合作、授權、宣傳資源或贊助，協助後續打樣與推廣。</li></ul><p class="" dir="auto" id="416e5f94-5dce-8122-996a-d323eed57d5e">上述均為規劃方向，尚未代表已取得任何品牌、協會或動物之家的合作承諾。即使尚未找到合作夥伴，產品本身也應先具備完整的設計價值與功能。</p><h3 class="" dir="auto" id="416e5f94-5dce-8133-afb1-fd04b4b4c1d1">3. 公益理念</h3><p class="" dir="auto" id="416e5f94-5dce-8176-9112-c7512c70a7a9">希望讓消費者透過日常使用環保杯，接觸並關心動物保護議題。商品不只傳達「可愛的貓咪」，也能傳達尊重生命、領養代替購買、反對棄養與虐待動物的理念。</p><hr dir="auto" id="416e5f94-5dce-8106-bb70-efaf612da253"/><h2 class="" dir="auto" id="416e5f94-5dce-8131-a7bf-d797561ac81b">七、以金星獎四項標準檢視自己的作品</h2><table class="simple-table" dir="ltr" id="416e5f94-5dce-8164-aacd-cdedb31b6f89"><thead class="simple-table-header"><tr dir="ltr" id="416e5f94-5dce-8154-9b96-c4e383fd9f0e"><th class="simple-table-header-color simple-table-header" id="&gt;mwA">評分標準</th><th class="simple-table-header-color simple-table-header" id="vU;Y">目前構想的優勢</th><th class="simple-table-header-color simple-table-header" id="TxU^">後續需要補強的部分</th></tr></thead><tbody><tr dir="ltr" id="416e5f94-5dce-81bb-a738-efdc33fb4ef2"><td class="" id="&gt;mwA">美感性</td><td class="" id="vU;Y">多種貓咪品種及花色；貓咪杯身、尾巴、吸管與吸管套形成系列視覺</td><td class="" id="TxU^">建立一致的造型比例、色彩規範、品牌識別與系列設計規則</td></tr><tr dir="ltr" id="416e5f94-5dce-81ba-b61b-d9a32a42fc0c"><td class="" id="&gt;mwA">創意性</td><td class="" id="vU;Y">尾巴兼具提把與掛勾；坐姿貓咪成為杯身；小貓抱住吸管形成防塵套</td><td class="" id="TxU^">讓造型與功能真正整合，避免只有外觀可愛但沒有實際用途</td></tr><tr dir="ltr" id="416e5f94-5dce-814e-9c3f-c8b404a7cf96"><td class="" id="&gt;mwA">應用性</td><td class="" id="vU;Y">可重複使用；可與手搖飲品牌合作；結合折抵、套餐、預購與公益捐款</td><td class="" id="TxU^">驗證攜帶、清潔、耐用、消費者接受度、價格及合作模式</td></tr><tr dir="ltr" id="416e5f94-5dce-819b-88d5-c2f1a646a1d1"><td class="" id="&gt;mwA">技術性</td><td class="" id="vU;Y">規劃 304 不鏽鋼內膽與外部造型分工</td><td class="" id="TxU^">研究結構固定、尾巴承重、密封防漏、材料安全、加工及打樣測試</td></tr></tbody></table><h3 class="" dir="auto" id="416e5f94-5dce-8175-8318-c9c2e5be50dd">重要提醒：參賽類別與包裝設計的連結</h3><p class="" dir="auto" id="416e5f94-5dce-81e9-978c-c598c6b2463d">目前的構想首先是一個產品設計概念。如果要參加「大眾零售商品包裝設計類」，除了環保杯本體，也需要發展完整的零售包裝系統，清楚呈現包裝如何保護、收納、展示及傳達商品資訊。</p><p class="" dir="auto" id="416e5f94-5dce-810c-88a5-e3eb90063d95">可規劃的包裝內容包括：</p><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81b8-b4ac-e454b85749db" start="1" type="1"><li><strong>外部包裝盒：</strong> 保護杯身及配件，方便展示、運輸與零售陳列。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8114-94bb-c3a68f80f37c" start="2" type="1"><li><strong>內部固定結構：</strong> 固定杯子、杯蓋、吸管及吸管套，避免運送碰撞。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8134-a3cc-dc1a262d7a22" start="3" type="1"><li><strong>品牌視覺：</strong> 建立貓咪系列的名稱、標誌、色彩與包裝圖像。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-815c-a434-d22d9ca64811" start="4" type="1"><li><strong>貓咪角色資訊：</strong> 介紹不同貓咪花色及角色，並可連結動保知識。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81f7-b96a-e0ef5d802fed" start="5" type="1"><li><strong>公益資訊：</strong> 以 QR Code 或資訊卡連結合作團體、領養資訊及捐款說明。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81a8-ad6a-e7fa1cb6b0b3" start="6" type="1"><li><strong>包裝再利用：</strong> 評估外盒是否能有合理的二次用途，但不要為了增加功能而造成過度包裝。</li></ol><p class="" dir="auto" id="416e5f94-5dce-81ae-adb9-e17470aa7c1d">如此才能讓參賽內容不只有一個可愛的杯子，而是呈現產品、包裝、品牌及公益溝通的完整設計。</p><hr dir="auto" id="416e5f94-5dce-816d-b0e5-facfccf69ad4"/><h2 class="" dir="auto" id="416e5f94-5dce-8160-96ad-e73eebe295c9">八、後續開發流程</h2><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81f6-98ab-ef65bed204a5" start="1" type="1"><li><strong>確立設計概念：</strong> 整理核心理念、目標消費者、產品需求與動物保護主張。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8146-9482-cca9a87feb31" start="2" type="1"><li><strong>發展產品造型：</strong> 完成杯身、尾巴提把、杯蓋、吸管及貓咪吸管套的正面、側面與立體草圖。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-81a3-b8fd-d32aa561ed55" start="3" type="1"><li><strong>研究材料與技術：</strong> 比較內膽與外殼材料，研究重量、耐用、食品接觸安全、清潔及製作方式。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8188-b969-f9636cc09b26" start="4" type="1"><li><strong>發展零售包裝：</strong> 設計外盒、內部固定結構、品牌視覺及公益資訊。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8162-82cf-feba666b2353" start="5" type="1"><li><strong>規劃商業與公益合作：</strong> 整理手搖飲品牌合作方式、折抵機制、聯名販售、預購資訊及捐款流程。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8153-b755-d6e04296d8cd" start="6" type="1"><li><strong>製作實體原型：</strong> 透過打樣測試提把承重、杯身穩定、密封、防塵、清潔及使用體驗。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8188-adeb-de361e7c0b1d" start="7" type="1"><li><strong>收集回饋並修改：</strong> 邀請潛在消費者測試，依據實際使用情況修正產品與包裝。</li></ol><ol class="numbered-list" dir="auto" id="416e5f94-5dce-8121-9a77-d8b4b14b6bbc" start="8" type="1"><li><strong>整理參賽呈現：</strong> 準備設計理念、四項評分標準說明、產品結構圖、材料說明、使用情境、包裝展示及測試結果。</li></ol><hr dir="auto" id="416e5f94-5dce-811c-9942-cda8e6820889"/><h2 class="" dir="auto" id="416e5f94-5dce-81b4-b88b-d00e39e5db26">九、圖卡與作品資料放置區</h2><h3 class="" dir="auto" id="416e5f94-5dce-8126-aaf8-e10eee318a1f">1. 參考得獎作品圖卡放置區</h3><blockquote class="" dir="auto" id="416e5f94-5dce-8190-a388-d42697a7e4da">在此放置《運動內衣－蝴蝶造型手提包裝》的分析圖卡。</blockquote><figure class="image" data-notion-image="%E9%87%91%E6%98%9F%E8%A8%AD%E8%A8%88%E7%8D%8E%E5%88%86%E6%9E%90%E8%88%87%E8%B2%93%E5%92%AA%E7%92%B0%E4%BF%9D%E6%9D%AF%E5%8F%83%E8%B3%BD%E6%A7%8B%E6%83%B3%E7%B4%80%E9%8C%84/%E8%9D%B4%E8%9D%B6%E5%8C%85%E8%A3%9D%E8%A8%AD%E8%A8%88%E7%8D%8E%E9%A0%85%E5%88%86%E6%9E%90%E5%9C%96_infographics.png" dir="ltr" id="416e5f94-5dce-808c-b6bd-e45f11699292"><a href="%E9%87%91%E6%98%9F%E8%A8%AD%E8%A8%88%E7%8D%8E%E5%88%86%E6%9E%90%E8%88%87%E8%B2%93%E5%92%AA%E7%92%B0%E4%BF%9D%E6%9D%AF%E5%8F%83%E8%B3%BD%E6%A7%8B%E6%83%B3%E7%B4%80%E9%8C%84/%E8%9D%B4%E8%9D%B6%E5%8C%85%E8%A3%9D%E8%A8%AD%E8%A8%88%E7%8D%8E%E9%A0%85%E5%88%86%E6%9E%90%E5%9C%96_infographics.png"><img src="%E9%87%91%E6%98%9F%E8%A8%AD%E8%A8%88%E7%8D%8E%E5%88%86%E6%9E%90%E8%88%87%E8%B2%93%E5%92%AA%E7%92%B0%E4%BF%9D%E6%9D%AF%E5%8F%83%E8%B3%BD%E6%A7%8B%E6%83%B3%E7%B4%80%E9%8C%84/%E8%9D%B4%E8%9D%B6%E5%8C%85%E8%A3%9D%E8%A8%AD%E8%A8%88%E7%8D%8E%E9%A0%85%E5%88%86%E6%9E%90%E5%9C%96_infographics.png" style="width:703.9861450195312px"/></a></figure><h3 class="" dir="auto" id="416e5f94-5dce-81bc-9983-f593eac042f5">2. 個人作品原始草稿放置區</h3><blockquote class="" dir="auto" id="416e5f94-5dce-8147-b12c-c7827da0ab95">在此放置最初的貓咪環保杯手繪草稿，保留原始尾巴彎曲方向、坐姿杯身及吸管套構想。</blockquote><figure class="image" data-notion-image="%E9%87%91%E6%98%9F%E8%A8%AD%E8%A8%88%E7%8D%8E%E5%88%86%E6%9E%90%E8%88%87%E8%B2%93%E5%92%AA%E7%92%B0%E4%BF%9D%E6%9D%AF%E5%8F%83%E8%B3%BD%E6%A7%8B%E6%83%B3%E7%B4%80%E9%8C%84/%E7%84%A1%E6%A8%99%E9%A1%8C125.png" dir="ltr" id="416e5f94-5dce-801f-8996-f3e863b1d71f"><a href="%E9%87%91%E6%98%9F%E8%A8%AD%E8%A8%88%E7%8D%8E%E5%88%86%E6%9E%90%E8%88%87%E8%B2%93%E5%92%AA%E7%92%B0%E4%BF%9D%E6%9D%AF%E5%8F%83%E8%B3%BD%E6%A7%8B%E6%83%B3%E7%B4%80%E9%8C%84/%E7%84%A1%E6%A8%99%E9%A1%8C125.png"><img src="%E9%87%91%E6%98%9F%E8%A8%AD%E8%A8%88%E7%8D%8E%E5%88%86%E6%9E%90%E8%88%87%E8%B2%93%E5%92%AA%E7%92%B0%E4%BF%9D%E6%9D%AF%E5%8F%83%E8%B3%BD%E6%A7%8B%E6%83%B3%E7%B4%80%E9%8C%84/%E7%84%A1%E6%A8%99%E9%A1%8C125.png" style="width:703.9861450195312px"/></a></figure><h3 class="" dir="auto" id="416e5f94-5dce-81ef-af4d-f32ca7be9be4">3. 貓咪環保杯概念效果圖放置區</h3><blockquote class="" dir="auto" id="416e5f94-5dce-81b2-98e8-f304da720162">由於GPT有生成上限，我請Gemini幫我生成出我的作品長相</blockquote><p class="" dir="auto" id="416e5f94-5dce-8055-851f-f98bc4d7ff8f"><a href="https://share.gemini.google/7JZCR7BziJXQ">Gemini對話連結</a></p><figure class="image" data-notion-image="%E9%87%91%E6%98%9F%E8%A8%AD%E8%A8%88%E7%8D%8E%E5%88%86%E6%9E%90%E8%88%87%E8%B2%93%E5%92%AA%E7%92%B0%E4%BF%9D%E6%9D%AF%E5%8F%83%E8%B3%BD%E6%A7%8B%E6%83%B3%E7%B4%80%E9%8C%84/Gemini_Generated_Image_u53mqeu53mqeu53m.jpeg" dir="ltr" id="416e5f94-5dce-8025-9c73-e54c06ec11f4"><a href="%E9%87%91%E6%98%9F%E8%A8%AD%E8%A8%88%E7%8D%8E%E5%88%86%E6%9E%90%E8%88%87%E8%B2%93%E5%92%AA%E7%92%B0%E4%BF%9D%E6%9D%AF%E5%8F%83%E8%B3%BD%E6%A7%8B%E6%83%B3%E7%B4%80%E9%8C%84/Gemini_Generated_Image_u53mqeu53mqeu53m.jpeg"><img src="%E9%87%91%E6%98%9F%E8%A8%AD%E8%A8%88%E7%8D%8E%E5%88%86%E6%9E%90%E8%88%87%E8%B2%93%E5%92%AA%E7%92%B0%E4%BF%9D%E6%9D%AF%E5%8F%83%E8%B3%BD%E6%A7%8B%E6%83%B3%E7%B4%80%E9%8C%84/Gemini_Generated_Image_u53mqeu53mqeu53m.jpeg" style="width:703.9861450195312px"/></a></figure><figure class="image" data-notion-image="%E9%87%91%E6%98%9F%E8%A8%AD%E8%A8%88%E7%8D%8E%E5%88%86%E6%9E%90%E8%88%87%E8%B2%93%E5%92%AA%E7%92%B0%E4%BF%9D%E6%9D%AF%E5%8F%83%E8%B3%BD%E6%A7%8B%E6%83%B3%E7%B4%80%E9%8C%84/Gemini_Generated_Image_8t02bs8t02bs8t02.jpeg" dir="ltr" id="416e5f94-5dce-8073-8003-f8943f93cbd1"><a href="%E9%87%91%E6%98%9F%E8%A8%AD%E8%A8%88%E7%8D%8E%E5%88%86%E6%9E%90%E8%88%87%E8%B2%93%E5%92%AA%E7%92%B0%E4%BF%9D%E6%9D%AF%E5%8F%83%E8%B3%BD%E6%A7%8B%E6%83%B3%E7%B4%80%E9%8C%84/Gemini_Generated_Image_8t02bs8t02bs8t02.jpeg"><img src="%E9%87%91%E6%98%9F%E8%A8%AD%E8%A8%88%E7%8D%8E%E5%88%86%E6%9E%90%E8%88%87%E8%B2%93%E5%92%AA%E7%92%B0%E4%BF%9D%E6%9D%AF%E5%8F%83%E8%B3%BD%E6%A7%8B%E6%83%B3%E7%B4%80%E9%8C%84/Gemini_Generated_Image_8t02bs8t02bs8t02.jpeg" style="width:703.9861450195312px"/></a></figure><hr dir="auto" id="416e5f94-5dce-8105-a92d-f20ce5b22987"/><h2 class="" dir="auto" id="416e5f94-5dce-81bf-a8fc-fb732f2b88cb">十、心得與反思撰寫區</h2><h3 class="" dir="auto" id="416e5f94-5dce-8168-b7cb-d94230234926">1. 從參考作品學到的設計觀念</h3><p class="" dir="auto" id="416e5f94-5dce-811d-b98e-ffeec14ca74b">其實我看到這個作品我覺得很驚豔，因為往常的包裝大部分都是製作大量且一樣的紙袋包裝，可以想到用蝴蝶的方式呈現且有不同的斑紋我覺得讓我很驚訝，我在看的時候比較困惑為何這個作品只有拿到優異獎而不是更高，與AI討論後才知道原來不只是看設計，也看他的實用性和有多少人願意買單，價格如何等等，但我自己覺得若是一開始就要設計廣為人知又不想花太多經費，屬實是一件很困難的事，設計的初衷應該是實用和創意，但好像商業的介入有時候抹滅了創意原本的想法，只能選擇折衷，我想這也是台灣廣告市場目前遇到最大的問題，沒有人願意花大錢設計廣告，成本越壓越低產出低品質廣告而將前投在其他部分，導致廣告和設計品質降低，一個好的原創好像需要很多的贊助和人脈才能形成，我想這也是我從設計裡看到的台灣現在困境。</p><h3 class="" dir="auto" id="416e5f94-5dce-810e-9c59-d1424aa5d7c8">2. 自己的創作動機與理念</h3><p class="" dir="auto" id="416e5f94-5dce-81fa-ba94-c3dd49f93432">我希望用貓咪做成環保杯，我想的是做成吸管杯，以貓咪的尾巴做成提把，尾巴後面可以勾起來，除了提著之外不用的時候也可以掛著，貓咪坐著的形象是杯身，可以設計很多種不同品種的貓咪，吸管可以是同款貓咪斑紋的，並附有一個吸管套，吸管套是一隻小貓咪抱東西的形象，放在吸管吸取出，防止灰塵等物體進入杯子，並且跟手搖飲品牌合作，使用此杯子並說出口號｢保護動物人人有責」即可折抵費用，並且手搖飲店也有販售杯子，可以以套餐方式售賣讓更多人知道並且使用，在一般購買方面可以掃描預購進入動保協會網站看資訊增加曝光率讓我們想宣傳的理念有更多人知道，可以將收益捐款給動物之家等等，以這種方式讓更多人參與其中，我想我的設計有用到評分標準的美感性、創意性及應用性，因為還沒有實際製作，並不知道技術上如何，但目前是草稿階段，我想貓咪也是台灣常見的動物，且大眾都知道，而貓咪在台灣常常也是流浪動物，想藉此機會提倡領養代替購買和杜絕棄養和虐待動物等，感覺也可以跟動保協會合作談看看，說不定可以拿到合作機會和贊助金，以此提升技術可能性和應用性。</p><h3 class="" dir="auto" id="416e5f94-5dce-815c-be8d-d00614e3be9d">3. 對創意與商業化的想法</h3><p class="" dir="auto" id="416e5f94-5dce-8105-915c-f7f45e432e50">材質方面可能要想外部需要甚麼材質才能避免一摔就破的窘境又不會消耗太多的資金。並且需要研究組合套餐和手搖飲合作需要談甚麼條件和有甚麼好處可以吸引大家合作。</p><h3 class="" dir="auto" id="416e5f94-5dce-8167-9f5b-dbf99e49888a">4. 下一步的修改方向與自我檢討</h3><p class="" dir="auto" id="416e5f94-5dce-8158-82bf-de3e70ec871b">目前似乎需要資金以及初步製作出實際產品才能知道有哪些需要修改的部分，當然很大的問題還是期使我需要多少成本去製作這個設計，若是要量產，也需要開模才能製作一個全新原創的杯子，再來就是有多少人會響應，我想我需要製作更多社群媒體貼文和經營社群才能讓更多人知道這個作品的意義和背後的故事，所以以草稿階段來說，我想現在已經足夠完善</p><hr dir="auto" id="416e5f94-5dce-8156-a07d-cd7dcf37c98b"/><h2 class="" dir="auto" id="416e5f94-5dce-81e0-955a-d62a3041f0b7">十一、目前的核心設計主張</h2><p class="" dir="auto" id="416e5f94-5dce-8163-bf5f-ed934355cc4c"><strong>以貓咪為造型核心，將尾巴轉化為提把與掛勾，並以小貓抱住吸管的造型設計可拆式防塵套；透過 304 不鏽鋼內膽與可重複使用的杯身，結合手搖飲品牌及動物保護團體合作，讓日常飲用行為成為支持環保與動物保護的契機。</strong></p><p class="" dir="auto" id="416e5f94-5dce-819a-9e87-dbdbe4e1a159">作品希望兼顧美感、創意、應用與技術，並讓產品本身、零售包裝及公益理念成為一套完整的設計。</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
