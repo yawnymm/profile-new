@@ -1,0 +1,819 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>桃園流-好市有戲｜AI 共學紀錄</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="從展覽資訊、策展概念、展場呈現與互動體驗，記錄《好市有戲》的觀察與設計分析。" name="description"/><style>
+.ai-learning-return{position:fixed!important;right:18px!important;bottom:18px!important;z-index:999999!important;display:inline-flex!important;align-items:center!important;gap:8px!important;padding:10px 16px!important;border:2px solid #bd668b!important;border-radius:999px!important;background:#fffafc!important;color:#8f315c!important;text-decoration:none!important;font-family:'Zen Maru Gothic','Noto Sans TC',sans-serif!important;font-size:14px!important;font-weight:900!important;line-height:1.4!important;box-shadow:3px 4px 0 #dca1bc!important;transition:transform .2s,background .2s!important}
+.ai-learning-return:hover{background:#fff2bc!important;transform:translateY(-3px)!important}
+@media(max-width:600px){.ai-learning-return{right:10px!important;bottom:10px!important;padding:8px 12px!important;font-size:12px!important}}
+</style></head><body><a aria-label="返回個人作品集的 AI 共學區" class="ai-learning-return" href="../../index.html#ai-learning">← 返回 AI 共學</a><article class="page sans" id="b10e5f94-5dce-833d-930f-811a2ae76b91"><header><h1 class="page-title" dir="auto">《好市有戲》展覽觀察與設計分析</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h3 class="" dir="auto" id="3ede5f94-5dce-81f0-8fee-ccefcb11f8b4">2026 台灣設計展《桃園流》｜青埔展區 A7</h3><p class="" dir="auto" id="3ede5f94-5dce-80de-9588-e8dc78e4a4da"><a href="https://chatgpt.com/share/6abf6a27-5cb0-83ee-af3a-41a68eaa4fc5">GPT對話連結</a></p><h2 class="" dir="auto" id="3ede5f94-5dce-8173-bb69-c1f1b2def272">目錄</h2><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-81c6-b24c-c2192e00c91f" start="1" type="1"><li>展覽基本資訊</li></ol><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-81ce-a3a5-e0265d8ca246" start="2" type="1"><li>策展與創作團隊</li></ol><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-817a-b97d-f8daedd8b4e9" start="3" type="1"><li>核心策展概念</li></ol><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-8161-85b4-dd316521d8ab" start="4" type="1"><li>展場與作品呈現</li></ol><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-8117-b61a-e211ed4caa71" start="5" type="1"><li>互動體驗與觀眾角色</li></ol><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-8166-9bc0-e05879173ff3" start="6" type="1"><li>《好市有戲》與《桃園流》的關係</li></ol><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-8173-bd21-e42c0792a0e3" start="7" type="1"><li>展覽投入、收益與效益</li></ol><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-814b-a978-eff05e16cea4" start="8" type="1"><li>設計初衷與觀眾感受</li></ol><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-8117-a9fb-efa8796e5198" start="9" type="1"><li>英文標題 MarKEts, ActioN! 的設計觀察</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3ede5f94-5dce-8129-871e-ffd0df9881f5" start="10" type="1"><li>多感官、VR／AR與互動設計的延伸思考</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3ede5f94-5dce-8112-99ff-f8676a92d536" start="11" type="1"><li>觀展時的觀察框架</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3ede5f94-5dce-816d-a072-f1812c39f747" start="12" type="1"><li>圖卡、照片與自拍整理區</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3ede5f94-5dce-8199-a93d-c7e0608a9f19" start="13" type="1"><li>觀展心得</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3ede5f94-5dce-81b4-8e40-f5fd5fb773e9" start="14" type="1"><li>觀展後設計分析</li></ol><hr dir="auto" id="3ede5f94-5dce-818c-9e0e-d38afc20e30f"/><h1 class="" dir="auto" id="3ede5f94-5dce-818f-b1df-f5e1f3eff7fb">1. 展覽基本資訊</h1><table class="simple-table" dir="ltr" id="3ede5f94-5dce-813c-988b-cf3bfba12820"><thead class="simple-table-header"><tr dir="ltr" id="3ede5f94-5dce-81a2-ab0c-edf54f397548"><th class="simple-table-header-color simple-table-header" id="`OjG">項目</th><th class="simple-table-header-color simple-table-header" id="{VpV">資訊</th></tr></thead><tbody><tr dir="ltr" id="3ede5f94-5dce-8116-addc-f1ec61b3dd8f"><td class="" id="`OjG">展覽</td><td class="" id="{VpV">好市有戲</td></tr><tr dir="ltr" id="3ede5f94-5dce-8154-9d47-cce23e75e723"><td class="" id="`OjG">英文主視覺</td><td class="" id="{VpV">MarKEts, ActioN!</td></tr><tr dir="ltr" id="3ede5f94-5dce-81e5-86ef-e3e1e70a1053"><td class="" id="`OjG">所屬展覽</td><td class="" id="{VpV">2026 台灣設計展《桃園流》</td></tr><tr dir="ltr" id="3ede5f94-5dce-812a-8c77-c6022cea0da9"><td class="" id="`OjG">展區</td><td class="" id="{VpV">青埔展區 A7</td></tr><tr dir="ltr" id="3ede5f94-5dce-8187-b172-c071bf025b9c"><td class="" id="`OjG">地點</td><td class="" id="{VpV">桃園會展中心</td></tr><tr dir="ltr" id="3ede5f94-5dce-81d9-ae2b-f0a263c90d91"><td class="" id="`OjG">展期</td><td class="" id="{VpV">2026/09/24–2026/10/11</td></tr><tr dir="ltr" id="3ede5f94-5dce-816c-a5d0-eeced42eb4cf"><td class="" id="`OjG">策展單位</td><td class="" id="{VpV">平凡製作 studio ordinary</td></tr><tr dir="ltr" id="3ede5f94-5dce-81be-9195-c5ae9eaccb04"><td class="" id="`OjG">策展人</td><td class="" id="{VpV">黃銘彰</td></tr><tr dir="ltr" id="3ede5f94-5dce-8137-8503-e2bbd65d5a90"><td class="" id="`OjG">展場設計</td><td class="" id="{VpV">草原市務所 UMEADOW</td></tr></tbody></table><p class="" dir="auto" id="3ede5f94-5dce-81b1-a819-f70ce0698ff1">官方敘事以台灣代表性的商圈與市場為對象，從經營者、消費者、設計師等不同角色，看見設計如何介入商圈脈動，串連人、場域與服務。</p><p class="" dir="auto" id="3ede5f94-5dce-81e4-9b48-f59aaf1a2f99"><strong>核心概念：市場不只是交易場所，而是一座每天都有人登場、互動、停留與離開的城市舞台。</strong></p><hr dir="auto" id="3ede5f94-5dce-814d-94ab-f3985520e9ea"/><h1 class="" dir="auto" id="3ede5f94-5dce-8175-ac0b-ca27bd4eb620">2. 策展與創作團隊</h1><h2 class="" dir="auto" id="3ede5f94-5dce-8148-ba05-dccf8b807f30">平凡製作 studio ordinary</h2><p class="" dir="auto" id="3ede5f94-5dce-819f-8bea-f7668d03994a">官方介紹強調透過編輯與企畫處理內容，從平凡日常尋找能觸動人的故事，並將地方脈絡轉化為現場。</p><p class="" dir="auto" id="3ede5f94-5dce-815a-9ad5-fc099f21a267">過去作品／展覽包含 2025 台灣設計展「平安行」、320+1<br/>嘉義市城市博覽會「嘉私選物」、2024 有事青年節「emo<br/>人生」、2023「實驗新嘉義」、2021 台灣設計展「剛剛好的城市」等。</p><h2 class="" dir="auto" id="3ede5f94-5dce-8170-a9bd-f3914ec35edc">策展人｜黃銘彰</h2><p class="" dir="auto" id="3ede5f94-5dce-8127-84fb-e993cb344bd2">平凡製作 studio ordinary<br/>創辦人暨創意總監；曾任藝文媒體主編，具有文化展會策展經驗，長期關注地方，擅長從內容出發梳理脈絡，再將故事轉化為現場。</p><h2 class="" dir="auto" id="3ede5f94-5dce-81ee-937c-c23720f552eb">展場設計｜草原市務所 UMEADOW</h2><p class="" dir="auto" id="3ede5f94-5dce-817a-9ccd-f84f37704c05">2019<br/>年成立，專注建築專業與策展思維，與不同領域專家合作，重視內容、空間體驗與互動。在本展中把市場常見元素轉化為展覽空間。</p><h2 class="" dir="auto" id="3ede5f94-5dce-8138-82c8-ee0f454898a6">官方列出的合作架構</h2><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-811a-8aba-ffe8683508bb"><li style="list-style-type:disc">指導：經濟部</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81ca-8b74-cd6953ad8b47"><li style="list-style-type:disc">計畫：經濟部商業發展署</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81b4-9e1f-d22820752653"><li style="list-style-type:disc">執行：台灣設計研究院</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81a1-8878-dd3b47e87bf6"><li style="list-style-type:disc">策展：平凡製作 studio ordinary</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8143-8b2d-dd929edff105"><li style="list-style-type:disc">策展人：黃銘彰</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81a4-b408-e99466f1570d"><li style="list-style-type:disc">內容總監：郭慧</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-813b-8cee-c58283008979"><li style="list-style-type:disc">專案總監：林欣妤</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81f8-ad6f-e7d4d8f6fb2b"><li style="list-style-type:disc">專案經理：陳宏藝</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8129-bfc1-e1661730699c"><li style="list-style-type:disc">展覽內容協力：吳佳好</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81e1-a8d7-f79c04c80c4f"><li style="list-style-type:disc">展場設計：草原市務所 UMEADOW</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81cd-8e8a-f67a5383be41"><li style="list-style-type:disc">主視覺與展場視覺設計：董國婷</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81ef-bc84-dcc9fd2fae26"><li style="list-style-type:disc">人物插畫：陳宏瑋</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8166-904f-db707eaec5e2"><li style="list-style-type:disc">音訊剪輯：9m</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-812d-916b-c430d9d14bc9"><li style="list-style-type:disc">展場視覺應用：張翔</li></ul><p class="" dir="auto" id="3ede5f94-5dce-813a-8dd8-d8e6c22acb66">案例／合作商圈包含桃園中原、臺北水源、新北平溪、宜蘭南方澳、臺中第二市場、彰化小西門、臺南國華友愛、臺南孔廟、高雄哈瑪星、高雄旗山、屏東勝利等。</p><hr dir="auto" id="3ede5f94-5dce-8194-ad69-f6804b4f41fb"/><h1 class="" dir="auto" id="3ede5f94-5dce-815e-b7ed-efd77b3bbdc7">3. 核心策展概念</h1><h2 class="" dir="auto" id="3ede5f94-5dce-81c8-bf72-cb4062a459ab">市場是一座城市舞台</h2><p class="" dir="auto" id="3ede5f94-5dce-81be-a762-d0ea83b413db">市場有自己的時間節奏：</p><p class="" dir="auto" id="3ede5f94-5dce-81ed-afae-ee3a05f71829"><strong>清晨進貨 → 市場醒來 → 午後沉靜 → 傍晚再次聚集</strong></p><p class="" dir="auto" id="3ede5f94-5dce-81cc-9952-dcec89765cf9">因此市場不是靜止空間，而是由不同角色共同完成的「表演」。</p><table class="simple-table" dir="ltr" id="3ede5f94-5dce-810e-ae9b-e07758aa3fa3"><thead class="simple-table-header"><tr dir="ltr" id="3ede5f94-5dce-8190-b502-f6fa9e12d4e4"><th class="simple-table-header-color simple-table-header" id="dcDK">角色</th><th class="simple-table-header-color simple-table-header" id="pbuS">作用</th></tr></thead><tbody><tr dir="ltr" id="3ede5f94-5dce-81e1-ac33-d5eda28a7f37"><td class="" id="dcDK">經營者／攤販</td><td class="" id="pbuS">維持日常運作、提供商品與服務</td></tr><tr dir="ltr" id="3ede5f94-5dce-8130-9995-eeaa0c175a63"><td class="" id="dcDK">消費者</td><td class="" id="pbuS">形成需求、人流與交易</td></tr><tr dir="ltr" id="3ede5f94-5dce-814d-a7c0-fb6bf0acb3ec"><td class="" id="dcDK">設計師</td><td class="" id="pbuS">介入品牌、空間、服務與溝通</td></tr><tr dir="ltr" id="3ede5f94-5dce-8170-a69d-fcd1d54c9438"><td class="" id="dcDK">場域</td><td class="" id="pbuS">提供人與人互動的環境</td></tr><tr dir="ltr" id="3ede5f94-5dce-816f-919d-f191ca0ca3f6"><td class="" id="dcDK">城市</td><td class="" id="pbuS">形成市場與地方生活的關係</td></tr></tbody></table><p class="" dir="auto" id="3ede5f94-5dce-8166-9182-da0c9842084c">「好市」連結好市場、城市商圈與市場文化；「有戲」則連結故事、角色、行動與變化。</p><hr dir="auto" id="3ede5f94-5dce-811e-b71a-e8bbb0da3a17"/><h1 class="" dir="auto" id="3ede5f94-5dce-81cf-9222-eaa5ff5395e2">4. 展場與作品呈現</h1><h2 class="" dir="auto" id="3ede5f94-5dce-81f5-b63b-ff5631dbc9a6">市場塑膠籃是主要空間語言</h2><p class="" dir="auto" id="3ede5f94-5dce-810b-9b4d-e6f8732610b6">塑膠籃被轉化為：</p><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-816d-af1a-f9638c60b1af"><li style="list-style-type:disc">展牆</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-816c-b45f-feff3786da75"><li style="list-style-type:disc">展台</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81c9-a830-c7e53f326a7d"><li style="list-style-type:disc">隔間</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8188-b9a2-e5c3a5b4f9cf"><li style="list-style-type:disc">收納</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8109-9a5d-d2e87ed9ae4f"><li style="list-style-type:disc">展示結構</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8160-a1bb-d132e837166e"><li style="list-style-type:disc">動線元素</li></ul><p class="" dir="auto" id="3ede5f94-5dce-818f-8070-f7607801a77e">因此它不是單純裝飾，而是同時具有市場辨識度與空間功能。</p><p class="" dir="auto" id="3ede5f94-5dce-81d8-a749-f757eaa080f2"><strong>設計轉譯：真實市場物件 → 展覽空間材料 → 市場意象</strong></p><h2 class="" dir="auto" id="3ede5f94-5dce-816c-8582-ed9b736b561f">空間方式</h2><p class="" dir="auto" id="3ede5f94-5dce-810f-82ef-d2fd9b7b70f8">展板、塑膠籃與展示物形成開放式、穿梭式空間；觀眾在不同案例之間移動，行為上產生「逛展」與「逛市場」的對照。</p><h2 class="" dir="auto" id="3ede5f94-5dce-811e-9ae4-c4a9bf992d5d">內容呈現</h2><p class="" dir="auto" id="3ede5f94-5dce-8125-8918-f4a23124637a">主要包含市場／商圈案例、人物與地方故事、設計介入案例、圖像文字資料、商品與場域相關物件、視覺化市場元素及互動參與。</p><hr dir="auto" id="3ede5f94-5dce-81d6-84f2-d315ba5cbefd"/><h1 class="" dir="auto" id="3ede5f94-5dce-8195-aa40-ced4bed0f4a6">5. 互動體驗與觀眾角色</h1><p class="" dir="auto" id="3ede5f94-5dce-8181-baf2-f731aef37b15">現有資料顯示展覽有投票／選擇性的參與機制。優點是門檻低、容易參與，也能留下觀眾的選擇。</p><p class="" dir="auto" id="3ede5f94-5dce-81e0-8e5c-f6068b5db1ec">但真正值得問的不是「互動有幾個」，而是：</p><blockquote class="" dir="auto" id="3ede5f94-5dce-816c-b1f3-c01b5abbbdcb"><strong>觀眾的選擇有沒有改變展覽或自己的角色？</strong></blockquote><table class="simple-table" dir="ltr" id="3ede5f94-5dce-81cb-baeb-cdf1acb287c6"><thead class="simple-table-header"><tr dir="ltr" id="3ede5f94-5dce-81ae-a5b0-c5d365d4629a"><th class="simple-table-header-color simple-table-header" id="w@AU">互動型態</th><th class="simple-table-header-color simple-table-header" id="\cat">觀眾角色</th></tr></thead><tbody><tr dir="ltr" id="3ede5f94-5dce-8133-bbf5-ff6c2b7f918f"><td class="" id="w@AU">看展板</td><td class="" id="\cat">觀眾</td></tr><tr dir="ltr" id="3ede5f94-5dce-818e-a9a1-e96b5cdf0c0b"><td class="" id="w@AU">投票</td><td class="" id="\cat">參與者</td></tr><tr dir="ltr" id="3ede5f94-5dce-81d5-9a02-d420c878e20c"><td class="" id="w@AU">做選擇並得到結果</td><td class="" id="\cat">決策者</td></tr><tr dir="ltr" id="3ede5f94-5dce-815f-a229-fa1e0b95108c"><td class="" id="w@AU">影響其他觀眾</td><td class="" id="\cat">共創者</td></tr><tr dir="ltr" id="3ede5f94-5dce-81ec-a532-c75d076b2986"><td class="" id="w@AU">扮演市場角色</td><td class="" id="\cat">市場參與者</td></tr></tbody></table><p class="" dir="auto" id="3ede5f94-5dce-81b6-8f02-cf32a114058e">因此核心問題是：</p><p class="" dir="auto" id="3ede5f94-5dce-812b-8cfd-f784953a0680"><strong>觀眾有沒有從「看市場」變成「參與市場」？</strong></p><hr dir="auto" id="3ede5f94-5dce-8115-8119-e8cac8e041a8"/><h1 class="" dir="auto" id="3ede5f94-5dce-817e-ac33-fbe3a4760ba1">6. 《好市有戲》與《桃園流》的關係</h1><p class="" dir="auto" id="3ede5f94-5dce-8192-a777-fefda5b47d60">《好市有戲》是《桃園流》青埔展區 A7 的展覽，不是與大展覽無關的獨立作品。</p><p class="" dir="auto" id="3ede5f94-5dce-811c-b804-dda8cd03f152">可以理解為：</p><p class="" dir="auto" id="3ede5f94-5dce-81cd-b037-e3cf8e54a146"><strong>城市 → 地方／商圈 → 市場 → 人 → 日常生活</strong></p><p class="" dir="auto" id="3ede5f94-5dce-81bb-a57e-dd1fcaa291bd">《桃園流》提供較大的城市設計框架，《好市有戲》則把焦點縮小到市場、商圈、地方經營與設計介入。</p><hr dir="auto" id="3ede5f94-5dce-8164-aa99-ca2a015cbb59"/><h1 class="" dir="auto" id="3ede5f94-5dce-8192-a1a7-d06335b57f52">7. 展覽投入、收益與效益</h1><p class="" dir="auto" id="3ede5f94-5dce-81bb-a9dd-d5e306f6c84a">目前提供的官方資料沒有完整製作預算、實際觀展人數、商圈營收變化、後續合作數量或長期地方效益，因此不能直接判斷「花多少、賺多少」或是否值得。</p><p class="" dir="auto" id="3ede5f94-5dce-81e3-9091-f7814dd83ad1">可以用以下方式評估：</p><table class="simple-table" dir="ltr" id="3ede5f94-5dce-81d9-9965-cdc417b3eee1"><thead class="simple-table-header"><tr dir="ltr" id="3ede5f94-5dce-810e-97eb-fa70bfb40dae"><th class="simple-table-header-color simple-table-header" id="=&lt;F^">面向</th><th class="simple-table-header-color simple-table-header" id="Ik~^">問題</th><th class="simple-table-header-color simple-table-header" id="K[lO">可觀察證據</th></tr></thead><tbody><tr dir="ltr" id="3ede5f94-5dce-81e1-b6f3-c8d26d636701"><td class="" id="=&lt;F^">觀展</td><td class="" id="Ik~^">有多少人？理解什麼？</td><td class="" id="K[lO">人數、問卷、訪談</td></tr><tr dir="ltr" id="3ede5f94-5dce-814f-bc81-d22f90334e39"><td class="" id="=&lt;F^">傳播</td><td class="" id="Ik~^">是否讓更多人認識商圈？</td><td class="" id="K[lO">社群、媒體、搜尋</td></tr><tr dir="ltr" id="3ede5f94-5dce-8160-87ec-f5d03f7ed205"><td class="" id="=&lt;F^">消費</td><td class="" id="Ik~^">是否帶動消費？</td><td class="" id="K[lO">人流、消費資料</td></tr><tr dir="ltr" id="3ede5f94-5dce-8108-9598-ff3e3149f9c8"><td class="" id="=&lt;F^">產業</td><td class="" id="Ik~^">是否產生後續合作？</td><td class="" id="K[lO">合作紀錄、後續計畫</td></tr><tr dir="ltr" id="3ede5f94-5dce-8123-9a3f-f7f4d981488b"><td class="" id="=&lt;F^">公共</td><td class="" id="Ik~^">認知是否改變？</td><td class="" id="K[lO">前後調查</td></tr><tr dir="ltr" id="3ede5f94-5dce-817c-84ed-eeb1d595683a"><td class="" id="=&lt;F^">成本效益</td><td class="" id="Ik~^">投入與成果是否相稱？</td><td class="" id="K[lO">預算、KPI、成果報告</td></tr></tbody></table><p class="" dir="auto" id="3ede5f94-5dce-814d-baf0-eb7001e5581a"><strong>展覽價值不能只用「好不好看」或「來了多少人」判斷。</strong></p><hr dir="auto" id="3ede5f94-5dce-818f-bd17-e00da6d14583"/><h1 class="" dir="auto" id="3ede5f94-5dce-81be-9183-fd5dacbe79f4">8. 設計初衷與觀眾感受</h1><p class="" dir="auto" id="3ede5f94-5dce-8158-9215-f8e2351abb96">一個重要問題：</p><blockquote class="" dir="auto" id="3ede5f94-5dce-81c6-b17f-e781f4639ff8">如果策展人想讓觀眾感受到市場的生命力，但觀眾看完只覺得資訊很多、空間很好看，算成功嗎？</blockquote><p class="" dir="auto" id="3ede5f94-5dce-818a-a8b4-d88489d7267c">可以把觀展效果分成：</p><table class="simple-table" dir="ltr" id="3ede5f94-5dce-8197-a860-e6d644aeadfd"><thead class="simple-table-header"><tr dir="ltr" id="3ede5f94-5dce-8177-811a-c6b3fb5aeb01"><th class="simple-table-header-color simple-table-header" id="`^UD">層次</th><th class="simple-table-header-color simple-table-header" id="glu&gt;">可能反應</th></tr></thead><tbody><tr dir="ltr" id="3ede5f94-5dce-81b3-9463-e2050611195b"><td class="" id="`^UD">① 看見</td><td class="" id="glu&gt;">知道展覽在介紹市場與商圈</td></tr><tr dir="ltr" id="3ede5f94-5dce-8120-af4f-dc939ec20dcb"><td class="" id="`^UD">② 理解</td><td class="" id="glu&gt;">明白市場背後有人、地方與設計</td></tr><tr dir="ltr" id="3ede5f94-5dce-81fd-ab0e-c0a3b3a8aa3a"><td class="" id="`^UD">③ 在意</td><td class="" id="glu&gt;">開始覺得與自己的生活有關</td></tr><tr dir="ltr" id="3ede5f94-5dce-81f1-a941-c4b4a7ea162e"><td class="" id="`^UD">④ 行動</td><td class="" id="glu&gt;">願意造訪、關注或參與</td></tr></tbody></table><p class="" dir="auto" id="3ede5f94-5dce-8170-b39d-f4d176220866"><strong>沒有被感動不等於展覽沒有價值。</strong></p><p class="" dir="auto" id="3ede5f94-5dce-8102-8acd-c8507296ccf4">但如果策展目標包含深層理解、關心或行動，就應進一步檢驗展覽是否提供足夠的體驗讓觀眾從「知道」走向「在意」與「行動」。</p><hr dir="auto" id="3ede5f94-5dce-81b5-a0d4-c424140d77f6"/><h1 class="" dir="auto" id="3ede5f94-5dce-81a9-b9f8-e56b08235d86">9. 英文標題 MarKEts, ActioN! 的設計觀察</h1><p class="" dir="auto" id="3ede5f94-5dce-8163-baff-f720c8fc364a">主視覺不是一般的「Markets, Action!」，而是：</p><blockquote class="" dir="auto" id="3ede5f94-5dce-81fb-b3fb-e722ab23d753"><strong>MarKEts, ActioN!</strong></blockquote><p class="" dir="auto" id="3ede5f94-5dce-814b-9bac-ea46f28bb1a1">目前官方資料沒有看到設計團隊針對特定大寫字母做明確說明，因此不宜直接認定<br/>K、E、N 各自代表特定含義。</p><p class="" dir="auto" id="3ede5f94-5dce-8138-9de6-d07ae8f70470">較合理的設計分析：</p><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-8128-8a77-ccf933695b89" start="1" type="1"><li><strong>文字由資訊變成視覺元素</strong>：大小寫本身成為圖像。</li></ol><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-8146-b76c-d7255f1afa2b" start="2" type="1"><li><strong>製造節奏</strong>：大小寫變化讓文字產生跳動感。</li></ol><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-8106-b66e-d29cc4aee576" start="3" type="1"><li><strong>呼應市場正在發生事情</strong>：不規則編排與市場的流動、角色登場相呼應。</li></ol><ol class="numbered-list" dir="auto" id="3ede5f94-5dce-8128-8179-c602a41f7d4e" start="4" type="1"><li><strong>與幾何主視覺整合</strong>：文字與圓形、曲線、方形、購物籃、星星等共同構成視覺系統。</li></ol><p class="" dir="auto" id="3ede5f94-5dce-81a1-bc9e-ec1eb61666ac">這也能連結到字體研究中的問題：</p><blockquote class="" dir="auto" id="3ede5f94-5dce-8114-b4f3-eade9efc4319"><strong>文字到底是「拿來讀的」，還是「拿來看的」？</strong></blockquote><p class="" dir="auto" id="3ede5f94-5dce-814c-b50d-d20df95e96a4">本展的英文標題同時使用了資訊功能與視覺功能。</p><hr dir="auto" id="3ede5f94-5dce-8111-8cc3-e32f2dad1fd7"/><h1 class="" dir="auto" id="3ede5f94-5dce-812a-957c-d2a692d81f66">10. 多感官、VR／AR與互動設計的延伸思考</h1><h2 class="" dir="auto" id="3ede5f94-5dce-81be-9256-d2cf4b09917b">為什麼不直接使用 VR／AR？</h2><p class="" dir="auto" id="3ede5f94-5dce-81c8-85a3-fa7383590e3d">VR 可以增加沉浸感，但「科技感」不等於「沉浸感」。如果觀眾最後只記得 VR<br/>很酷，卻沒有更理解市場，科技反而會搶走主題。</p><p class="" dir="auto" id="3ede5f94-5dce-8127-ac22-ea3797227f53">因此真正的問題是：</p><blockquote class="" dir="auto" id="3ede5f94-5dce-81a9-a240-f04d63c4d359"><strong>科技是否服務於策展概念？</strong></blockquote><h2 class="" dir="auto" id="3ede5f94-5dce-81f7-a28a-f1ae544596a8">「聲音」可能特別適合市場主題</h2><p class="" dir="auto" id="3ede5f94-5dce-8137-b65d-cc7914dd5620">市場的生命感來自：</p><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81ec-b636-fdfc69b1d3ff"><li style="list-style-type:disc">攤販叫賣</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-816c-969b-df46a2068552"><li style="list-style-type:disc">人群交談</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81bb-83ea-edf4a20a4031"><li style="list-style-type:disc">推車</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81cd-a7f7-d7af9ec74a59"><li style="list-style-type:disc">塑膠袋</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-818f-87d5-f1e3520eea3e"><li style="list-style-type:disc">切菜</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8181-8c1d-c11d5655a76b"><li style="list-style-type:disc">金屬碰撞</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8115-95c3-e7f56c347d75"><li style="list-style-type:disc">廣播</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8118-8f23-f4a40557b914"><li style="list-style-type:disc">烹調</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81dd-888c-f558707de37c"><li style="list-style-type:disc">收攤</li></ul><p class="" dir="auto" id="3ede5f94-5dce-81aa-a1b9-c4c19ecf0d8f">可以延伸成「市場聲音地圖」：</p><table class="simple-table" dir="ltr" id="3ede5f94-5dce-8183-969e-d57461ee1113"><thead class="simple-table-header"><tr dir="ltr" id="3ede5f94-5dce-8104-be46-dab683c995f3"><th class="simple-table-header-color simple-table-header" id="To|&lt;">時段</th><th class="simple-table-header-color simple-table-header" id="Cy`f">可呈現的聲音</th></tr></thead><tbody><tr dir="ltr" id="3ede5f94-5dce-8114-93ba-c2a5d540ae63"><td class="" id="To|&lt;">清晨</td><td class="" id="Cy`f">進貨、卸貨、準備開店</td></tr><tr dir="ltr" id="3ede5f94-5dce-81d8-81b6-eb4981a0fd4f"><td class="" id="To|&lt;">上午</td><td class="" id="Cy`f">叫賣、交易、人潮</td></tr><tr dir="ltr" id="3ede5f94-5dce-81ab-b8e1-f4e7c204bf75"><td class="" id="To|&lt;">下午</td><td class="" id="Cy`f">節奏沉靜</td></tr><tr dir="ltr" id="3ede5f94-5dce-817d-b705-fca17ac11965"><td class="" id="To|&lt;">傍晚</td><td class="" id="Cy`f">人潮重新聚集</td></tr><tr dir="ltr" id="3ede5f94-5dce-81a9-af86-ccd56274f03e"><td class="" id="To|&lt;">晚間</td><td class="" id="Cy`f">清洗、整理、收攤</td></tr></tbody></table><p class="" dir="auto" id="3ede5f94-5dce-8171-8a87-f86d04699673">這會讓觀眾理解市場不只是空間，也是隨時間變化的生命線。</p><h2 class="" dir="auto" id="3ede5f94-5dce-812d-a332-d7b471125231">AR 可能比 VR 更適合保留真實展場</h2><p class="" dir="auto" id="3ede5f94-5dce-81cd-a612-dba84cc52036">VR：戴上裝置後進入虛擬市場。</p><p class="" dir="auto" id="3ede5f94-5dce-81c3-887a-f64c3ebf9f88">AR：保留真實展場，再疊加故事、影像與資訊。</p><p class="" dir="auto" id="3ede5f94-5dce-816f-a6fa-dc80bf92d591">例如掃描塑膠籃或展場物件，可以看到其真實市場故事、攤販的一天、歷史或商圈變化。</p><h2 class="" dir="auto" id="3ede5f94-5dce-818f-ac40-fcf1a3740c6f">更進一步：讓觀眾成為市場角色</h2><table class="simple-table" dir="ltr" id="3ede5f94-5dce-81c5-aed0-f7b15e6cd6d5"><thead class="simple-table-header"><tr dir="ltr" id="3ede5f94-5dce-815f-9ed1-df53d321bfc2"><th class="simple-table-header-color simple-table-header" id="dT}G">角色</th><th class="simple-table-header-color simple-table-header" id="@LtC">任務</th></tr></thead><tbody><tr dir="ltr" id="3ede5f94-5dce-81f5-bf50-f9b1219c1500"><td class="" id="dT}G">攤販</td><td class="" id="@LtC">決定進貨與經營</td></tr><tr dir="ltr" id="3ede5f94-5dce-8185-9a4b-ddbda46ba943"><td class="" id="dT}G">消費者</td><td class="" id="@LtC">在有限預算中選擇</td></tr><tr dir="ltr" id="3ede5f94-5dce-8197-af9b-e8630511fd9e"><td class="" id="dT}G">設計師</td><td class="" id="@LtC">解決攤位／品牌問題</td></tr><tr dir="ltr" id="3ede5f94-5dce-813a-8408-d62e96a447d4"><td class="" id="dT}G">市場管理者</td><td class="" id="@LtC">面對人流、老化與地方問題</td></tr></tbody></table><p class="" dir="auto" id="3ede5f94-5dce-813b-9cba-dcb6820668e7">若選擇會影響後續結果，體驗就會從：</p><p class="" dir="auto" id="3ede5f94-5dce-81e2-bd9b-d8f68c53909c"><strong>看展 → 參與 → 決策 → 產生結果</strong></p><h2 class="" dir="auto" id="3ede5f94-5dce-81b0-90b6-ff3d15855b25">互動不是越多越好</h2><p class="" dir="auto" id="3ede5f94-5dce-8105-a4a5-dbfec9585271">10 個沒有意義的按鈕，不一定比 1 個能真正改變結果的互動好。</p><p class="" dir="auto" id="3ede5f94-5dce-817d-b419-fbeb4b0b3831">真正的判斷標準是：</p><blockquote class="" dir="auto" id="3ede5f94-5dce-81a3-a381-c79ce53ee030"><strong>互動有沒有改變觀眾的角色？</strong></blockquote><hr dir="auto" id="3ede5f94-5dce-81a5-acc3-d6fb02cdb076"/><h1 class="" dir="auto" id="3ede5f94-5dce-816d-a99d-f52d4f5e1d68">11. 觀展時的觀察框架</h1><h2 class="" dir="auto" id="3ede5f94-5dce-8173-bfa7-ddec81e748d9">空間</h2><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8188-978a-ff1bba0f1e9c"><li style="list-style-type:disc">我一進去有沒有感覺自己進入市場？</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8154-83de-f64de11bea3b"><li style="list-style-type:disc">塑膠籃除了造型之外，有沒有真正參與空間功能？</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81fe-854d-e4a8ebb7206e"><li style="list-style-type:disc">動線像不像逛市場？</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81dc-87f5-f40f2d89fb5a"><li style="list-style-type:disc">我能不能自由探索？</li></ul><h2 class="" dir="auto" id="3ede5f94-5dce-81f2-981a-dbd4deca9dff">內容</h2><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81f2-8564-d69dea354dd9"><li style="list-style-type:disc">我真正學到什麼？</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8161-bc30-fb8019aaada5"><li style="list-style-type:disc">哪個案例最容易理解？</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81fc-976b-e6276444aa06"><li style="list-style-type:disc">哪些內容只是「知道」，沒有形成體驗？</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-814e-a3ed-e38705dd0575"><li style="list-style-type:disc">有沒有清楚呈現「問題 → 設計 → 結果」？</li></ul><h2 class="" dir="auto" id="3ede5f94-5dce-8131-ad33-f7d4b5c07505">互動</h2><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8197-a0f5-e8ef00c31a3d"><li style="list-style-type:disc">我只是投票，還是真的做了選擇？</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8125-bcd6-e97c58d0c0cd"><li style="list-style-type:disc">選擇有沒有產生結果？</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-811e-ba1f-d426e162fa9a"><li style="list-style-type:disc">有沒有影響其他觀眾？</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-817b-b2e5-e33533482f8e"><li style="list-style-type:disc">離開後還記得互動嗎？</li></ul><h2 class="" dir="auto" id="3ede5f94-5dce-8147-9ad7-c41246095740">情感</h2><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-8137-a71a-e01134a301fb"><li style="list-style-type:disc">我有沒有覺得這與自己的生活有關？</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81e5-94d0-f05c6f19c294"><li style="list-style-type:disc">哪個瞬間讓我開始在意市場？</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81c5-b859-d1b487136a7a"><li style="list-style-type:disc">如果沒有感動，原因是什麼？</li></ul><ul class="bulleted-list" dir="auto" id="3ede5f94-5dce-81aa-9e55-db68ea62e949"><li style="list-style-type:disc">是內容不夠深入，還是我與主題距離較遠？</li></ul><hr dir="auto" id="3ede5f94-5dce-8188-9754-ebae74883d04"/><h1 class="" dir="auto" id="3ede5f94-5dce-8145-b068-ed96af8f2005">12. 圖卡、照片與自拍整理區</h1><h2 class="" dir="auto" id="3ede5f94-5dce-8114-9fd4-f672c1035d05">12.1 展覽重點圖卡</h2><figure class="image" data-notion-image="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/%E8%A8%AD%E8%A8%88%E8%AE%93%E5%9F%8E%E5%B8%82%E6%8C%81%E7%BA%8C%E7%99%BC%E7%94%9F_%D2%A1%D0%B0.png" dir="ltr" id="3ede5f94-5dce-80fc-977f-e15f534a05c7"><a href="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/%E8%A8%AD%E8%A8%88%E8%AE%93%E5%9F%8E%E5%B8%82%E6%8C%81%E7%BA%8C%E7%99%BC%E7%94%9F_%D2%A1%D0%B0.png"><img src="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/%E8%A8%AD%E8%A8%88%E8%AE%93%E5%9F%8E%E5%B8%82%E6%8C%81%E7%BA%8C%E7%99%BC%E7%94%9F_%D2%A1%D0%B0.png" style="width:704px"/></a></figure><h2 class="" dir="auto" id="3ede5f94-5dce-8115-937b-eb212db09441">12.2 導覽圖卡</h2><figure class="image" data-notion-image="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%EF%BC%9A%E5%B8%82%E5%A0%B4%E5%B1%95%E8%A6%BD%E5%B0%8E%E8%A6%BD%E5%9C%96%E5%8D%A1.png" dir="ltr" id="3ede5f94-5dce-8075-9b71-e19942bd5d5b"><a href="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%EF%BC%9A%E5%B8%82%E5%A0%B4%E5%B1%95%E8%A6%BD%E5%B0%8E%E8%A6%BD%E5%9C%96%E5%8D%A1.png"><img src="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%EF%BC%9A%E5%B8%82%E5%A0%B4%E5%B1%95%E8%A6%BD%E5%B0%8E%E8%A6%BD%E5%9C%96%E5%8D%A1.png" style="width:704px"/></a></figure><h2 class="" dir="auto" id="3ede5f94-5dce-8144-a6b3-e6320c2bc316">12.3 展覽拍攝作品</h2><h3 class="" dir="auto" id="3ede5f94-5dce-81f2-a410-ffeff606a1b5">照片 01</h3><figure class="image" data-notion-image="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_144922.jpg" dir="ltr" id="3f0e5f94-5dce-8051-9111-c5c62964f03c"><a href="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_144922.jpg"><img src="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_144922.jpg" style="width:703.9874877929688px"/></a></figure><p class="" dir="auto" id="3ede5f94-5dce-8192-8ce6-db70f330e468">用招牌、菜單等物件去呈現心意和傳承，對於水源市場的客群來說很重要，他們不要很現代的裝潢和改變，製作的人和心意才是留住客人的方式。</p><h3 class="" dir="auto" id="3ede5f94-5dce-817c-9592-da7856a4e5bb">照片 02</h3><figure class="image" data-notion-image="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_144839.jpg" dir="ltr" id="3f0e5f94-5dce-8021-a951-ccfd9b7a4960"><a href="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_144839.jpg"><img src="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_144839.jpg" style="width:703.9874877929688px"/></a></figure><p class="" dir="auto" id="3ede5f94-5dce-8113-ad3f-f08c468a7993">放上手搖飲和製作的原料及工具，呈現手作的用心和意義，將心意和話語用實體的方式呈現</p><h3 class="" dir="auto" id="3ede5f94-5dce-816d-b778-dc0ed269ee13">照片 03</h3><figure class="image" data-notion-image="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145058.jpg" dir="ltr" id="3f0e5f94-5dce-80a6-85a7-ccb035f14769"><a href="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145058.jpg"><img src="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145058.jpg" style="width:703.9874877929688px"/></a></figure><p class="" dir="auto" id="3ede5f94-5dce-8158-8ac7-de9a32e33682">關於商圈的創意和創新，將古早商圈和物品用創新的方式重新帶給現代年輕人，讓下一輩依舊願意停留在商圈附近。</p><h3 class="" dir="auto" id="3ede5f94-5dce-81ad-a0f7-ce242c8f56d0">照片 04</h3><figure class="image" data-notion-image="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145223.jpg" dir="ltr" id="3f0e5f94-5dce-8015-87b9-d4c5ae8c8122"><a href="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145223.jpg"><img src="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145223.jpg" style="width:3060px"/></a></figure><p class="" dir="auto" id="3ede5f94-5dce-81b6-b374-cb7821665a72">展覽將每個商圈的改善和整修等等製作成一本本的小冊子供人閱讀，每本都有精準寫出設計理念和製作初衷等等重要敘述。這個展在整個展區的正中間，不管你逛到哪裡回頭都會看到這個地方。</p><h3 class="" dir="auto" id="3f0e5f94-5dce-805e-860e-c458b42f5e67">照片 05</h3><figure class="image" data-notion-image="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_144832.jpg" dir="ltr" id="3f0e5f94-5dce-807b-8f24-fb60009de3d0"><a href="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_144832.jpg"><img src="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_144832.jpg" style="width:703.9874877929688px"/></a></figure><p class="" dir="auto" id="3f0e5f94-5dce-8054-91b1-f46008492deb">每個市場或商圈有一個自己的小展區，展示當地的特色和主要核心理念，像是南方澳就是展示魚類製品及捕魚的故事集</p><h3 class="" dir="auto" id="3f0e5f94-5dce-8095-aed5-ef0cb97e13c4">照片 06</h3><figure class="image" data-notion-image="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145712.jpg" dir="ltr" id="3f0e5f94-5dce-800f-81f9-fc2221d9675b"><a href="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145712.jpg"><img src="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145712.jpg" style="width:704px"/></a></figure><p class="" dir="auto" id="3f0e5f94-5dce-8025-a094-cfcf3a60578a">整個改造和更新的過程需要經過重重難關，不是只靠一人之力就可以達成的，創意的發想往往透過不斷的嘗試、提案、製作才形成最終大家看到的樣子。</p><h3 class="" dir="auto" id="3f0e5f94-5dce-802f-b486-dde7507f5734">照片 07</h3><figure class="image" data-notion-image="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145912.jpg" dir="ltr" id="3f0e5f94-5dce-802f-b8da-ed936fcec901"><a href="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145912.jpg"><img src="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145912.jpg" style="width:703.9874877929688px"/></a></figure><p class="" dir="auto" id="3f0e5f94-5dce-80cd-a6b0-e1d4400ff0ea">這個投票位於整個展區的最後面，一開始我還以為這裡是入口，整個展覽逛完你可以針對你覺得設計和創新最有感的市場或商圈進行投票，這也是整個展區最後的互動環節。</p><h2 class="" dir="auto" id="3ede5f94-5dce-8142-b463-e62a578b6de7">12.4 與作品自拍</h2><h3 class="" dir="auto" id="3ede5f94-5dce-8138-b1c0-d721d2956eea">自拍 01</h3><blockquote class="" dir="auto" id="3ede5f94-5dce-81be-9c7c-eb57bf4f0368"><strong>【好事有戲打卡牆】</strong></blockquote><figure class="image" data-notion-image="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145342.jpg" dir="ltr" id="3f0e5f94-5dce-8084-be57-eb21b7f8d2e7"><a href="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145342.jpg"><img src="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145342.jpg" style="width:704px"/></a></figure><p class="" dir="auto" id="3ede5f94-5dce-81d6-aad2-d79814752857">很多人看到都會特別停下來拍照，打卡牆還附有道具，並且打卡牆也是用菜籃製作成的，跟主題互相呼應，有種大家在菜市場打卡的感覺!很特別，有種在市場的錯覺。</p><h3 class="" dir="auto" id="3ede5f94-5dce-814b-8441-e653ad332ab3">自拍 02</h3><blockquote class="" dir="auto" id="3ede5f94-5dce-819d-bfe2-ed01a691f019"><strong>【我是好人客】</strong></blockquote><figure class="image" data-notion-image="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145537.jpg" dir="ltr" id="3f0e5f94-5dce-805c-b08c-f48c2ed455fd"><a href="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145537.jpg"><img src="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145537.jpg" style="width:703.9874877929688px"/></a></figure><p class="" dir="auto" id="3ede5f94-5dce-813c-baef-fce558cedc97">為什麼選這裡拍？</p><p class="" dir="auto" id="3f0e5f94-5dce-8071-a738-f6052857877f">展區透過這個打卡鏡為展覽分區，每區都有一個這樣的打卡鏡，不過上面的字都不一樣，打卡的道具也不一樣，呼應那區的主題，有抓到現在人喜歡對鏡子拍照的喜好，很有創意的想法</p><h3 class="" dir="auto" id="3ede5f94-5dce-8140-86a5-d37305e80884">自拍 03</h3><blockquote class="" dir="auto" id="3ede5f94-5dce-815f-9786-c112b7c6745d"><strong>【我是生意仔】</strong></blockquote><figure class="image" data-notion-image="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145008.jpg" dir="ltr" id="3f0e5f94-5dce-80bc-9de0-c08c1ee8b4ca"><a href="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145008.jpg"><img src="%E3%80%8A%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E3%80%8B%E5%B1%95%E8%A6%BD%E8%A7%80%E5%AF%9F%E8%88%87%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90/20261004_145008.jpg" style="width:703.9874877929688px"/></a></figure><hr dir="auto" id="3ede5f94-5dce-8100-994b-f9b76b76155e"/><h1 class="" dir="auto" id="3ede5f94-5dce-81a4-991c-ccf706d7e001">13. 觀展心得</h1><h2 class="" dir="auto" id="3ede5f94-5dce-81d6-be93-db4a69ad0de5">第一印象</h2><p class="" dir="auto" id="3ede5f94-5dce-8135-9984-dd6af1e62397">我進入展場時第一個注意到的是：單指這個展區的話，我想是一個個疊起來的菜籃，不管你走到展區的哪裡都是菜籃，有高有低，上面放著很多關於市場或商圈的物品。</p><hr dir="auto" id="3ede5f94-5dce-8148-925b-c4125b484282"/><h2 class="" dir="auto" id="3ede5f94-5dce-81d5-8cd4-ebe64c2419c2">最有印象的作品／空間</h2><p class="" dir="auto" id="3ede5f94-5dce-8159-bb53-ecdffc59c5c8">我對於關於中原商圈的改造和製作過程特別有印象，其實原因很簡單，從小到大家裡常常會到中原大學附近去，小時候沒有改造前就是傳統的夜市和停車場，改造後有了整體性和改變，這些我特別有感觸，因為有親身去體驗過，所以在最後的投票我也投給中原商圈。在整個展區也很多時候都是注意到中原商圈相關的改造製作。</p><hr dir="auto" id="3ede5f94-5dce-815b-96d7-f2152924b0a5"/><h2 class="" dir="auto" id="3ede5f94-5dce-8180-b4b3-f8f78ebffb05">我是否真的感受到「市場活起來」？</h2><p class="" dir="auto" id="3ede5f94-5dce-8181-901f-cdf6d7f18465">我覺得部分有，像是打卡區、招牌和菜單等等會出現在市場的工具讓整個展覽特別有顏色和人情味，尤其是打卡區，其實我觀察大部分的人都是很快的看完展區，卻會在展覽的打卡區特別停留拍照，這些停留和拍照有種市場在眼前的錯覺，可是關於改造的文字和導覽音檔反而讓我沒有特別有想法，感覺好像只停留在腦中，沒有讓人身臨其境的感覺。</p><hr dir="auto" id="3ede5f94-5dce-8169-9369-f86c563a03ca"/><h2 class="" dir="auto" id="3ede5f94-5dce-8122-b461-cc3831ca85e3">展覽改變了我的什麼想法？</h2><p class="" dir="auto" id="3ede5f94-5dce-8116-8467-e22464521802">原本我認為：展區給不了我想看下去的感覺，好像沒辦法傳達訊息給觀眾</p><hr dir="auto" id="3ede5f94-5dce-8110-9e4d-fceaa5f9d4e3"/><p class="" dir="auto" id="3ede5f94-5dce-811f-9f88-c18e977bdafe">看完之後：其實我覺得展區比我想的小，我覺得這也是一個很大的重點，因為人在一起反而更能體現出市場買菜的那種感覺，結合展品和整體的顏色設計會讓視覺上看起來很有市場的感覺</p><hr dir="auto" id="3ede5f94-5dce-8116-a841-c6dc94c041d9"/><h2 class="" dir="auto" id="3ede5f94-5dce-814e-ae40-f36bbef437ce">我覺得最成功的設計</h2><p class="" dir="auto" id="3f0e5f94-5dce-801b-8c1f-d77836f2532b">打卡區的設立，讓人流停留更久。</p><hr dir="auto" id="3ede5f94-5dce-8155-bb77-dfc1f13f09a4"/><h2 class="" dir="auto" id="3ede5f94-5dce-8165-86d0-f332ae27fedc">我覺得可以加強的地方</h2><p class="" dir="auto" id="3ede5f94-5dce-8127-9cda-c694a71737be">整體互動性，感覺看多於其他感官，沒辦法做到真的身臨其境的感覺</p><hr dir="auto" id="3ede5f94-5dce-8168-a750-cace106f4351"/><hr dir="auto" id="3ede5f94-5dce-81be-bc71-edbbf71af113"/><h1 class="" dir="auto" id="3ede5f94-5dce-81d5-97f2-ca620690a939">14. 觀展後設計分析</h1><h2 class="" dir="auto" id="3ede5f94-5dce-81bd-82b3-f1899d8e5452">14.1 「市場是一座舞台」是否被真正呈現？</h2><table class="simple-table" dir="ltr" id="3ede5f94-5dce-813e-9586-e5745c40b60e"><thead class="simple-table-header"><tr dir="ltr" id="3ede5f94-5dce-81bc-b5c9-fde9a72dc41b"><th class="simple-table-header-color simple-table-header" id="`M@{">設計層次</th><th class="simple-table-header-color simple-table-header" id="kJqV">有無</th></tr></thead><tbody><tr dir="ltr" id="3ede5f94-5dce-8170-a061-c8e9ed77b441"><td class="" id="`M@{">空間</td><td class="" id="kJqV">有</td></tr><tr dir="ltr" id="3ede5f94-5dce-81d8-b6b6-ee7084b63ccf"><td class="" id="`M@{">視覺</td><td class="" id="kJqV">有</td></tr><tr dir="ltr" id="3ede5f94-5dce-816a-b762-fce785910c09"><td class="" id="`M@{">聲音</td><td class="" id="kJqV">有</td></tr><tr dir="ltr" id="3ede5f94-5dce-8152-9e26-d4bc0febdffc"><td class="" id="`M@{">互動</td><td class="" id="kJqV">有</td></tr><tr dir="ltr" id="3ede5f94-5dce-816e-a402-f7386ef9ce95"><td class="" id="`M@{">故事</td><td class="" id="kJqV">有</td></tr><tr dir="ltr" id="3ede5f94-5dce-81f1-b19b-e00b616cab4c"><td class="" id="`M@{">觀眾角色</td><td class="" id="kJqV">有</td></tr></tbody></table><h2 class="" dir="auto" id="3ede5f94-5dce-81d7-a852-c9013dc05bbc">14.2 「看市場」還是「成為市場的一部分」？</h2><p class="" dir="auto" id="3ede5f94-5dce-815c-9a3a-ce3acda19cd0">我的角色比較像：</p><ul class="to-do-list" dir="auto" id="3ede5f94-5dce-813d-b4af-d499c3552b56"><li><input checked="" class="checkbox checkbox-on" disabled="" type="checkbox"/> <span class="to-do-children-checked">觀看者</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="3ede5f94-5dce-8184-8fd2-da3f0067d6b8"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">閱讀者</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="3ede5f94-5dce-81c5-ae28-c05c0fb9c287"><li><input checked="" class="checkbox checkbox-on" disabled="" type="checkbox"/> <span class="to-do-children-checked">參與者</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="3ede5f94-5dce-8178-ab65-f4bf7b4cb89d"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">決策者</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="3ede5f94-5dce-8130-b6ba-e23f1c393ea4"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">共創者</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="3ede5f94-5dce-8122-84b5-ec357079dbc9"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">其他：____________</span><div class="indented"></div></li></ul><p class="" dir="auto" id="3ede5f94-5dce-8128-b1a8-eafc51affad1">原因：我覺得我介於這兩者之間，我既是觀看者，也是參與其中的人，市場沒有人流就沒有生機，自然就沒有看市場一說，所以我既是觀看者也是參與者</p><hr dir="auto" id="3ede5f94-5dce-8114-b064-f910fbaa5230"/><h2 class="" dir="auto" id="3ede5f94-5dce-81c5-865a-f7c5b93ec242">14.3 設計初衷與實際體驗</h2><table class="simple-table" dir="ltr" id="3ede5f94-5dce-81cd-8f00-fa75d408b845"><thead class="simple-table-header"><tr dir="ltr" id="3ede5f94-5dce-81d3-bb1e-f67d583c1919"><th class="simple-table-header-color simple-table-header" id="hdJf">原本策展概念</th><th class="simple-table-header-color simple-table-header" id=";W?^">現場是否感受到</th></tr></thead><tbody><tr dir="ltr" id="3ede5f94-5dce-81c8-8982-f8775525242f"><td class="" id="hdJf">市場是一座舞台</td><td class="" id=";W?^">有，是市場賣家們展現自我的地方</td></tr><tr dir="ltr" id="3ede5f94-5dce-81a8-bfb5-de59cb462da9"><td class="" id="hdJf">市場具有生命節奏</td><td class="" id=";W?^">有，每個市場都有屬於自己的節奏，但沒有適當的改變和創新會走向衰老和離去</td></tr><tr dir="ltr" id="3ede5f94-5dce-8113-87f8-ef72710dc908"><td class="" id="hdJf">人是市場的重要角色</td><td class="" id=";W?^">是。沒有人流就沒有市場</td></tr><tr dir="ltr" id="3ede5f94-5dce-81c8-a9ac-ef318ad1d71f"><td class="" id="hdJf">設計可以介入商圈</td><td class="" id=";W?^">可以，人們很喜歡創新的東西，基於好奇會有很多人想重新走進商圈或市場</td></tr><tr dir="ltr" id="3ede5f94-5dce-8113-aaa0-eb81f29f521d"><td class="" id="hdJf">觀眾能參與其中</td><td class="" id=";W?^">感覺部分可以，本人的感受沒有全部都能讓自己有這種參與感，有部分感覺比較像旁觀者</td></tr></tbody></table><hr dir="auto" id="3ede5f94-5dce-81f5-99e4-fe5b3756e77a"/><h1 class="" dir="auto" id="3ede5f94-5dce-816c-857a-e02d909076c2">最後的核心問題</h1><blockquote class="" dir="auto" id="3ede5f94-5dce-817f-b863-cf9379fd67cb"><strong>《好市有戲》想讓我們看見市場是一座城市舞台。</strong><p class="" dir="auto" id="3ede5f94-5dce-8129-b598-f2325bd56b8c"><strong>那麼，觀眾在這座舞台上究竟是觀眾、演員，還是共同創作者？</strong></p></blockquote><p class="" dir="auto" id="3f0e5f94-5dce-80df-a52d-fd31a1bff223">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
