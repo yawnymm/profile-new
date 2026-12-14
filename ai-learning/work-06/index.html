@@ -1,0 +1,822 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>canva設計2｜AI 共學紀錄</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="分析《Radiant Eateries》的視覺傳達設計，並延伸記錄港式飲茶 Instagram 開幕封面的 Canva 練習。" name="description"/><style>
+.ai-learning-return{position:fixed!important;right:18px!important;bottom:18px!important;z-index:999999!important;display:inline-flex!important;align-items:center!important;gap:8px!important;padding:10px 16px!important;border:2px solid #bd668b!important;border-radius:999px!important;background:#fffafc!important;color:#8f315c!important;text-decoration:none!important;font-family:'Zen Maru Gothic','Noto Sans TC',sans-serif!important;font-size:14px!important;font-weight:900!important;line-height:1.4!important;box-shadow:3px 4px 0 #dca1bc!important;transition:transform .2s,background .2s!important}
+.ai-learning-return:hover{background:#fff2bc!important;transform:translateY(-3px)!important}
+@media(max-width:600px){.ai-learning-return{right:10px!important;bottom:10px!important;padding:8px 12px!important;font-size:12px!important}}
+</style></head><body><a aria-label="返回個人作品集的 AI 共學區" class="ai-learning-return" href="../../index.html#ai-learning">← 返回 AI 共學</a><article class="page sans" id="8d7e5f94-5dce-8234-9125-815bb54aa3fc"><header><h1 class="page-title" dir="auto">霓虹印在書裡_設計分析及延伸練習筆記</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 class="" dir="auto" id="410e5f94-5dce-8104-b184-d24cf24ca585">《Radiant Eateries》視覺傳達設計分析筆記</h1><blockquote class="" dir="auto" id="410e5f94-5dce-8144-9c05-df60ec7b7855">主題：香港餐飲霓虹燈招牌手稿的保存、轉譯與互動式出版設計<p class="" dir="auto" id="410e5f94-5dce-81f4-9eea-d4435b31d0bc">分析方向：作品背景、評選標準、色彩設計、字體設計、版面配置、印刷技術、文化意義與設計學習</p><p class="" dir="auto" id="412e5f94-5dce-8037-b403-e7d7e4156100"><a href="https://chatgpt.com/share/6af0c901-e208-83ec-9618-90ed5f796a41">GPT對話連結</a></p></blockquote><h2 class="" dir="auto" id="410e5f94-5dce-8181-9e51-d736d102b467">一、作品基本資料</h2><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81dc-a22a-cab98e4203af"><li style="list-style-type:disc"><strong>作品名稱：</strong> <em>Radiant Eateries: Hong Kong Restaurant Neon Sign Drawings</em></li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81bc-b709-c2e7a0ff2a54"><li style="list-style-type:disc"><strong>作品類型：</strong> 視覺傳達設計／出版設計</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8118-87f1-c106ebb45a30"><li style="list-style-type:disc"><strong>獎項：</strong> 2025 臺北設計獎銀獎</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8181-9aa0-eb1b21714330"><li style="list-style-type:disc"><strong>國家／地區：</strong> 香港</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-818a-84e7-fc88afb3a139"><li style="list-style-type:disc"><strong>設計團隊：</strong> Studio Noux</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81b4-837e-e75eccf40999"><li style="list-style-type:disc"><strong>設計師：</strong> Poe Cheung（張少賢）、Allan Fan（范瑞麟）</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81ca-ac41-d2311cf9b6ad"><li style="list-style-type:disc"><strong>作品主題：</strong> 香港餐飲業霓虹燈招牌及其手稿</li></ul><h3 class="" dir="auto" id="410e5f94-5dce-812a-81a0-ddae458298b8">1.1 作品內容</h3><p class="" dir="auto" id="410e5f94-5dce-81fa-acdf-df5b3614755d">依據得獎頁面提供的作品介紹，這本書分為兩個部分：第一部分介紹香港霓虹燈歷史與香港飲食歷史；第二部分收錄 218 張香港餐飲業霓虹燈招牌手稿。</p><p class="" dir="auto" id="410e5f94-5dce-812e-89ad-d76e9386d977">本書以八色印刷呈現手稿，包含螢光粉紅、螢光綠、螢光黃及螢光橘等螢光色。讀者可使用書中附贈的小型紫外線手電筒，在較暗的環境中照射螢光印刷區域，觀看模擬霓虹燈夜間發光的視覺效果。</p><h3 class="" dir="auto" id="410e5f94-5dce-811f-b0f3-fbc4500437f1">1.2 分析時需要注意</h3><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8155-b0ee-fc4f89ce9cd1"><li style="list-style-type:disc">作品使用的是<strong>螢光油墨與紫外線光源</strong>來呈現發光效果，並不是把真正的霓虹燈管裝進書中。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81ff-8139-e2b58d88dc15"><li style="list-style-type:disc">螢光油墨會在適當的紫外線照射下呈現較明顯的可見光反應；它與一般螢幕發光、LED 或霓虹燈管的發光原理不同。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-813c-9d9c-da2340fe24e4"><li style="list-style-type:disc">紫外線照片整體偏藍，部分是光源與拍攝條件造成的視覺效果，不能直接當成書頁原本的印刷底色。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8190-b655-ece13852cfcb"><li style="list-style-type:disc">下文的色彩觀察是依提供的作品照片整理，色碼僅為近似示意，不代表正式印刷色票或油墨數值。</li></ul><h2 class="" dir="auto" id="410e5f94-5dce-81b6-bcc6-ec92ad843d2c">二、作品如何對應臺北設計獎評選標準</h2><table class="simple-table" dir="ltr" id="410e5f94-5dce-8167-a4d9-c7ad68f9fde9"><thead class="simple-table-header"><tr dir="ltr" id="410e5f94-5dce-81ee-8d75-d0f65947938c"><th class="simple-table-header-color simple-table-header" id="q`ey">評選項目</th><th class="simple-table-header-color simple-table-header" id="P@mI">配分</th><th class="simple-table-header-color simple-table-header" id="MeSf">作品可觀察到的設計表現</th><th class="simple-table-header-color simple-table-header" id=":vjq">分析重點</th></tr></thead><tbody><tr dir="ltr" id="410e5f94-5dce-81a0-8894-f2fa04d104f7"><td class="" id="q`ey">應用性</td><td class="" id="P@mI">40%</td><td class="" id="MeSf">八色印刷、螢光油墨、附贈紫外線手電筒、文化資料整理</td><td class="" id=":vjq">具有出版、閱讀、互動及文化紀錄價值；特殊印刷也可能延伸至藝術出版、展覽與收藏品</td></tr><tr dir="ltr" id="410e5f94-5dce-819e-9619-c6e2f8f137b0"><td class="" id="q`ey">創意性</td><td class="" id="P@mI">30%</td><td class="" id="MeSf">將霓虹燈的視覺特徵轉化為紙本印刷體驗</td><td class="" id=":vjq">不只複製招牌外觀，而是重新思考紙本如何呈現霓虹燈的視覺感受</td></tr><tr dir="ltr" id="410e5f94-5dce-81a1-9ba4-d7835dc3278e"><td class="" id="q`ey">技術性</td><td class="" id="P@mI">20%</td><td class="" id="MeSf">八色印刷、螢光油墨比例測試、紙張效果測試</td><td class="" id=":vjq">將概念落實為穩定的印刷成品，處理油墨比例、色差與紙張呈現等問題</td></tr><tr dir="ltr" id="410e5f94-5dce-8145-a645-d48c0b6938d8"><td class="" id="q`ey">藝術性</td><td class="" id="P@mI">10%</td><td class="" id="MeSf">保留原始手稿、招牌字形、色彩與版面展示</td><td class="" id=":vjq">兼具視覺美感、地方特色與整體編排一致性</td></tr></tbody></table><h3 class="" dir="auto" id="410e5f94-5dce-8120-b0a3-cf49d8fd7924">2.1 應用性：從一本書延伸出多種價值</h3><ol class="numbered-list" dir="auto" id="410e5f94-5dce-817e-affc-cbf166399e3f" start="1" type="1"><li><strong>出版應用：</strong> 將霓虹燈手稿、歷史資料與影像整理成可以閱讀、收藏的出版品。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-8122-b876-c5780166da2f" start="2" type="1"><li><strong>互動應用：</strong> 讀者使用紫外線手電筒，主動探索螢光油墨在不同光源下的變化。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-81a6-a902-ee3216da0b6d" start="3" type="1"><li><strong>文化保存：</strong> 透過手稿紀錄香港餐飲業招牌的視覺特色，讓地方文化有機會被更多人閱讀與研究。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-8123-8093-c4055692721d" start="4" type="1"><li><strong>延伸應用：</strong> 類似印刷概念可思考用於藝術書籍、展覽視覺、邀請卡、收藏品及文化教育材料；這些是可延伸的方向，不代表本作品已經實際應用於所有領域。</li></ol><h3 class="" dir="auto" id="410e5f94-5dce-8127-b65b-eb4e63e3cf95">2.2 創意性：媒材轉譯與閱讀方式的改變</h3><p class="" dir="auto" id="410e5f94-5dce-8192-9b94-c6a5928f034c">霓虹燈原本存在於城市街道的空間中，透過燈管、光線與鮮豔色彩吸引行人。作品將其中部分視覺特徵轉譯為紙張、螢光油墨與紫外線手電筒的組合。</p><p class="" dir="auto" id="410e5f94-5dce-818c-8754-f6e2f8d744cc">這裡的創意不只是「把霓虹燈印在書上」，而是把原本屬於街道夜景的視覺經驗，轉化為讀者可以在書本上自行操作的體驗。書籍因此不再只是被動觀看的平面媒介，也多了一層參與感。</p><h3 class="" dir="auto" id="410e5f94-5dce-81d3-beb7-d85421eab21c">2.3 技術性：創意如何真正被實現</h3><p class="" dir="auto" id="410e5f94-5dce-81b4-879f-ef296539dffc">作品介紹指出，設計團隊在正式印刷前進行多次測試，以決定不同手稿適合的油墨比例，以及油墨在書籍紙張上的呈現效果。這說明特殊印刷並不是只要選對油墨就能一次完成，還需要測試材料、比例及實際印刷結果。</p><p class="" dir="auto" id="410e5f94-5dce-81aa-8a02-d4345c670408"><strong>可學習的觀念：</strong> 創意性是提出新的呈現方式；技術性則是有能力把這個想法穩定、精準地製作出來。</p><h3 class="" dir="auto" id="410e5f94-5dce-819e-b441-c7acfb11eb05">2.4 藝術性：讓原始圖稿成為視覺主角</h3><p class="" dir="auto" id="410e5f94-5dce-813a-bccc-cd2f3ecfa56b">作品保留招牌手稿原本的文字、筆觸、色彩及圖像特色，再以出版設計整理呈現。設計並沒有完全取代原始手稿，而是透過紙張、留白與編排，讓每張手稿有被觀看的空間。</p><h2 class="" dir="auto" id="410e5f94-5dce-8181-a552-cd842c021e9a">三、色彩設計（Color Design）</h2><h3 class="" dir="auto" id="410e5f94-5dce-8117-b611-f9103a9f84c2">3.1 主色、輔助色與點綴色</h3><p class="" dir="auto" id="410e5f94-5dce-8127-859b-c38b57d9f11b">從一般光線下的作品照片，可以觀察到深藍、橘紅、亮黃與鮮綠等色彩。其中，深藍常作為招牌區域的底色，橘紅與黃色用於吸引目光，綠色則常作為次要文字或補充色彩。</p><table class="simple-table" dir="ltr" id="410e5f94-5dce-818c-8c5c-ccce395e54bf"><thead class="simple-table-header"><tr dir="ltr" id="410e5f94-5dce-81a8-98d0-cd04d8850c90"><th class="simple-table-header-color simple-table-header" id="[riw">色彩角色</th><th class="simple-table-header-color simple-table-header" id="_ZbI">作品中的視覺作用</th><th class="simple-table-header-color simple-table-header" id="yhDn">設計上的意義</th></tr></thead><tbody><tr dir="ltr" id="410e5f94-5dce-81f0-9996-fd363cfc6edc"><td class="" id="[riw">深藍色</td><td class="" id="_ZbI">招牌底色、承載文字</td><td class="" id="yhDn">穩定畫面，讓鮮豔文字更突出，也容易聯想到夜間環境</td></tr><tr dir="ltr" id="410e5f94-5dce-8184-a925-ed705034a718"><td class="" id="[riw">橘紅色</td><td class="" id="_ZbI">主要招牌文字</td><td class="" id="yhDn">具有醒目、高辨識度的效果，容易成為視覺焦點</td></tr><tr dir="ltr" id="410e5f94-5dce-816c-beba-e591ef33feac"><td class="" id="[riw">黃色</td><td class="" id="_ZbI">裝飾與部分重點</td><td class="" id="yhDn">增加明亮感，補充畫面的活潑度</td></tr><tr dir="ltr" id="410e5f94-5dce-81b8-abe5-e7f2dbb54509"><td class="" id="[riw">綠色</td><td class="" id="_ZbI">次要文字或細節</td><td class="" id="yhDn">與主文字形成層次，不讓所有資訊爭奪同一個焦點</td></tr></tbody></table><blockquote class="" dir="auto" id="410e5f94-5dce-81a2-9be8-c29f4969be87">注意：以上是依照片進行的視覺歸納，實際印刷顏色會受到紙張、油墨、光源與拍攝條件影響。</blockquote><h3 class="" dir="auto" id="410e5f94-5dce-812f-86fe-ea81feac2d52">3.2 色彩對比的運用</h3><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8197-9bef-cba50c188206"><li style="list-style-type:disc"><strong>色相對比：</strong> 藍色與橘色接近互補色關係，放在一起容易形成鮮明對比；紅色與綠色也能產生強烈的色相差異。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8131-a670-f0ff27ab9e4a"><li style="list-style-type:disc"><strong>明度對比：</strong> 深色背景搭配較明亮的文字，有助於主要內容跳出背景。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8145-b09a-e7d7e357cd6b"><li style="list-style-type:disc"><strong>彩度對比：</strong> 鮮豔的招牌文字搭配相對中性的紙張與手稿區域，可以避免整頁都過度搶眼。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81e6-acca-ff5e397e887c"><li style="list-style-type:disc"><strong>面積對比：</strong> 大面積背景承載小面積的鮮豔文字，讓色彩的視覺重量有所區別。</li></ul><h3 class="" dir="auto" id="410e5f94-5dce-8190-be9a-ec1de5b3cb32">3.3 螢光色彩與印刷效果</h3><p class="" dir="auto" id="410e5f94-5dce-81be-8d1e-d9a609d6f9c3">作品使用螢光粉紅、螢光綠、螢光黃及螢光橘等油墨，並搭配紫外線手電筒。螢光油墨在適當光源下會產生不同於一般光線的視覺反應，使招牌手稿呈現接近夜間霓虹的視覺感受。</p><p class="" dir="auto" id="410e5f94-5dce-81be-9186-dc4cf76416ec">這讓印刷技術不只是複製圖像，也成為作品概念的一部分。讀者在不同光源下觀看同一張手稿，會得到不同的視覺經驗。</p><h3 class="" dir="auto" id="410e5f94-5dce-81bf-8f6f-e17ecf3aedef">3.4 色彩設計可以學到的原則</h3><ol class="numbered-list" dir="auto" id="410e5f94-5dce-811c-b076-d91db72fe81d" start="1" type="1"><li>先決定主要色彩，再安排輔助色與點綴色。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-819c-ab1a-dc5788584d15" start="2" type="1"><li>利用色相、明度與彩度對比建立焦點，不必讓每個元素都很鮮豔。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-8152-b389-ef73b0251dd2" start="3" type="1"><li>讓顏色服務作品主題，而不是只因為顏色漂亮就加入。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-815d-b60c-e8d8e17b958e" start="4" type="1"><li>設計印刷品時，要考慮實際油墨、紙張、光源與螢幕預覽之間的差異。</li></ol><h2 class="" dir="auto" id="410e5f94-5dce-81e0-a7e9-e535f29bebc0">四、字體與文字造形（Typography）</h2><h3 class="" dir="auto" id="410e5f94-5dce-81ef-99a1-f91ec0431a90">4.1 招牌文字本身就是視覺設計</h3><p class="" dir="auto" id="410e5f94-5dce-814d-a5c9-c1e166236f35">這本書收錄的招牌手稿中，中文字不只是傳遞店名或資訊，也具有字形、裝飾、筆畫與排列特色。它們可以被視為具有展示功能的文字造形，而不只是一般內文。</p><h3 class="" dir="auto" id="410e5f94-5dce-81c1-b84c-f98e45487c47">4.2 招牌字形值得觀察的特徵</h3><ol class="numbered-list" dir="auto" id="410e5f94-5dce-8155-8922-fabe0ae82e9a" start="1" type="1"><li><strong>筆畫粗細與字重：</strong> 粗厚的筆畫容易在街道與遠距離觀看時吸引注意，也讓字體具有較強的視覺重量。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-81f9-8cf9-d2ff9b11b000" start="2" type="1"><li><strong>多層輪廓與描邊：</strong> 外框、套色或多層線條能增加字形的立體感與裝飾性，呼應霓虹燈管的視覺特徵。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-817e-856c-d72d7f156100" start="3" type="1"><li><strong>字形比例與結構：</strong> 字的高寬比例、筆畫轉折與局部變形，會形成招牌獨特的個性。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-81c4-abf6-e83d75b31094" start="4" type="1"><li><strong>裝飾性：</strong> 延伸筆畫、外框及其他裝飾能讓文字成為畫面主角。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-81dc-9a81-e18a1cdbea43" start="5" type="1"><li><strong>字距與排列：</strong> 字與字之間的距離會影響整體緊密度、節奏感及可讀性。</li></ol><h3 class="" dir="auto" id="410e5f94-5dce-81ec-b920-c996227f77e2">4.3 字體層級（Typographic Hierarchy）</h3><p class="" dir="auto" id="410e5f94-5dce-8186-adf4-dd47187a5162">招牌常會透過字體大小、粗細與顏色，區分主要與次要資訊：</p><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8148-96f9-d2589948523a"><li style="list-style-type:disc"><strong>主要文字：</strong> 通常較大、較粗、顏色更醒目，先吸引觀看者注意。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-817f-b908-f934bee23bd7"><li style="list-style-type:disc"><strong>次要文字：</strong> 補充店家類型、服務或其他內容，視覺重量次之。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8105-86ad-cd2764b5c4eb"><li style="list-style-type:disc"><strong>說明資訊：</strong> 提供更細節的內容，通常不需要與主要標題一樣搶眼。</li></ul><p class="" dir="auto" id="410e5f94-5dce-81ad-bc3f-ff0ec3353126">這與海報、廣告及書籍排版的資訊層級相通：讓觀看者能迅速理解先看什麼、接著看什麼。</p><h3 class="" dir="auto" id="410e5f94-5dce-811d-b709-e6be53e1b19f">4.4 保留原始手稿的價值</h3><p class="" dir="auto" id="410e5f94-5dce-8136-bbeb-d91b1bc9239f">如果將所有招牌文字重新輸入成同一種現代字體，雖然可能讓畫面更一致，卻也會失去每張招牌原本的造形差異與時代特色。保留原始手稿，是保存地方視覺文化的重要選擇。</p><h3 class="" dir="auto" id="410e5f94-5dce-8113-87c5-ec1a1ea17e64">4.5 字體分析時可以問自己的問題</h3><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8195-ae3a-e2afa8b22633"><li style="list-style-type:disc">這是偏向閱讀用途的字體，還是吸引目光的展示字體？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81ae-8e45-d63b4297e626"><li style="list-style-type:disc">字體的筆畫、比例、外框與裝飾有什麼特色？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8161-9730-c7bf52908728"><li style="list-style-type:disc">字距與排列是否符合招牌的長寬比例？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8196-8938-c7dbbfaced4b"><li style="list-style-type:disc">文字大小、粗細與顏色是否呈現資訊層級？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8113-84a0-e71c0d494c8f"><li style="list-style-type:disc">字體是否保留了作品原有的文化與時代個性？</li></ul><h2 class="" dir="auto" id="410e5f94-5dce-810d-be4d-f6ab555f0784">五、版面配置（Layout Design）</h2><h3 class="" dir="auto" id="410e5f94-5dce-8140-96ca-f7a371a869e3">5.1 留白（Negative Space）</h3><p class="" dir="auto" id="410e5f94-5dce-8199-a557-f0101eb8d746">從提供的書頁照片可觀察到，手稿周圍保留了相當的紙張空間。留白不是沒有設計，而是主動安排視覺焦點與閱讀節奏。</p><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8158-b787-e5a43ca689f8"><li style="list-style-type:disc"><strong>凸顯主體：</strong> 讓招牌手稿不會被其他文字或裝飾干擾。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8179-a28e-e3c53663eb94"><li style="list-style-type:disc"><strong>建立呼吸感：</strong> 讓讀者能逐一觀看不同手稿，降低畫面擁擠感。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8189-8e0d-ffb1a503d327"><li style="list-style-type:disc"><strong>營造展示感：</strong> 讓每張手稿像被獨立陳列的收藏資料。</li></ul><h3 class="" dir="auto" id="410e5f94-5dce-81b7-be12-eec02b9967a9">5.2 網格系統（Grid System）</h3><p class="" dir="auto" id="410e5f94-5dce-81ef-85ea-d2db1f29eff4">網格能提供頁面編排的基本秩序，使不同尺寸、比例的手稿仍能在整本書中保持一致感。網格一致不代表所有圖片都要一樣大，而是讓不同內容遵循共同的邊界、對齊與間距規則。</p><h3 class="" dir="auto" id="410e5f94-5dce-81d1-8127-cd6090730540">5.3 圖像比例與尺寸</h3><p class="" dir="auto" id="410e5f94-5dce-8153-9e65-f1fd20584732">不同招牌原本就具有不同的長寬比例。設計師應盡可能保留圖稿比例，避免為了塞進固定版型而拉伸或壓縮。不同尺寸的圖像也能形成視覺節奏，使翻閱不至於單調。</p><h3 class="" dir="auto" id="410e5f94-5dce-811d-9180-c1963a85249b">5.4 主體與背景（Figure-Ground Relationship）</h3><p class="" dir="auto" id="410e5f94-5dce-81bd-aaf4-cc0184de49f2">招牌手稿本身具有高彩度與豐富細節，因此中性紙張背景能幫助主體被辨識。若背景同樣過度鮮豔，主體與背景可能互相競爭，降低閱讀清晰度。</p><h3 class="" dir="auto" id="410e5f94-5dce-8111-af49-d6c0fae18c12">5.5 視覺層級（Visual Hierarchy）</h3><p class="" dir="auto" id="410e5f94-5dce-81ae-a126-ec3ebc8dd6a5">可將版面資訊大致分成三層：</p><ol class="numbered-list" dir="auto" id="410e5f94-5dce-814f-a059-c81c39088941" start="1" type="1"><li><strong>第一層：</strong> 招牌圖像及主要文字，負責吸引目光。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-819c-a51d-f76adcec2746" start="2" type="1"><li><strong>第二層：</strong> 手稿細節及補充圖像，讓讀者進一步觀看。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-81c6-ba34-f0000b3fe780" start="3" type="1"><li><strong>第三層：</strong> 編號、尺寸或說明資料，提供資訊但不搶走主體焦點。</li></ol><h3 class="" dir="auto" id="410e5f94-5dce-8131-823e-e93a66b87d65">5.6 版面分析時可以問自己的問題</h3><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81a3-8e7b-ea7ba7e69148"><li style="list-style-type:disc">第一眼會先看到哪個元素？這是設計者希望的順序嗎？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-811d-b592-f281ae7ab62d"><li style="list-style-type:disc">圖片與頁面邊界之間是否有足夠空間？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81a0-a2fb-f4db27b0d620"><li style="list-style-type:disc">不同尺寸的圖稿是否仍維持整體秩序？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81d2-a467-d4f834c95116"><li style="list-style-type:disc">留白是否有助於聚焦，而不是造成資訊斷裂？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-815e-96bf-c5ca59ade4ca"><li style="list-style-type:disc">主要視覺、補充資訊及細節是否有清楚層級？</li></ul><h2 class="" dir="auto" id="410e5f94-5dce-812a-acf5-f0e381a38210">六、互動設計與閱讀體驗</h2><h3 class="" dir="auto" id="410e5f94-5dce-8174-83a7-fd0b027953bb">6.1 從被動閱讀轉為主動探索</h3><p class="" dir="auto" id="410e5f94-5dce-8123-b383-e60bcafdc40a">一般書籍主要依靠環境光線讓讀者觀看文字及圖像；本作品附上紫外線手電筒，讓讀者能自行照射螢光印刷區域，探索另一種視覺效果。</p><p class="" dir="auto" id="410e5f94-5dce-8149-9026-dd02c7673754">讀者不只是翻頁和觀看，也需要主動操作工具。這讓書籍兼具閱讀媒介與體驗媒介的特徵。</p><h3 class="" dir="auto" id="410e5f94-5dce-8173-af2a-ec08d763988c">6.2 兩種觀看情境</h3><table class="simple-table" dir="ltr" id="410e5f94-5dce-8175-8762-ee54bc626b3a"><thead class="simple-table-header"><tr dir="ltr" id="410e5f94-5dce-81d0-9bab-d35d59d0fcfd"><th class="simple-table-header-color simple-table-header" id=":XTt">一般光線下</th><th class="simple-table-header-color simple-table-header" id="P|og">紫外線照射下</th></tr></thead><tbody><tr dir="ltr" id="410e5f94-5dce-81c6-a9fa-fce16e62252d"><td class="" id=":XTt">觀看手稿原本的色彩與細節</td><td class="" id="P|og">觀察螢光油墨產生的視覺反應</td></tr><tr dir="ltr" id="410e5f94-5dce-819d-810d-eaf6483a501b"><td class="" id=":XTt">偏向閱讀與資料觀看</td><td class="" id="P|og">偏向探索與感官體驗</td></tr><tr dir="ltr" id="410e5f94-5dce-8195-a2c4-c2d87b89490e"><td class="" id=":XTt">讀者主要觀看書籍</td><td class="" id="P|og">讀者透過手電筒主動參與</td></tr></tbody></table><h3 class="" dir="auto" id="410e5f94-5dce-819a-a463-ef3898efcfd6">6.3 互動設計的價值</h3><p class="" dir="auto" id="410e5f94-5dce-81a2-97c8-d3653160a918">互動不一定要複雜才有意義。這件作品的操作方式相對簡單，但能明顯改變讀者觀看同一張圖稿的感受。設計的價值在於，互動方式與作品主題有直接關係，而不是為了增加功能而額外加入操作。</p><h2 class="" dir="auto" id="410e5f94-5dce-817d-bb54-ed4d5c712a49">七、作者與製作團隊：作品形成的脈絡</h2><h3 class="" dir="auto" id="410e5f94-5dce-81e1-b340-ef449639b566">7.1 目前可以確認的團隊資料</h3><p class="" dir="auto" id="410e5f94-5dce-8183-9ade-ea6eb675814c">根據提供的 2025 臺北設計獎得獎頁面：</p><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8142-af87-d89b74ba798d"><li style="list-style-type:disc">設計團隊：Studio Noux</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81fa-83fd-c16846ba8573"><li style="list-style-type:disc">設計師：Poe Cheung（張少賢）、Allan Fan（范瑞麟）</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81a3-b20a-e039a87942bf"><li style="list-style-type:disc">國家／地區：香港</li></ul><p class="" dir="auto" id="410e5f94-5dce-81b7-b914-da33750506d0">目前僅憑得獎頁面，不能進一步確定兩位設計師是否同時負責所有手稿蒐集、歷史研究、資料授權或印刷製作工作。這些分工需要更多原始資料或訪談才能確認。</p><h3 class="" dir="auto" id="410e5f94-5dce-8118-abf8-e666339a4e9a">7.2 可能的創作脈絡：地方文化的保存</h3><p class="" dir="auto" id="410e5f94-5dce-8181-a26e-db62da420e0b">香港餐飲業的霓虹燈招牌不只是店鋪標示，也可能承載街道景觀、飲食文化、中文字形與地方生活記憶。當商店結業、街道更新或招牌更換時，原本的視覺樣貌可能逐漸消失。</p><p class="" dir="auto" id="410e5f94-5dce-81e4-b7a5-e84b650deb35">將 218 張招牌手稿整理成書，可以讓原本分散的視覺資料被保存、閱讀與研究。這不只是展示漂亮的招牌，也能讓人從文字、色彩及造形觀察香港的地方視覺文化。</p><blockquote class="" dir="auto" id="410e5f94-5dce-81e6-b609-d688a334364c">這是根據作品主題與內容作出的設計脈絡分析，並非設計師已被證實的親口創作動機。</blockquote><h3 class="" dir="auto" id="410e5f94-5dce-814e-a14e-ca9969e45583">7.3 可能的創作脈絡：不只記錄外觀，也想呈現發光感</h3><p class="" dir="auto" id="410e5f94-5dce-81c8-83d8-c8e38dbbb593">單純使用一般照片，可以記錄招牌的外觀，但不一定能讓讀者參與霓虹燈夜間發光的體驗。本作品以螢光油墨與紫外線手電筒重新詮釋發光效果，讓出版品本身也具有與主題呼應的視覺特性。</p><h3 class="" dir="auto" id="410e5f94-5dce-8104-abee-f388d106edbc">7.4 從概念到成品的製作流程</h3><ol class="numbered-list" dir="auto" id="410e5f94-5dce-8143-9c47-ddb9648a9eb8" start="1" type="1"><li><strong>概念發想：</strong> 以香港餐飲霓虹燈招牌作為文化與視覺主題。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-8111-b27e-e3065990e6b0" start="2" type="1"><li><strong>資料整理：</strong> 將歷史內容與招牌手稿編輯成書籍內容。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-81d9-9ee7-fbebb35bbb7c" start="3" type="1"><li><strong>媒材選擇：</strong> 使用八色印刷及螢光油墨呈現招牌的視覺特色。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-810b-b8bb-f3d44833c87f" start="4" type="1"><li><strong>印刷測試：</strong> 測試不同油墨比例，以及油墨在紙張上的效果。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-81d4-93f7-c5418107762e" start="5" type="1"><li><strong>效果確認：</strong> 檢視一般光線與紫外線照射下的呈現差異。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-8174-9011-d4e7a2770f24" start="6" type="1"><li><strong>成品製作：</strong> 將內容、版面、特殊印刷與紫外線手電筒整合成完整出版體驗。</li></ol><h3 class="" dir="auto" id="410e5f94-5dce-8174-a256-d9d65731b87f">7.5 值得繼續查證的團隊故事</h3><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8192-a648-fe41642d305a"><li style="list-style-type:disc">是誰最先提出製作這本書的想法？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81a3-ad35-d2856483a670"><li style="list-style-type:disc">為什麼選擇香港餐飲業，而不是其他類型的霓虹招牌？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81c4-adff-feffaf2db468"><li style="list-style-type:disc">218 張手稿由誰蒐集、整理與授權？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81db-bd90-dd76de2a5011"><li style="list-style-type:disc">為什麼選擇螢光油墨，而不是其他特殊印刷方式？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8120-9da8-f82340bad974"><li style="list-style-type:disc">製作時最大的技術困難是什麼？團隊如何解決？</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81e9-828a-e731868d642e"><li style="list-style-type:disc">設計團隊是否曾分享作品的研究、製作或印刷測試過程？</li></ul><h2 class="" dir="auto" id="410e5f94-5dce-81e6-9dc5-f82d004be15a">八、作品的核心設計價值與整體評價</h2><h3 class="" dir="auto" id="410e5f94-5dce-8190-a364-fa2cb57b9bd3">8.1 內容、形式、技術與體驗相互呼應</h3><p class="" dir="auto" id="410e5f94-5dce-815e-8573-f8ef602a62a2">這件作品最值得肯定的地方，不只是使用特殊印刷，而是讓不同設計決策都圍繞同一個主題：</p><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8126-bef0-f3b47c7718af"><li style="list-style-type:disc"><strong>內容：</strong> 香港餐飲業霓虹燈招牌手稿與相關歷史。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81fd-8269-c1dc606a57d7"><li style="list-style-type:disc"><strong>形式：</strong> 以書籍作為文化紀錄與閱讀媒介。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8175-b2e6-c91fcb0c9b5a"><li style="list-style-type:disc"><strong>視覺：</strong> 保留招牌原本的色彩、字形與造形特色。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-8153-b78b-d0af99a54648"><li style="list-style-type:disc"><strong>技術：</strong> 透過螢光油墨與紫外線呈現發光效果。</li></ul><ul class="bulleted-list" dir="auto" id="410e5f94-5dce-81f3-87c9-d0dfed1f2abe"><li style="list-style-type:disc"><strong>體驗：</strong> 讓讀者使用手電筒主動探索作品。</li></ul><h3 class="" dir="auto" id="410e5f94-5dce-814c-bb6b-d912ab752d61">8.2 三個最有競爭力的設計特色</h3><ol class="numbered-list" dir="auto" id="410e5f94-5dce-81ed-a82d-f9a5a8716913" start="1" type="1"><li><strong>創意轉譯：</strong> 將城市霓虹燈的視覺特徵轉化為紙本印刷體驗。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-81fd-be89-eaa62bd1aa62" start="2" type="1"><li><strong>互動閱讀：</strong> 透過紫外線手電筒，讓讀者主動參與，而不只是觀看。</li></ol><ol class="numbered-list" dir="auto" id="410e5f94-5dce-81a3-8866-d532bcd9f7e1" start="3" type="1"><li><strong>文化保存：</strong> 將地方視覺資料整理成可閱讀、收藏與研究的出版品。</li></ol><h3 class="" dir="auto" id="410e5f94-5dce-8143-b427-ff9e5d568b50">8.3 設計師也可以進一步檢視的問題</h3><table class="simple-table" dir="ltr" id="410e5f94-5dce-8160-ab0c-c384fdc61b36"><thead class="simple-table-header"><tr dir="ltr" id="410e5f94-5dce-8105-b631-c3a234b71cbf"><th class="simple-table-header-color simple-table-header" id="lozR">觀察面向</th><th class="simple-table-header-color simple-table-header" id="gQPG">可提出的問題</th></tr></thead><tbody><tr dir="ltr" id="410e5f94-5dce-8142-bdf5-fd8784fc4e3b"><td class="" id="lozR">視覺傳達</td><td class="" id="gQPG">一般光線與紫外線下，內容是否都能清楚呈現？</td></tr><tr dir="ltr" id="410e5f94-5dce-810c-895b-ed7c503fa676"><td class="" id="lozR">閱讀體驗</td><td class="" id="gQPG">特殊效果是否影響文字或圖像辨識？</td></tr><tr dir="ltr" id="410e5f94-5dce-81f7-9ced-e5d5066168d4"><td class="" id="lozR">編輯設計</td><td class="" id="gQPG">大量手稿是否有足夠的編排變化，避免閱讀疲乏？</td></tr><tr dir="ltr" id="410e5f94-5dce-81be-8f6c-c10d24112344"><td class="" id="lozR">技術製作</td><td class="" id="gQPG">螢光油墨的呈現是否穩定？長期保存效果如何？</td></tr><tr dir="ltr" id="410e5f94-5dce-81ad-9f18-f639c1d3aad9"><td class="" id="lozR">市場應用</td><td class="" id="gQPG">特殊印刷與附贈工具增加的成本，是否符合目標讀者的需求？</td></tr></tbody></table><p class="" dir="auto" id="410e5f94-5dce-8194-a414-c91c90208fc1">以上是評估作品時可進一步提出的問題，並不代表作品已被確認存在這些缺點。</p><h2 class="" dir="auto" id="410e5f94-5dce-8146-bf86-c1ff5914fa5c">九、從作品中學習的視覺傳達設計原則</h2><h3 class="" dir="auto" id="410e5f94-5dce-81d7-add3-e49cc20df2d3">9.1 色彩觀察清單</h3><ul class="to-do-list" dir="auto" id="410e5f94-5dce-81a9-98a6-ce288239156c"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">找出主要色彩、輔助色與點綴色。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-81a1-99af-fab401e24762"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">觀察色相、明度、彩度與面積對比。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-81e1-aab7-c9b2a202e8b6"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">確認色彩是否符合主題與情緒。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-8190-a21f-cdd9cbb58c80"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">思考高彩度顏色是否集中在需要被注意的區域。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-81ff-8aba-fdcd4c017447"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">印刷設計需考量油墨、紙張、光源與螢幕顯示差異。</span><div class="indented"></div></li></ul><h3 class="" dir="auto" id="410e5f94-5dce-8148-9fba-f2b35cc7b1ab">9.2 字體觀察清單</h3><ul class="to-do-list" dir="auto" id="410e5f94-5dce-8186-bb5d-eb600b1cd731"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">分辨文字是閱讀用途還是展示用途。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-811e-86cd-c347e19c82d9"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">觀察筆畫粗細、比例、結構與字重。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-81c1-8308-f6f407ca957e"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">觀察描邊、外框、陰影及裝飾。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-818b-9027-d66f34826ea8"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">檢查字距、排列節奏與空間比例。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-8187-9219-c04d597daa7e"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">確認標題、次標題及說明文字的層級。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-81c6-bfca-c0df577a86c1"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">思考是否應保留原始字形特色，而非全部重新統一。</span><div class="indented"></div></li></ul><h3 class="" dir="auto" id="410e5f94-5dce-81e3-be56-c0613fa45a4b">9.3 版面觀察清單</h3><ul class="to-do-list" dir="auto" id="410e5f94-5dce-81e9-aa21-e0e5c2890726"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">找出畫面中第一眼會看到的元素。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-8178-b941-cf2fc17bc5ec"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">檢查主要圖片、文字與頁面邊界的關係。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-81a6-b782-d57b39f6a90a"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">觀察留白是否能凸顯主體。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-818a-92e2-dc02c0c6d60d"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">檢查網格、對齊與間距是否一致。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-8135-b5b6-c7582b6c7dd2"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">觀察不同尺寸的圖像是否保留合理比例。</span><div class="indented"></div></li></ul><ul class="to-do-list" dir="auto" id="410e5f94-5dce-81d1-849b-e38f15ba2b7d"><li><input class="checkbox checkbox-off" disabled="" type="checkbox"/> <span class="to-do-children-unchecked">確認閱讀順序與資訊層級是否清楚。</span><div class="indented"></div></li></ul><h3 class="" dir="auto" id="410e5f94-5dce-8106-94ef-fb79762b51f3">9.4 設計思考的核心</h3><p class="" dir="auto" id="410e5f94-5dce-81e5-ab61-e1a6f06f2637">好的視覺傳達設計，不是把所有設計技巧都用上，而是讓每個設計決定都有理由，並且服務同一個核心概念。設計師可以不只是美化資訊，也可以重新安排媒材、保存文化、創造體驗，讓內容變得更容易被理解與記住。</p><h2 class="" dir="auto" id="410e5f94-5dce-8106-be6f-f23fe1b32078">十、圖卡放置區</h2><p class="" dir="auto" id="410e5f94-5dce-81d4-aac8-cf5d01b20162">霓虹印在書裡｜設計分析圖卡</p><figure class="image" data-notion-image="%E9%9C%93%E8%99%B9%E5%8D%B0%E5%9C%A8%E6%9B%B8%E8%A3%A1_%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90%E5%8F%8A%E5%BB%B6%E4%BC%B8%E7%B7%B4%E7%BF%92%E7%AD%86%E8%A8%98/%E9%9C%93%E8%99%B9%E5%8D%B0%E5%9C%A8%E6%9B%B8%E8%A3%A1%EF%BC%9A%E8%A8%AD%E8%A8%88%E8%A7%A3%E5%AF%86.png" dir="ltr" id="410e5f94-5dce-8007-b01b-d948a0956414"><a href="%E9%9C%93%E8%99%B9%E5%8D%B0%E5%9C%A8%E6%9B%B8%E8%A3%A1_%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90%E5%8F%8A%E5%BB%B6%E4%BC%B8%E7%B7%B4%E7%BF%92%E7%AD%86%E8%A8%98/%E9%9C%93%E8%99%B9%E5%8D%B0%E5%9C%A8%E6%9B%B8%E8%A3%A1%EF%BC%9A%E8%A8%AD%E8%A8%88%E8%A7%A3%E5%AF%86.png"><img src="%E9%9C%93%E8%99%B9%E5%8D%B0%E5%9C%A8%E6%9B%B8%E8%A3%A1_%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90%E5%8F%8A%E5%BB%B6%E4%BC%B8%E7%B7%B4%E7%BF%92%E7%AD%86%E8%A8%98/%E9%9C%93%E8%99%B9%E5%8D%B0%E5%9C%A8%E6%9B%B8%E8%A3%A1%EF%BC%9A%E8%A8%AD%E8%A8%88%E8%A7%A3%E5%AF%86.png" style="width:559.0972290039062px"/></a></figure><p class="" dir="auto" id="410e5f94-5dce-816c-8c7f-ccf6ae79d608">
+</p><h2 class="" dir="auto" id="410e5f94-5dce-8147-8a25-ea4e590391d4">十一、對話心得與個人觀察區</h2><h3 class="" dir="auto" id="410e5f94-5dce-81ca-be35-c76bd76d6383">11.1 我最欣賞這件作品的地方</h3><p class="" dir="auto" id="410e5f94-5dce-81db-aa72-e6f30690b1d2">起初我是看到這個作品的霓虹招牌才選擇它，因為在書上還能有像在街上的招牌一樣閃亮的感覺很吸睛，也覺得在書上做到這樣的效果很獨特，平常不會看到。</p><h3 class="" dir="auto" id="410e5f94-5dce-81d9-8efe-e51d16792401">11.2 我從作品學到的事</h3><p class="" dir="auto" id="410e5f94-5dce-8194-a6f3-f57aafa4eac1">如何安排主輔色、如何觀察展示字體、如何利用留白與網格建立秩序，這些都是我從這個設計所學到的，也透過和GPT的對話讓我更深入的了解關於色彩的應用，我原本認為這個作品最特別的地方是它會發光的效果，沒想到除了這個效果，居然還有很多我不知道的設計理念和概念在，GPT在分析上可以很理性的判斷很多設計上的概念，也可以詳細說明，是很棒的學習機器，不過GPT在放置圖片和對話長度上免費版的上限有時候會困擾我，尤其是居然放置圖片也有上限!這也體現了一次做到位的重要性。</p><hr dir="auto" id="410e5f94-5dce-813d-bb01-c215f55b8f36"/><p class="" dir="auto" id="410e5f94-5dce-813a-84ba-d425e14d654a"><strong>筆記總結：</strong>《Radiant Eateries》值得學習的地方，在於它將香港餐飲霓虹燈招牌的視覺特色、文化紀錄、特殊印刷及互動閱讀整合成一套完整的出版設計體驗。它提醒我們，視覺傳達不只是讓資訊變得漂亮，也能透過形式與媒材的選擇，讓內容被重新觀看、理解與記住。</p><p class="" dir="auto" id="412e5f94-5dce-803b-b94e-cee95d8173ee">
+</p><h1 class="" dir="auto" id="412e5f94-5dce-80d0-aaed-f1a790ebf7fd">練習：港式飲茶店 Instagram 開幕封面｜Canva 設計筆記</h1><blockquote class="" dir="auto" id="412e5f94-5dce-80a3-b59c-fb0dbb6fd00a">本筆記整理自與 ChatGPT 討論 Canva 開店宣傳封面的過程，包含設計方向、色彩與字體、版面配置、素材搜尋關鍵字、免費版 Canva 的使用提醒，以及修改後草稿的檢討。<p class="" dir="auto" id="412e5f94-5dce-8039-a08a-fc8682e219e0"><strong>設計主題：</strong> 復古港風 × 霓虹招牌 × 港式飲茶</p><p class="" dir="auto" id="412e5f94-5dce-808c-94eb-ea05b2b6ff51"><strong>作品形式：</strong> Instagram 直式貼文封面</p><p class="" dir="auto" id="412e5f94-5dce-80a8-a2bb-c1aba3ea9e5b"><strong>建議畫布尺寸：</strong> 1080 × 1350 px（4:5）</p><p class="" dir="auto" id="412e5f94-5dce-80c7-9b3e-c76427513134"><strong>主要限制：</strong> 使用 Canva 免費版，保留原本薄荷綠背景、米黃色底部及既有版面配置。</p></blockquote><hr dir="auto" id="412e5f94-5dce-8012-b66d-f5e331c354ed"/><h2 class="" dir="auto" id="412e5f94-5dce-80d0-8171-cec4f9be83b6">一、設計目標與核心概念</h2><p class="" dir="auto" id="412e5f94-5dce-80c3-b09d-d6db048fea0a">這張封面希望讓觀眾感受到：<strong>這是一間帶有香港老招牌特色，同時又活潑、清新的港式飲茶店。</strong></p><p class="" dir="auto" id="412e5f94-5dce-8050-9869-deb868924121">設計不直接複製《Radiant Eateries》的深藍與螢光色配置，而是借用它的設計精神，再轉化成適合餐飲開幕宣傳的視覺：</p><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8084-bcd2-cafe31d995d7"><li style="list-style-type:disc"><strong>霓虹招牌感：</strong> 使用高對比文字、描邊、外框及局部光暈。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8024-ba80-fa4045971570"><li style="list-style-type:disc"><strong>港式飲茶感：</strong> 加入竹蒸籠、點心、茶壺、筷子及蒸氣等元素。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8003-9277-d4bffedb62ea"><li style="list-style-type:disc"><strong>宣傳資訊感：</strong> 讓店名、開幕訊息、日期、地址及電話有明確閱讀順序。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-80ab-ab21-fe4dc7aed8a6"><li style="list-style-type:disc"><strong>清爽的整體感：</strong> 保留薄荷綠與米黃色，不讓整張圖變得過於沉重或花俏。</li></ul><p class="" dir="auto" id="412e5f94-5dce-8067-90f3-de5cc39c7e20"><strong>設計核心原則：</strong> 中央「港式飲茶」是主要視覺焦點，其他文字和裝飾應該協助它，而不是與它競爭。</p><h2 class="" dir="auto" id="412e5f94-5dce-80ff-80f1-c145ebfea3b2">二、版面配置與閱讀順序</h2><p class="" dir="auto" id="412e5f94-5dce-80d8-be37-db858e97c631">原本的版面分成上方薄荷綠主視覺區，以及底部米黃色資訊區。討論後決定保留這個結構，不重新安排主要區塊。</p><p class="" dir="auto" id="412e5f94-5dce-8054-aafb-c61a4889632c">建議閱讀順序如下：</p><ol class="numbered-list" dir="auto" id="412e5f94-5dce-80f7-8d15-e27ec21baa3a" start="1" type="1"><li><strong>即將開幕：</strong> 先傳達開幕訊息。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-80d0-9419-fe975d49bb30" start="2" type="1"><li><strong>港式飲茶：</strong> 以最大字級呈現店家類型，是整張圖的第一視覺焦點。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8081-9304-f2844c0cfcd8" start="3" type="1"><li><strong>開幕日 11/11：</strong> 提供重要日期，作為第二層資訊。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8043-b5ae-db9e8374c56c" start="4" type="1"><li><strong>飲茶相關插畫：</strong> 竹蒸籠、筷子、蒸氣等元素加強主題氛圍。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8039-99e1-e1002f98dfca" start="5" type="1"><li><strong>地址與預約電話：</strong> 放在底部米黃色區塊，保持清楚易讀。</li></ol><h3 class="" dir="auto" id="412e5f94-5dce-8022-8cdb-f757024af675">各區塊的設計任務</h3><table class="simple-table" dir="ltr" id="412e5f94-5dce-80fa-b99d-e7e434715e0c"><thead class="simple-table-header"><tr dir="ltr" id="412e5f94-5dce-809f-bd1a-c96e553f1751"><th class="simple-table-header-color simple-table-header" id="S\O=">區域</th><th class="simple-table-header-color simple-table-header" id="Dm=:">內容</th><th class="simple-table-header-color simple-table-header" id="q~Cb">設計重點</th></tr></thead><tbody><tr dir="ltr" id="412e5f94-5dce-808c-8d0a-f492c4d983b5"><td class="" id="S\O=">上方</td><td class="" id="Dm=:">即將開幕</td><td class="" id="q~Cb">字體清楚、有存在感，但不可比主標題更搶眼</td></tr><tr dir="ltr" id="412e5f94-5dce-80a9-8a80-c20bbdee0bb8"><td class="" id="S\O=">中央</td><td class="" id="Dm=:">港式飲茶</td><td class="" id="q~Cb">保留黃色發光字、深藍底及主要招牌效果</td></tr><tr dir="ltr" id="412e5f94-5dce-80ee-897d-fc5a9e65d2e4"><td class="" id="S\O=">中段</td><td class="" id="Dm=:">開幕日 11/11</td><td class="" id="q~Cb">日期使用對比色，讓數字容易被注意</td></tr><tr dir="ltr" id="412e5f94-5dce-8061-9d21-c3413c43ae6e"><td class="" id="S\O=">中段留白</td><td class="" id="Dm=:">飲茶插畫與小裝飾</td><td class="" id="q~Cb">增加主題辨識度，避免塞滿整個空間</td></tr><tr dir="ltr" id="412e5f94-5dce-802c-a09e-f20e7164367a"><td class="" id="S\O=">底部</td><td class="" id="Dm=:">地址、預約電話</td><td class="" id="q~Cb">使用簡潔字體、統一對齊及清楚的資訊層級</td></tr></tbody></table><h2 class="" dir="auto" id="412e5f94-5dce-80be-b612-e5860ec1277d">三、色彩設計</h2><p class="" dir="auto" id="412e5f94-5dce-800a-a6fa-f3e9fa5c2a18">這次設計保留原本薄荷綠背景、米黃色底部，以及中央標題的深藍與亮黃色。其他文字與裝飾則以磚橘紅、深海軍藍及墨綠協調。</p><h3 class="" dir="auto" id="412e5f94-5dce-8061-a27c-e1bb81f2bc51">建議色票</h3><p class="" dir="auto" id="412e5f94-5dce-80df-8f29-d60c33fb6e96">以下色碼是討論時提出的參考色，屬於螢幕視覺近似值，可在 Canva 自訂顏色欄輸入；不代表已從圖片精確取樣。</p><table class="simple-table" dir="ltr" id="412e5f94-5dce-805f-926b-edbbb3e8d0f8"><thead class="simple-table-header"><tr dir="ltr" id="412e5f94-5dce-803c-92ad-fbdae7a9b830"><th class="simple-table-header-color simple-table-header" id="LLL&gt;">色彩</th><th class="simple-table-header-color simple-table-header" id="aio?">HEX</th><th class="simple-table-header-color simple-table-header" id="x\Gk">建議用途</th></tr></thead><tbody><tr dir="ltr" id="412e5f94-5dce-80d4-85cf-dde4ebf10e55"><td class="" id="LLL&gt;">薄荷綠</td><td class="" id="aio?"><code>#80D7C2</code></td><td class="" id="x\Gk">上方主要背景，保留原本清爽感</td></tr><tr dir="ltr" id="412e5f94-5dce-80da-bf45-d9cd5c7b6e2d"><td class="" id="LLL&gt;">米黃色</td><td class="" id="aio?"><code>#F3E8D2</code></td><td class="" id="x\Gk">底部資訊區</td></tr><tr dir="ltr" id="412e5f94-5dce-8007-993a-f54decb9d6a8"><td class="" id="LLL&gt;">深海軍藍</td><td class="" id="aio?"><code>#19354A</code></td><td class="" id="x\Gk">日期文字、地址電話、輔助文字</td></tr><tr dir="ltr" id="412e5f94-5dce-80ae-93bb-ee90390e29bf"><td class="" id="LLL&gt;">磚橘紅</td><td class="" id="aio?"><code>#E95D4B</code></td><td class="" id="x\Gk">「即將開幕」、日期數字、資訊標籤</td></tr><tr dir="ltr" id="412e5f94-5dce-8013-8463-faeb607db7e7"><td class="" id="LLL&gt;">墨綠</td><td class="" id="aio?"><code>#39796C</code></td><td class="" id="x\Gk">小型輔助文字、插畫線條</td></tr><tr dir="ltr" id="412e5f94-5dce-8073-b10b-f068fa764b67"><td class="" id="LLL&gt;">暖金黃</td><td class="" id="aio?"><code>#F2C958</code></td><td class="" id="x\Gk">小型星星、裝飾線及局部點綴</td></tr></tbody></table><h3 class="" dir="auto" id="412e5f94-5dce-80b5-9e41-d8b2d85932c5">色彩使用原則</h3><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8041-9d2f-e17d30d514d6"><li style="list-style-type:disc"><strong>主色：</strong> 薄荷綠與米黃色，維持畫面清新與明亮。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-80ce-9de9-fb7b8bb5d8f4"><li style="list-style-type:disc"><strong>主標題色：</strong> 深藍搭配亮黃，保留原本霓虹招牌的視覺特色。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-806c-af10-e64acb23d98a"><li style="list-style-type:disc"><strong>強調色：</strong> 磚橘紅，用來突出「即將開幕」及日期等重要資訊。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8006-a4f6-f0b3258e9618"><li style="list-style-type:disc"><strong>輔助色：</strong> 墨綠與暖金黃，少量使用即可。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-80ff-8b10-f4852842a0d5"><li style="list-style-type:disc"><strong>避免所有文字都發光：</strong> 只有中央「港式飲茶」保留明顯光暈，其他文字以實心色或簡單描邊為主，建立清楚的主次關係。</li></ul><h3 class="" dir="auto" id="412e5f94-5dce-803b-a044-ff8ff355debd">色彩對比可以學到的設計原理</h3><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8023-b137-e72940d42808" start="1" type="1"><li><strong>色相對比：</strong> 深藍與橘紅、紅與綠等色相差異，可讓重要元素更容易被看見。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-80f9-b104-d4d96b44285f" start="2" type="1"><li><strong>明度對比：</strong> 深色文字放在淺色背景上，能提升資訊辨識度。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8099-a707-f474fda9aded" start="3" type="1"><li><strong>彩度對比：</strong> 高彩度顏色集中在標題或重點處，背景則保持相對安靜。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8035-a049-fe9f9a12298e" start="4" type="1"><li><strong>面積對比：</strong> 大面積背景色搭配少量亮色文字，能保留視覺焦點。</li></ol><h2 class="" dir="auto" id="412e5f94-5dce-8062-8b90-c1d7ad2e2a15">四、字體與文字層級</h2><p class="" dir="auto" id="412e5f94-5dce-80d4-b1cc-c17c23bea5e4">中央「港式飲茶」已經具有粗筆畫、裝飾性及黃色光暈，是畫面的核心。其他文字應該在風格上呼應它，但不要全部做成同樣醒目的招牌字。</p><h3 class="" dir="auto" id="412e5f94-5dce-8069-999e-ea44d959bb2a">建議文字設定</h3><table class="simple-table" dir="ltr" id="412e5f94-5dce-800f-8234-cfeb4c01fc22"><thead class="simple-table-header"><tr dir="ltr" id="412e5f94-5dce-80ab-a7f7-d2506214bbb7"><th class="simple-table-header-color simple-table-header" id="NWNn">文字內容</th><th class="simple-table-header-color simple-table-header" id="`sY[">建議字體方向</th><th class="simple-table-header-color simple-table-header" id="}eC&lt;">建議顏色與效果</th></tr></thead><tbody><tr dir="ltr" id="412e5f94-5dce-801a-94c0-c8d12ff9d7e4"><td class="" id="NWNn">即將開幕</td><td class="" id="`sY[">粗黑體或粗宋體、展示字體</td><td class="" id="}eC&lt;">磚橘紅實心字；不必再加強光暈</td></tr><tr dir="ltr" id="412e5f94-5dce-805f-85e3-c6212e927683"><td class="" id="NWNn">港式飲茶</td><td class="" id="`sY[">保留現有字體</td><td class="" id="}eC&lt;">保留深藍底、亮黃色字及光暈</td></tr><tr dir="ltr" id="412e5f94-5dce-80da-82a0-e7a672de9a3a"><td class="" id="NWNn">開幕日</td><td class="" id="`sY[">清楚的粗黑體</td><td class="" id="}eC&lt;">深海軍藍</td></tr><tr dir="ltr" id="412e5f94-5dce-80ae-b5c1-c2b35bb7c0ef"><td class="" id="NWNn">11/11</td><td class="" id="`sY[">粗體黑體或數字清楚的字體</td><td class="" id="}eC&lt;">磚橘紅，作為日期焦點</td></tr><tr dir="ltr" id="412e5f94-5dce-8081-90d2-f507bc98f431"><td class="" id="NWNn">地址、預約電話</td><td class="" id="`sY[">中黑體或容易閱讀的字體</td><td class="" id="}eC&lt;">深海軍藍或深色文字</td></tr></tbody></table><h3 class="" dir="auto" id="412e5f94-5dce-80d1-b8fc-f91c417c4cf2">字體設計重點</h3><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8038-ab99-d5e91b8d4c00"><li style="list-style-type:disc"><strong>展示字體（Display Typography）：</strong> 適合短標題，利用字形特色吸引目光，不適合大量用在地址或電話。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8032-a648-ce4d6b142ef7"><li style="list-style-type:disc"><strong>字重（Weight）：</strong> 主標題可以粗，資訊文字不必全部粗，避免畫面過重。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-80ea-96fd-f986b269ddb5"><li style="list-style-type:disc"><strong>描邊（Stroke）：</strong> 可用來模擬招牌燈管或強化字形輪廓，但應集中在少數重點文字。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8047-9d5f-d181b63ee18f"><li style="list-style-type:disc"><strong>字距（Tracking）：</strong> 注意字與字之間是否過密；日期及電話尤其需要保持清楚。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-80e1-aff2-f2d8bd31407b"><li style="list-style-type:disc"><strong>文字層級（Typographic Hierarchy）：</strong> 店家名稱、開幕訊息、日期、聯絡資訊應有不同尺寸與視覺重量。</li></ul><h3 class="" dir="auto" id="412e5f94-5dce-80ac-96e7-f9631a975f3c">Canva 字體搜尋方向</h3><p class="" dir="auto" id="412e5f94-5dce-803f-a93a-cd54f1ab1c36">可在 Canva 字體欄嘗試搜尋：</p><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8027-8686-c253b0f409e2"><li style="list-style-type:disc"><code>思源黑體</code></li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8063-9ca9-e46ab3818e1a"><li style="list-style-type:disc"><code>Noto Sans TC</code></li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8046-9bba-f58cbe89741f"><li style="list-style-type:disc"><code>粗黑體</code></li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-805f-953e-d931facc0aa3"><li style="list-style-type:disc"><code>復古中文字體</code></li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-80c2-b1ce-cf0bdce6c8a5"><li style="list-style-type:disc"><code>手寫字體</code></li></ul><p class="" dir="auto" id="412e5f94-5dce-8015-a64a-f793eeabe62a">中文字體的可用程度會依 Canva 當下字體庫而變動。選用前要確認繁體中文字是否完整顯示，並留意有皇冠標誌的 Pro 字體。</p><h2 class="" dir="auto" id="412e5f94-5dce-8017-9220-c7e7cf3ac211">五、素材元素與 Canva 搜尋關鍵字</h2><p class="" dir="auto" id="412e5f94-5dce-80ee-8a82-f0d06948d25c">為了保持一致，建議以<strong>手繪線條、復古扁平插畫或同一套插畫風格</strong>為主，不要同時混合太多寫實照片、3D 圖案和不同風格的插畫。</p><h3 class="" dir="auto" id="412e5f94-5dce-808c-8c6b-fdf385efa20d">港式飲茶元素</h3><table class="simple-table" dir="ltr" id="412e5f94-5dce-80a1-9c31-df0ef5bb7658"><thead class="simple-table-header"><tr dir="ltr" id="412e5f94-5dce-809b-b359-c03e4d67e4d6"><th class="simple-table-header-color simple-table-header" id="on:?">元素</th><th class="simple-table-header-color simple-table-header" id="BK?J">英文搜尋關鍵字</th><th class="simple-table-header-color simple-table-header" id="]kJ=">建議用途</th></tr></thead><tbody><tr dir="ltr" id="412e5f94-5dce-800b-b90d-c43b04680383"><td class="" id="on:?">竹蒸籠</td><td class="" id="BK?J"><code>Bamboo steamer</code>、<code>Dim sum steamer</code></td><td class="" id="]kJ=">放在日期下方或角落，建立飲茶主題</td></tr><tr dir="ltr" id="412e5f94-5dce-8048-8036-c10cd8ddb87d"><td class="" id="on:?">港式點心</td><td class="" id="BK?J"><code>Dim sum doodle</code>、<code>Siu mai illustration</code>、<code>Har gow illustration</code></td><td class="" id="]kJ=">作為小型點綴，讓人聯想到餐點</td></tr><tr dir="ltr" id="412e5f94-5dce-808c-ace8-c9e3bc600b07"><td class="" id="on:?">茶壺與茶杯</td><td class="" id="BK?J"><code>Chinese teapot illustration</code>、<code>Vintage tea cup</code>、<code>Tea cup doodle</code></td><td class="" id="]kJ=">放在標題兩側或資訊區附近</td></tr></tbody></table><h3 class="" dir="auto" id="412e5f94-5dce-80dd-a33d-e6c6768101ee">霓虹與復古裝飾</h3><table class="simple-table" dir="ltr" id="412e5f94-5dce-80d9-8b6b-db74548e92ff"><thead class="simple-table-header"><tr dir="ltr" id="412e5f94-5dce-8011-90e0-fd20c56314b7"><th class="simple-table-header-color simple-table-header" id="bZpk">元素</th><th class="simple-table-header-color simple-table-header" id="Olgg">英文搜尋關鍵字</th><th class="simple-table-header-color simple-table-header" id="I}nF">建議用途</th></tr></thead><tbody><tr dir="ltr" id="412e5f94-5dce-8089-9a9a-e5682a98133b"><td class="" id="bZpk">霓虹星星</td><td class="" id="Olgg"><code>Neon sparkle</code>、<code>Retro star outline</code>、<code>Neon star doodle</code></td><td class="" id="I}nF">主標題左右少量點綴</td></tr><tr dir="ltr" id="412e5f94-5dce-806f-841b-fa17de349e05"><td class="" id="bZpk">招牌外框</td><td class="" id="Olgg"><code>Vintage neon sign</code>、<code>Retro sign frame</code>、<code>Neon border</code></td><td class="" id="I}nF">日期或小型宣傳文字周圍</td></tr><tr dir="ltr" id="412e5f94-5dce-80ba-bdf9-cbc0cdb957e5"><td class="" id="bZpk">蒸氣線條</td><td class="" id="Olgg"><code>Steam doodle</code>、<code>Wavy line</code>、<code>Smoke outline</code></td><td class="" id="I}nF">從蒸籠上方延伸，增加生活感</td></tr><tr dir="ltr" id="412e5f94-5dce-8018-b234-e039aa7f72a7"><td class="" id="bZpk">中式裝飾</td><td class="" id="Olgg"><code>Chinese vintage ornament</code>、<code>Chinese decorative border</code>、<code>Retro Chinese pattern</code></td><td class="" id="I}nF">小型角落裝飾，不建議整張鋪滿</td></tr></tbody></table><h3 class="" dir="auto" id="412e5f94-5dce-80b3-934d-fb4f9ecfb011">其他香港街頭元素</h3><table class="simple-table" dir="ltr" id="412e5f94-5dce-80b0-b01f-c90e32e00b2f"><thead class="simple-table-header"><tr dir="ltr" id="412e5f94-5dce-8040-b407-fc9f7498039f"><th class="simple-table-header-color simple-table-header" id="`yh=">元素</th><th class="simple-table-header-color simple-table-header" id="QrvZ">英文搜尋關鍵字</th></tr></thead><tbody><tr dir="ltr" id="412e5f94-5dce-80e0-a95a-c0daa636af01"><td class="" id="`yh=">香港霓虹招牌</td><td class="" id="QrvZ"><code>Hong Kong neon sign</code></td></tr><tr dir="ltr" id="412e5f94-5dce-8061-9907-f821dbb2163f"><td class="" id="`yh=">復古燈籠</td><td class="" id="QrvZ"><code>Vintage Chinese lantern</code></td></tr><tr dir="ltr" id="412e5f94-5dce-80f8-86a7-cd4b4c22b2c5"><td class="" id="`yh=">中式窗花</td><td class="" id="QrvZ"><code>Chinese window lattice</code></td></tr><tr dir="ltr" id="412e5f94-5dce-8090-862e-d1318e4312e5"><td class="" id="`yh=">復古商店招牌</td><td class="" id="QrvZ"><code>Retro shop sign</code></td></tr><tr dir="ltr" id="412e5f94-5dce-8038-a6fd-d8c4665deeb1"><td class="" id="`yh=">傳統印章</td><td class="" id="QrvZ"><code>Chinese red stamp</code></td></tr><tr dir="ltr" id="412e5f94-5dce-80ba-9f6b-dec07bee4d49"><td class="" id="`yh=">香港街道插畫</td><td class="" id="QrvZ"><code>Hong Kong street illustration</code></td></tr><tr dir="ltr" id="412e5f94-5dce-80a2-b77e-f16db7a54552"><td class="" id="`yh=">復古雲紋</td><td class="" id="QrvZ"><code>Chinese cloud pattern</code></td></tr><tr dir="ltr" id="412e5f94-5dce-8000-bd37-e7918111b93d"><td class="" id="`yh=">中式花紋</td><td class="" id="QrvZ"><code>Traditional Chinese pattern</code></td></tr><tr dir="ltr" id="412e5f94-5dce-80d4-bc53-e77fd4e556a6"><td class="" id="`yh=">筷子</td><td class="" id="QrvZ"><code>Chopsticks illustration</code></td></tr><tr dir="ltr" id="412e5f94-5dce-805a-aa8d-e01e8ce7c5b1"><td class="" id="`yh=">麵條線條</td><td class="" id="QrvZ"><code>Noodle line art</code>、<code>Wavy noodle illustration</code></td></tr></tbody></table><h3 class="" dir="auto" id="412e5f94-5dce-8094-9f80-cd5d570220e2">最推薦優先搜尋的 8 個關鍵字</h3><ol class="numbered-list" dir="auto" id="412e5f94-5dce-800e-acd9-e48b787cde7e" start="1" type="1"><li><code>Bamboo steamer</code></li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8077-aa55-d6480681a99d" start="2" type="1"><li><code>Dim sum doodle</code></li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8053-a2d8-c25d67f83232" start="3" type="1"><li><code>Chinese teapot illustration</code></li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8034-885f-ca0669955c42" start="4" type="1"><li><code>Neon sparkle</code></li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-80ca-8f04-cb1b1b0a196b" start="5" type="1"><li><code>Steam doodle</code></li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8061-ae82-ea056fff9439" start="6" type="1"><li><code>Vintage neon sign</code></li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8019-8b4a-c4066279a888" start="7" type="1"><li><code>Retro star outline</code></li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-80ff-a80f-cd7355ca4f9b" start="8" type="1"><li><code>Chinese decorative border</code></li></ol><h2 class="" dir="auto" id="412e5f94-5dce-8057-88fe-ee7ce2e93713">六、Canva 免費版使用提醒</h2><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-80fe-87b0-f485100a56e4"><li style="list-style-type:disc">在素材搜尋結果中，優先挑選沒有皇冠標誌的免費素材。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-80fb-8bed-cba65c58c110"><li style="list-style-type:disc">可使用 Canva 的免費篩選功能（若當下介面提供），減少找到 Pro 素材的機會。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8016-9d99-f971f6e2a619"><li style="list-style-type:disc">若特殊文字效果需要付費，可嘗試複製文字、調整前後層次及位置，製作簡單的描邊或錯位陰影效果。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8036-b885-f5b61c23c105"><li style="list-style-type:disc">不必為了單一裝飾升級付費；可以先用免費線條、形狀及插畫完成整體版面。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-803d-bfc3-d25cc9b99aad"><li style="list-style-type:disc">素材可以更換顏色時，盡量統一使用深藍、橘紅、米白、墨綠及暖黃等既定色系。</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-8021-a836-dde60e032388"><li style="list-style-type:disc">搜尋到素材後，先確認線條粗細、視覺風格及比例是否與現有主標題協調。</li></ul><h2 class="" dir="auto" id="412e5f94-5dce-80a1-8a84-f5d488b5faf7">七、第一版草稿與修改後成果</h2><h3 class="" dir="auto" id="412e5f94-5dce-8044-b87c-c62e1deb1491">第一版草稿</h3><figure class="image" data-notion-image="%E9%9C%93%E8%99%B9%E5%8D%B0%E5%9C%A8%E6%9B%B8%E8%A3%A1_%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90%E5%8F%8A%E5%BB%B6%E4%BC%B8%E7%B7%B4%E7%BF%92%E7%AD%86%E8%A8%98/%E6%B8%AF%E5%BC%8F%E9%A3%B2%E8%8C%B6.png" dir="ltr" id="412e5f94-5dce-804a-8ea8-e1a445759298"><a href="%E9%9C%93%E8%99%B9%E5%8D%B0%E5%9C%A8%E6%9B%B8%E8%A3%A1_%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90%E5%8F%8A%E5%BB%B6%E4%BC%B8%E7%B7%B4%E7%BF%92%E7%AD%86%E8%A8%98/%E6%B8%AF%E5%BC%8F%E9%A3%B2%E8%8C%B6.png"><img src="%E9%9C%93%E8%99%B9%E5%8D%B0%E5%9C%A8%E6%9B%B8%E8%A3%A1_%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90%E5%8F%8A%E5%BB%B6%E4%BC%B8%E7%B7%B4%E7%BF%92%E7%AD%86%E8%A8%98/%E6%B8%AF%E5%BC%8F%E9%A3%B2%E8%8C%B6.png" style="width:704px"/></a></figure><p class="" dir="auto" id="412e5f94-5dce-808e-acc0-de031ff9cdfb">第一版以薄荷綠背景、中央深藍與黃色霓虹標題，以及底部米黃色資訊區為主。當時的主要問題是上方文字較單薄、中段留白較大，飲茶主題元素還不夠明確，地址與電話的文字層級也可以再整理。</p><h3 class="" dir="auto" id="412e5f94-5dce-804e-a2b4-c9ace587f291">修改後</h3><figure class="image" data-notion-image="%E9%9C%93%E8%99%B9%E5%8D%B0%E5%9C%A8%E6%9B%B8%E8%A3%A1_%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90%E5%8F%8A%E5%BB%B6%E4%BC%B8%E7%B7%B4%E7%BF%92%E7%AD%86%E8%A8%98/%E6%B8%AF%E5%BC%8F%E9%A3%B2%E8%8C%B6_(8).png" dir="ltr" id="412e5f94-5dce-8012-ba66-cf0b1c4f1d27"><a href="%E9%9C%93%E8%99%B9%E5%8D%B0%E5%9C%A8%E6%9B%B8%E8%A3%A1_%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90%E5%8F%8A%E5%BB%B6%E4%BC%B8%E7%B7%B4%E7%BF%92%E7%AD%86%E8%A8%98/%E6%B8%AF%E5%BC%8F%E9%A3%B2%E8%8C%B6_(8).png"><img src="%E9%9C%93%E8%99%B9%E5%8D%B0%E5%9C%A8%E6%9B%B8%E8%A3%A1_%E8%A8%AD%E8%A8%88%E5%88%86%E6%9E%90%E5%8F%8A%E5%BB%B6%E4%BC%B8%E7%B7%B4%E7%BF%92%E7%AD%86%E8%A8%98/%E6%B8%AF%E5%BC%8F%E9%A3%B2%E8%8C%B6_(8).png" style="width:704px"/></a></figure><p class="" dir="auto" id="412e5f94-5dce-803e-b321-e22007fe1ec1">修改後加入了紅白藍多層招牌外框、幾何背景紋樣、竹蒸籠插畫，以及右上方筷子與線條元素。畫面開始呈現更明確的港式復古風格，飲茶主題也更容易被辨識。</p><h2 class="" dir="auto" id="412e5f94-5dce-806c-a09c-d0525e59b714">八、修改後的設計評價</h2><h3 class="" dir="auto" id="412e5f94-5dce-8064-a0c4-f5750180a13c">改善的地方</h3><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8014-a289-fefd9ee97e98" start="1" type="1"><li><strong>中央招牌更完整：</strong> 紅、白、藍三層外框增加了招牌感，也將中央主標題與薄荷綠背景分隔開來。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-80e9-8150-dc4c55ef9da7" start="2" type="1"><li><strong>背景具有視覺語言：</strong> 幾何圖案、星形與曲線形成重複節奏，帶有窗花或復古裝飾的聯想。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-80c7-be0b-d7f6b4df5bbd" start="3" type="1"><li><strong>飲茶主題更明確：</strong> 竹蒸籠插畫讓觀眾不只看到文字，也能直覺聯想到港式點心。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8063-9cf5-e38e0e390632" start="4" type="1"><li><strong>畫面更有情境：</strong> 筷子與手部帶入正在享用食物的動態，不再只是靜態的招牌宣傳。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8084-899d-f7946832eefe" start="5" type="1"><li><strong>資訊區保留簡潔：</strong> 底部米黃色區域沒有加入過多裝飾，讓地址與電話保持可讀性。</li></ol><p class="" dir="auto" id="412e5f94-5dce-80e6-b9f0-c03374b9d360">
+</p><h2 class="" dir="auto" id="412e5f94-5dce-809e-93c9-f9034d420d30">九、視覺重量與畫面平衡</h2><p class="" dir="auto" id="412e5f94-5dce-80d0-aac5-c6c74df67a9e">修改後草稿中，竹蒸籠放在左下方，筷子與手部放在右上方，形成對角線的配置。兩者不需要大小相同，也不需要完全對稱，只要視覺重量取得平衡即可。</p><p class="" dir="auto" id="412e5f94-5dce-80e5-bad5-e7c2bc20cfed">這種做法屬於<strong>非對稱平衡（Asymmetrical Balance）</strong>：利用不同形狀、大小與位置的元素，讓整體畫面維持穩定感。</p><p class="" dir="auto" id="412e5f94-5dce-803a-9e38-e74ae3863baa">觀察時可以注意：</p><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-808f-a705-ee2ad8cae8c0"><li style="list-style-type:disc">插畫面積是否太大，讓視線偏向某一側？</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-800e-ab6a-cc5efab4112b"><li style="list-style-type:disc">元素是否貼近畫布邊緣，產生被裁切的感覺？</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-80ca-b5dc-fea86c3d9680"><li style="list-style-type:disc">左右角落的細節是否彼此呼應？</li></ul><ul class="bulleted-list" dir="auto" id="412e5f94-5dce-804d-b074-f4433e8f1264"><li style="list-style-type:disc">背景裝飾是否過於密集，影響主要文字的辨識？</li></ul><h2 class="" dir="auto" id="412e5f94-5dce-80c7-afbe-f430457133b2">十、個人製作心得與後續觀察</h2><blockquote class="" dir="auto" id="412e5f94-5dce-80a7-9e91-e51f71f35262">可在完成下一版後，補充自己對設計決策的想法。</blockquote><h3 class="" dir="auto" id="412e5f94-5dce-804f-bbdc-ebeb04742661">1. 這次最滿意的設計決定</h3><p class="" dir="auto" id="412e5f94-5dce-8001-a750-ca4bd74629a1">關於配色的安排和字體，我覺得有應用到作品原本的想法，也就是香港的在地感</p><h3 class="" dir="auto" id="412e5f94-5dce-80d2-a4ee-ebf126752ae6">2. 修改前後最大的差異</h3><p class="" dir="auto" id="412e5f94-5dce-80ac-8fa6-c4f3bacfb2c2">最大的差異大概是小東西的裝飾和背景，在與GPT對話前，我其實並沒有概念哪些元素的名稱是甚麼，所以查找起來有困難，不過透過和GPT的對話，讓我得知元素的關鍵字，也發現canva的元素要用英文比較好找，但修改時免費版可以選擇的較少，也不是每個它提供的都可以當作參考，還是要實際查證才知道，修改後整體更有港式風格，也更像真的社群貼文。</p><h3 class="" dir="auto" id="412e5f94-5dce-80d6-9088-c713ff1130a9">3. 製作過程中遇到的問題</h3><p class="" dir="auto" id="412e5f94-5dce-80ff-b300-c3edb5351725">小元素的風格很難統一，即便我用同一個關鍵字下去找，依舊是有所限制，不過調整色調後整體就有一致的感覺。</p><h3 class="" dir="auto" id="412e5f94-5dce-80e1-ad81-dd00715a3c42">4. 從這次設計學到的原則</h3><p class="" dir="auto" id="412e5f94-5dce-80bf-9088-fe243cb6576a">（主次層級、留白、色彩對比、視覺重量、素材一致性，都是我在這次設計中學到的，一個好的作品缺一不可，看似簡單的設計其實背後也有很多設計上的巧思，才能在視覺上達到正確傳達的效果</p><hr dir="auto" id="412e5f94-5dce-8002-8ffd-d8e7073d7452"/><h2 class="" dir="auto" id="412e5f94-5dce-80ff-b262-f992a6e019b9">十二、設計重點總結</h2><p class="" dir="auto" id="412e5f94-5dce-80ae-bc26-e6c5b4ea30e0">這張港式飲茶開幕封面的設計，不是單純增加港式插畫或霓虹裝飾，而是將傳統招牌的視覺特色轉化為適合 Instagram 宣傳的版面。</p><p class="" dir="auto" id="412e5f94-5dce-8083-87e2-c2c6ca1a0ee4">最值得持續練習的五個重點：</p><ol class="numbered-list" dir="auto" id="412e5f94-5dce-80d6-9693-e5eadd8ca10f" start="1" type="1"><li><strong>色彩要有分工：</strong> 主色建立氛圍，強調色帶出重點，輔助色補足細節。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-808e-8e91-ea55632bf996" start="2" type="1"><li><strong>字體要有層級：</strong> 主標題可以裝飾性強，資訊文字則要清楚好讀。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8031-957f-fa16b1bc7779" start="3" type="1"><li><strong>裝飾要服務主題：</strong> 竹蒸籠、筷子、蒸氣及霓虹元素都應該幫助觀眾理解這是一間港式飲茶店。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-80cc-847f-dac469525fac" start="4" type="1"><li><strong>版面要保留呼吸空間：</strong> 不必填滿所有空白，主視覺周圍需要留白。</li></ol><ol class="numbered-list" dir="auto" id="412e5f94-5dce-8036-909d-d872047ffc4c" start="5" type="1"><li><strong>視覺重量要平衡：</strong> 元素可以不對稱，但要留意大小、位置、顏色與細節密度。</li></ol><p class="" dir="auto" id="412e5f94-5dce-808d-a9c4-cf43744b943c"><strong>最後的設計原則：讓中央招牌負責吸引目光，讓周圍元素負責營造氣氛，讓底部資訊負責清楚傳達。</strong></p><p class="" dir="auto" id="412e5f94-5dce-80e5-b7f4-df4fee4ffc7e">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
