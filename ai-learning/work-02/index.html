@@ -1,0 +1,819 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>再睡五分鐘商標分析｜AI 共學紀錄</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="從 NAP TEA 的品牌名稱、樹懶角色與標準字，分析商標如何傳達療癒與放慢生活的品牌印象。" name="description"/><style>
+.ai-learning-return{position:fixed!important;right:18px!important;bottom:18px!important;z-index:999999!important;display:inline-flex!important;align-items:center!important;gap:8px!important;padding:10px 16px!important;border:2px solid #bd668b!important;border-radius:999px!important;background:#fffafc!important;color:#8f315c!important;text-decoration:none!important;font-family:'Zen Maru Gothic','Noto Sans TC',sans-serif!important;font-size:14px!important;font-weight:900!important;line-height:1.4!important;box-shadow:3px 4px 0 #dca1bc!important;transition:transform .2s,background .2s!important}
+.ai-learning-return:hover{background:#fff2bc!important;transform:translateY(-3px)!important}
+@media(max-width:600px){.ai-learning-return{right:10px!important;bottom:10px!important;padding:8px 12px!important;font-size:12px!important}}
+</style></head><body><a aria-label="返回個人作品集的 AI 共學區" class="ai-learning-return" href="../../index.html#ai-learning">← 返回 AI 共學</a><article class="page sans" id="dbee5f94-5dce-82af-939a-01ce84fb774a"><header><h1 class="page-title" dir="auto">再睡5分鐘_品牌LOGO設計解析</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 class="" dir="auto" id="3dee5f94-5dce-81a6-93a6-fbad4c7cdb36">再睡5分鐘 NAP TEA｜品牌 LOGO 設計解析</h1><h2 class="" dir="auto" id="3dee5f94-5dce-8121-8703-fee80e0b4948">一、品牌基本資訊</h2><table class="simple-table" dir="ltr" id="3dee5f94-5dce-813d-b94f-f5d316a2f364"><thead class="simple-table-header"><tr dir="ltr" id="3dee5f94-5dce-816e-817b-f4995c4e4e60"><th class="simple-table-header-color simple-table-header" id="]\bT">項目</th><th class="simple-table-header-color simple-table-header" id="vViG">內容</th></tr></thead><tbody><tr dir="ltr" id="3dee5f94-5dce-814d-a507-e03102eda896"><td class="" id="]\bT">品牌名稱</td><td class="" id="vViG">再睡5分鐘</td></tr><tr dir="ltr" id="3dee5f94-5dce-8110-9e75-c81d5a6991bc"><td class="" id="]\bT">英文名稱</td><td class="" id="vViG">NAP TEA</td></tr><tr dir="ltr" id="3dee5f94-5dce-812f-9433-f768e272b380"><td class="" id="]\bT">品牌核心</td><td class="" id="vViG">療癒、放鬆、慢下來</td></tr><tr dir="ltr" id="3dee5f94-5dce-81b8-b543-c316536521db"><td class="" id="]\bT">Slogan</td><td class="" id="vViG">讓每天多一點療癒</td></tr><tr dir="ltr" id="3dee5f94-5dce-819a-8724-c5d96f10b452"><td class="" id="]\bT">代表角色</td><td class="" id="vViG">樹懶「小咖」</td></tr><tr dir="ltr" id="3dee5f94-5dce-817c-b860-cd1cb34ebabe"><td class="" id="]\bT">主要視覺</td><td class="" id="vViG">樹懶、圓潤粗線條、手寫感標準字</td></tr><tr dir="ltr" id="3dee5f94-5dce-81e7-8c0e-c46f596d52a0"><td class="" id="]\bT">Logo／Logotype 設計</td><td class="" id="vViG">商瑪廣告（SUMMER CODE）</td></tr><tr dir="ltr" id="3dee5f94-5dce-818d-9f11-cb1e699711f6"><td class="" id="]\bT">Brand Designer</td><td class="" id="vViG">YU XUAN &amp; GINA</td></tr><tr dir="ltr" id="3dee5f94-5dce-81f7-b9c8-d427d87fd6e5"><td class="" id="]\bT">設計年份</td><td class="" id="vViG">2020</td></tr></tbody></table><hr dir="auto" id="3dee5f94-5dce-814b-8930-fc48602a98da"/><h1 class="" dir="auto" id="3dee5f94-5dce-81b4-9111-f64fc912ca9c">二、品牌名稱「再睡5分鐘」的設計概念</h1><p class="" dir="auto" id="3dee5f94-5dce-81f1-b7b7-cd9719c0bdd2">「再睡5分鐘」是一個非常生活化、容易產生共鳴的品牌名稱。</p><p class="" dir="auto" id="3dee5f94-5dce-81d4-b760-f92066a5d521">很多人早上鬧鐘響時，都會有「再睡五分鐘就好」的想法，因此這個名稱直接抓住了日常生活中的熟悉情境。</p><p class="" dir="auto" id="3dee5f94-5dce-8182-9d1c-d6fa8f6ccf96">「睡覺」也容易讓人聯想到：</p><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81a1-9e68-e2ebb05fe9af"><li style="list-style-type:disc">放鬆</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8115-b574-e0e0d6f9f81f"><li style="list-style-type:disc">慵懶</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8124-a2d9-c9d21c199bb0"><li style="list-style-type:disc">舒服</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-815e-9a6d-c4aac4d1c57b"><li style="list-style-type:disc">不想趕時間</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-816b-8ba3-dfc67ee7f19d"><li style="list-style-type:disc">給自己休息一下</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8109-bf73-ff13c7bbd5aa"><li style="list-style-type:disc">暫時離開忙碌的生活</li></ul><p class="" dir="auto" id="3dee5f94-5dce-8122-80be-ef55faf3c045">因此，「再睡5分鐘」不只是單純在描述睡覺，而是在傳達：</p><blockquote class="" dir="auto" id="3dee5f94-5dce-8149-b1bb-eca6744fc8a3"><strong>給自己一點時間休息，讓生活慢下來。</strong></blockquote><hr dir="auto" id="3dee5f94-5dce-818b-baa6-d9c964677814"/><h1 class="" dir="auto" id="3dee5f94-5dce-8144-958c-d0406affda75">三、品牌名稱與 Slogan 的關係</h1><h3 class="" dir="auto" id="3dee5f94-5dce-81ca-9e58-c771ba646089">品牌名稱</h3><p class="" dir="auto" id="3dee5f94-5dce-815a-808f-d0b4762716c3"><strong>再睡5分鐘</strong></p><p class="" dir="auto" id="3dee5f94-5dce-81e3-ada2-e220ffab3977">代表：</p><blockquote class="" dir="auto" id="3dee5f94-5dce-81ed-a9e4-ed420a440369">暫停一下、休息一下、不要急著開始下一件事情。</blockquote><h3 class="" dir="auto" id="3dee5f94-5dce-81e7-a751-f9d95efe44d3">Slogan</h3><p class="" dir="auto" id="3dee5f94-5dce-81fc-a246-effb3b134d20"><strong>讓每天多一點療癒</strong></p><p class="" dir="auto" id="3dee5f94-5dce-8109-bf3d-f10b4fffb2ef">代表：</p><blockquote class="" dir="auto" id="3dee5f94-5dce-811a-8b63-e3a835a2e476">希望在忙碌的日常中，透過飲品與品牌體驗，給消費者一點療癒。</blockquote><h3 class="" dir="auto" id="3dee5f94-5dce-814d-a6eb-faf5a4a2029d">兩者的關係</h3><p class="" dir="auto" id="3dee5f94-5dce-8113-9c38-cd298d72bb84"><strong>再睡5分鐘</strong> → <strong>暫停、休息</strong> → <strong>放慢生活</strong> → <strong>獲得療癒</strong> → <strong>讓每天多一點療癒</strong></p><p class="" dir="auto" id="3dee5f94-5dce-81bd-ad28-c263d7a86a09">因此，品牌名稱比較像是「行為／情境」，Slogan 則是「品牌希望帶給消費者的價值」。</p><hr dir="auto" id="3dee5f94-5dce-810a-8793-eebc2d4c6e2d"/><h1 class="" dir="auto" id="3dee5f94-5dce-81f2-abde-eaed8bdb7757">四、為什麼使用樹懶作為 Logo？</h1><p class="" dir="auto" id="3dee5f94-5dce-81c4-a124-d29534b2734e">Logo 中最重要的視覺元素就是<strong>樹懶</strong>。</p><p class="" dir="auto" id="3dee5f94-5dce-8192-a077-e95fee9daf11">樹懶本身容易讓人聯想到：</p><table class="simple-table" dir="ltr" id="3dee5f94-5dce-8178-9121-f44756d8c886"><thead class="simple-table-header"><tr dir="ltr" id="3dee5f94-5dce-81f7-b0b1-e9402bc2f74c"><th class="simple-table-header-color simple-table-header" id="l?EZ">樹懶特質</th><th class="simple-table-header-color simple-table-header" id="xUS{">對應品牌印象</th></tr></thead><tbody><tr dir="ltr" id="3dee5f94-5dce-8152-9fb3-ece6cccb6c9e"><td class="" id="l?EZ">慢</td><td class="" id="xUS{">放慢生活</td></tr><tr dir="ltr" id="3dee5f94-5dce-8174-a943-d175032a79f4"><td class="" id="l?EZ">慵懶</td><td class="" id="xUS{">再睡5分鐘</td></tr><tr dir="ltr" id="3dee5f94-5dce-8118-9b62-e41d56994775"><td class="" id="l?EZ">悠閒</td><td class="" id="xUS{">不急著趕時間</td></tr><tr dir="ltr" id="3dee5f94-5dce-814e-bb01-e18caf12b190"><td class="" id="l?EZ">睡覺</td><td class="" id="xUS{">呼應品牌名稱</td></tr><tr dir="ltr" id="3dee5f94-5dce-8188-bb46-c173fcfda5df"><td class="" id="l?EZ">呆萌</td><td class="" id="xUS{">可愛、親切</td></tr><tr dir="ltr" id="3dee5f94-5dce-81b4-b0eb-d995832c7b25"><td class="" id="l?EZ">淡定</td><td class="" id="xUS{">放鬆、療癒</td></tr></tbody></table><p class="" dir="auto" id="3dee5f94-5dce-8177-bbb5-f27f10b3764f">因此可以形成：</p><p class="" dir="auto" id="3dee5f94-5dce-8105-a6a2-eb4c06bd46f0"><strong>「再睡5分鐘」 → 慵懶、慢活 → 樹懶 → 品牌角色「小咖」</strong></p><p class="" dir="auto" id="3dee5f94-5dce-81cf-9088-ca699be85a14">商瑪廣告的品牌案例也將樹懶描述為以簡單線條呈現「淡定恍神、呆萌討喜」的形象。</p><hr dir="auto" id="3dee5f94-5dce-81b8-89af-c4d19f93e2cd"/><h1 class="" dir="auto" id="3dee5f94-5dce-8119-9c3d-de86bd09b911">五、為什麼 Logo 要畫得這麼簡單？</h1><p class="" dir="auto" id="3dee5f94-5dce-81ec-a61e-c105b47d71be">Logo 沒有畫出非常複雜、寫實的樹懶，而是使用簡單線條呈現臉部。</p><p class="" dir="auto" id="3dee5f94-5dce-8171-a101-ebcd25cb84c8">這樣的設計具有幾個優點：</p><ol class="numbered-list" dir="auto" id="3dee5f94-5dce-81df-a894-fee59cbcfd1d" start="1" type="1"><li><strong>容易辨識</strong><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81e8-9c42-e8ea1b94ea3b"><li style="list-style-type:disc">簡單的眼睛、鼻子與臉部輪廓，就能形成品牌記憶點。</li></ul></li></ol><ol class="numbered-list" dir="auto" id="3dee5f94-5dce-815c-bdb1-e327d998db57" start="2" type="1"><li><strong>容易延伸</strong><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8184-8bd1-f43c8555d19c"><li style="list-style-type:disc">可以應用在杯子、包裝、貼紙、店面、社群及周邊商品。</li></ul></li></ol><ol class="numbered-list" dir="auto" id="3dee5f94-5dce-817b-a01c-f406561b77d3" start="3" type="1"><li><strong>符合品牌個性</strong><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8196-9aea-fd2d64b23273"><li style="list-style-type:disc">簡單、圓潤的線條給人輕鬆、不嚴肅的感覺。</li></ul></li></ol><ol class="numbered-list" dir="auto" id="3dee5f94-5dce-8181-8863-e8251206d9a3" start="4" type="1"><li><strong>容易發展成 IP</strong><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81f3-a904-fbf6d557d948"><li style="list-style-type:disc">樹懶不只是 Logo，也能發展成具有不同表情與動作的角色「小咖」。</li></ul></li></ol><hr dir="auto" id="3dee5f94-5dce-8109-8123-d6a99725293d"/><h1 class="" dir="auto" id="3dee5f94-5dce-8192-9143-f0f08b23e0b1">六、為什麼使用這種字體？</h1><p class="" dir="auto" id="3dee5f94-5dce-81cb-b581-cbb0c46555cb">「再睡5分鐘」的品牌標準字並不是非常正式的黑體或明體，而是具有：</p><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-815e-bc08-ef38fdc30388"><li style="list-style-type:disc">圓潤感</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81e3-940c-d328eac52408"><li style="list-style-type:disc">厚實感</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-816a-a1d9-f9b0ee1b435f"><li style="list-style-type:disc">手寫感</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8168-b6d4-dd4399bfb6cc"><li style="list-style-type:disc">不規則感</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8106-8d02-db5b838dfeee"><li style="list-style-type:disc">可愛感</li></ul><p class="" dir="auto" id="3dee5f94-5dce-81dd-b4a8-e6ab7795b1dd">這樣的字體讓品牌看起來比較：</p><blockquote class="" dir="auto" id="3dee5f94-5dce-816e-8160-d16d08b46296"><strong>親切、輕鬆、可愛、沒有距離感。</strong></blockquote><p class="" dir="auto" id="3dee5f94-5dce-8190-9e22-ee02a37731ef">如果使用非常正式的字體，品牌可能會呈現出文青、正式或高級茶品牌的感覺；目前的標準字則更像日常生活中的一句話：</p><blockquote class="" dir="auto" id="3dee5f94-5dce-81f1-9738-ee22b7e07a08">「欸～再讓我睡一下啦！」</blockquote><p class="" dir="auto" id="3dee5f94-5dce-812c-82e8-ec4c533ee440">因此，字體與品牌名稱的語氣是相互呼應的。</p><hr dir="auto" id="3dee5f94-5dce-8136-827e-ef307e02249d"/><h1 class="" dir="auto" id="3dee5f94-5dce-81c9-b8a2-fc06736c0e6d">七、「NAP TEA」的意義</h1><p class="" dir="auto" id="3dee5f94-5dce-81c5-a100-c678abf4319c">英文品牌名稱為：</p><p class="" dir="auto" id="3dee5f94-5dce-8126-9d7e-cc96a29cb2bb"><strong>NAP TEA</strong></p><p class="" dir="auto" id="3dee5f94-5dce-810d-a362-c286d04b03d6">可以拆成：</p><table class="simple-table" dir="ltr" id="3dee5f94-5dce-81bb-a01b-e825d38ff10b"><thead class="simple-table-header"><tr dir="ltr" id="3dee5f94-5dce-81f2-9b1b-fe1f33c9d4a9"><th class="simple-table-header-color simple-table-header" id="TLr[">英文</th><th class="simple-table-header-color simple-table-header" id="VgJ\">意思</th><th class="simple-table-header-color simple-table-header" id="[mAL">對應品牌</th></tr></thead><tbody><tr dir="ltr" id="3dee5f94-5dce-81b1-b59e-deef2a69e817"><td class="" id="TLr[">NAP</td><td class="" id="VgJ\">小睡、打盹</td><td class="" id="[mAL">再睡5分鐘</td></tr><tr dir="ltr" id="3dee5f94-5dce-81b2-aab4-e7a392b15c4e"><td class="" id="TLr[">TEA</td><td class="" id="VgJ\">茶</td><td class="" id="[mAL">茶飲品牌</td></tr></tbody></table><p class="" dir="auto" id="3dee5f94-5dce-8127-8646-ea616852b8f0">因此：</p><p class="" dir="auto" id="3dee5f94-5dce-8156-80d4-cdec30f2bcae"><strong>NAP + TEA → NAP TEA</strong></p><p class="" dir="auto" id="3dee5f94-5dce-818d-ba02-f62dc5a9a03f">把「小睡」與「茶飲」兩個概念結合。</p><p class="" dir="auto" id="3dee5f94-5dce-8113-b319-fa4bbe45d86c">中文「再睡5分鐘」與英文「NAP TEA」雖然語言不同，但都在傳達相同的品牌核心。</p><hr dir="auto" id="3dee5f94-5dce-8186-9fa9-f8f9f982d97c"/><h1 class="" dir="auto" id="3dee5f94-5dce-81e1-9472-d9172e0288f1">八、為什麼使用咖啡棕／奶茶棕？</h1><p class="" dir="auto" id="3dee5f94-5dce-81e2-bd89-d65ac2874e2f">Logo 主要使用偏咖啡、奶茶的暖色調。</p><p class="" dir="auto" id="3dee5f94-5dce-81b9-a8cd-f012438a0352">這類顏色容易讓人聯想到：</p><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8156-a9d5-d3db2ada05e3"><li style="list-style-type:disc">茶</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81c5-a172-c6e3d8e64efa"><li style="list-style-type:disc">奶茶</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81f2-a4f9-dacfa624cd10"><li style="list-style-type:disc">咖啡</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8133-a193-f556aca2a15e"><li style="list-style-type:disc">溫暖</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81d4-9159-fabb6dc88265"><li style="list-style-type:disc">柔和</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81bb-bf84-e6ae2d8774bc"><li style="list-style-type:disc">自然</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81e3-99ed-c425734ff23c"><li style="list-style-type:disc">舒服</li></ul><p class="" dir="auto" id="3dee5f94-5dce-81ef-b013-e54ae3b2601d">搭配樹懶後，整體會形成：</p><p class="" dir="auto" id="3dee5f94-5dce-81b5-a479-ce11d277212c"><strong>棕色 → 溫暖 → 樹懶 → 慵懶 → 放鬆 → 療癒</strong></p><p class="" dir="auto" id="3dee5f94-5dce-8154-ba53-dce45a4214cb">因此色彩、角色與品牌名稱可以共同建立一致的視覺感受。</p><hr dir="auto" id="3dee5f94-5dce-816c-9e01-d55aa0efa45c"/><h1 class="" dir="auto" id="3dee5f94-5dce-81dd-a84b-de1754d0b4ca">九、圓形外框的視覺感受</h1><p class="" dir="auto" id="3dee5f94-5dce-8184-ae55-f8ca900efcab">Logo 外圍使用圓形線條。</p><p class="" dir="auto" id="3dee5f94-5dce-81ad-8a99-ddab5a932b67">圓形通常具有：</p><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81e6-8d82-da89cdb3cbb8"><li style="list-style-type:disc">柔和</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-811d-a44d-d15f284cd1ee"><li style="list-style-type:disc">完整</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81a9-a782-f3097d491c10"><li style="list-style-type:disc">包覆</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81a6-9f7f-fea9a648cf44"><li style="list-style-type:disc">安全</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-815c-bb3d-d0aa83821001"><li style="list-style-type:disc">沒有攻擊性</li></ul><p class="" dir="auto" id="3dee5f94-5dce-81af-8220-cb10fab6fe26">的視覺感受。</p><p class="" dir="auto" id="3dee5f94-5dce-81ae-b44f-e748b0202ae6">因此可以從視覺設計角度解讀為：</p><p class="" dir="auto" id="3dee5f94-5dce-81e6-987e-d9e305f3457f"><strong>圓形 → 包覆感 → 舒服 → 放鬆 → 療癒</strong></p><blockquote class="" dir="auto" id="3dee5f94-5dce-816d-b81e-eab0ee36e5ea">注意：以上「圓形代表包覆、像棉被」屬於視覺分析，不宜寫成品牌官方明確說法。</blockquote><hr dir="auto" id="3dee5f94-5dce-8165-8244-f7bfb34886ee"/><h1 class="" dir="auto" id="3dee5f94-5dce-81b8-aa85-c134de4a50fc">十、Logo 與字體是不是同一個設計團隊？</h1><p class="" dir="auto" id="3dee5f94-5dce-8179-a245-fb3460df57cb">是。</p><p class="" dir="auto" id="3dee5f94-5dce-819a-92cf-dffe64c7c4e5">商瑪廣告（SUMMER CODE）的公開案例將「再睡5分鐘」列為：</p><blockquote class="" dir="auto" id="3dee5f94-5dce-8131-8c57-cfc3e97c1325"><strong>Logo &amp; Logotype</strong></blockquote><p class="" dir="auto" id="3dee5f94-5dce-81e9-8d86-e2ab547f75d8">並列出：</p><blockquote class="" dir="auto" id="3dee5f94-5dce-8181-8c4f-cc1fc1766ecb"><strong>Brand Designer：YU XUAN &amp; GINA</strong></blockquote><p class="" dir="auto" id="3dee5f94-5dce-8180-bcf9-c67ad58afc25">因此，目前公開資料可以支持：</p><p class="" dir="auto" id="3dee5f94-5dce-81af-a90e-cbdef537096f"><strong>樹懶 Logo + 品牌標準字（Logotype） → 同一個品牌設計專案 → 商瑪廣告 → YU XUAN &amp; GINA</strong></p><p class="" dir="auto" id="3dee5f94-5dce-818d-ad4b-f0df5443114a">但公開資料沒有進一步說明「YU XUAN 負責樹懶、GINA 負責中文字體」等個別分工，因此不應自行推測。</p><hr dir="auto" id="3dee5f94-5dce-81a3-9ada-c87542737f65"/><h1 class="" dir="auto" id="3dee5f94-5dce-8164-ac8d-dcf1ddb1c6e0">十一、滴妹是自己設計 Logo 嗎？</h1><p class="" dir="auto" id="3dee5f94-5dce-812b-aced-cde356a16a2e">比較準確的說法是：</p><p class="" dir="auto" id="3dee5f94-5dce-8158-9dd0-dbecd0126e13"><strong>滴妹與團隊參與品牌規劃 → 專業設計團隊進行 Logo、Logotype 等視覺設計</strong></p><p class="" dir="auto" id="3dee5f94-5dce-8194-883d-e4042a8de442">因此不建議直接寫：</p><blockquote class="" dir="auto" id="3dee5f94-5dce-81aa-9138-f38cec1e454c">「Logo 是滴妹自己畫的。」</blockquote><p class="" dir="auto" id="3dee5f94-5dce-819c-b71d-dfadb49344c7">比較適合寫：</p><blockquote class="" dir="auto" id="3dee5f94-5dce-81be-9cef-d298daf55b60"><strong>「滴妹與團隊參與品牌的規劃與設計方向，再由商瑪廣告的專業設計團隊負責品牌視覺識別的設計與執行。」</strong></blockquote><hr dir="auto" id="3dee5f94-5dce-8111-84bd-e65adc122858"/><h1 class="" dir="auto" id="3dee5f94-5dce-819e-8744-e1247d681cbb">十二、Logo → 小咖：樹懶如何變成品牌角色？</h1><p class="" dir="auto" id="3dee5f94-5dce-8188-a361-d6bbfdb96581">「小咖」就是 Logo 中樹懶的品牌角色。</p><p class="" dir="auto" id="3dee5f94-5dce-81c4-8840-d8b342f70d28">它不只是單純的 Logo，而是進一步發展成品牌 IP。</p><h3 class="" dir="auto" id="3dee5f94-5dce-816b-96fa-c6e78dad1304">品牌角色發展邏輯</h3><p class="" dir="auto" id="3dee5f94-5dce-817e-b272-ec7d1a890368"><strong>再睡5分鐘</strong> → <strong>慵懶／慢活</strong> → <strong>樹懶 Logo</strong> → <strong>小咖</strong> → <strong>品牌 IP</strong> → <strong>飲品／包裝／社群／店面／聯名／周邊</strong></p><p class="" dir="auto" id="3dee5f94-5dce-81c5-a0f4-cdfab8033093">這讓品牌從「一個圖案」發展成「一個有個性的角色」。</p><hr dir="auto" id="3dee5f94-5dce-8136-8248-d75c5cecb795"/><h1 class="" dir="auto" id="3dee5f94-5dce-8131-9f49-f215ea69985d">十三、小咖背後的故事</h1><p class="" dir="auto" id="3dee5f94-5dce-81a2-9550-e99e7a200f81">小咖是品牌在籌備初期建立的專屬吉祥物。</p><p class="" dir="auto" id="3dee5f94-5dce-816d-9f57-f13662ca5278">品牌將小咖延伸到：</p><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81fb-a462-c6abe5500c15"><li style="list-style-type:disc">社群</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-815f-a9d6-e3b0de87f374"><li style="list-style-type:disc">店面裝潢</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81e6-9b2f-f68fa5a2fea1"><li style="list-style-type:disc">產品包裝</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81d5-bf7d-ec208bd553dd"><li style="list-style-type:disc">飲品</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8158-a605-cc8c07aab3d2"><li style="list-style-type:disc">聯名</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8179-9c8f-c22b507ff317"><li style="list-style-type:disc">周邊商品</li></ul><p class="" dir="auto" id="3dee5f94-5dce-81bb-9f39-f5165637a075">因此，小咖的角色功能不只是「可愛」，更是將品牌抽象的「療癒」概念具體化。</p><p class="" dir="auto" id="3dee5f94-5dce-81f4-a499-e3c7a7c3572c">例如：</p><p class="" dir="auto" id="3dee5f94-5dce-81ee-83ad-c8ce6fce3d48"><strong>品牌說：</strong><br/>&gt; 讓每天多一點療癒。</p><p class="" dir="auto" id="3dee5f94-5dce-8105-99c3-c69afb7677f9"><strong>小咖呈現：</strong><br/>&gt; 慵懶、睡覺、喝飲料、放鬆。</p><p class="" dir="auto" id="3dee5f94-5dce-81c8-b152-ce6caaef956b">因此消費者可以透過一個角色理解品牌個性。</p><hr dir="auto" id="3dee5f94-5dce-8152-9d94-efdce2289fc9"/><h1 class="" dir="auto" id="3dee5f94-5dce-81f0-a554-de2c3a57ebbc">十四、小咖與滴妹的關係</h1><p class="" dir="auto" id="3dee5f94-5dce-8140-bf18-e9bb136b2b24">相關採訪資料曾提到，品牌的「慵懶」概念與滴妹原本的個人形象有關，並進一步轉換成樹懶「小咖」。</p><p class="" dir="auto" id="3dee5f94-5dce-817d-81c6-d5d4a21aa43e">可以理解成：</p><p class="" dir="auto" id="3dee5f94-5dce-8116-83b0-eddefb5e7910"><strong>滴妹原本的個人形象</strong> → <strong>愛喝飲料／慵懶／賴床的印象</strong> → <strong>樹懶角色</strong> → <strong>小咖</strong> → <strong>品牌 IP</strong></p><p class="" dir="auto" id="3dee5f94-5dce-8114-ac86-f9f814fbfbeb">這是一種將創辦人的個人特色轉換成品牌角色的方式。</p><hr dir="auto" id="3dee5f94-5dce-81f4-a780-ec176a2dc6c1"/><h1 class="" dir="auto" id="3dee5f94-5dce-81f7-8981-eae43014cd72">十五、「小咖喝飽飽」為什麼特別？</h1><p class="" dir="auto" id="3dee5f94-5dce-81ab-add7-d7c1a00dda0a">「小咖喝飽飽」是很適合拿來分析品牌的產品。</p><p class="" dir="auto" id="3dee5f94-5dce-81b8-8c76-d91ffe198b26">因為：</p><p class="" dir="auto" id="3dee5f94-5dce-817d-9ebf-c632856e8c49"><strong>小咖 = Logo 中的樹懶角色</strong></p><p class="" dir="auto" id="3dee5f94-5dce-81f0-aad1-c1ff04aac1b1">所以產品名稱直接把品牌 IP 放進產品裡。</p><h3 class="" dir="auto" id="3dee5f94-5dce-8180-b4b6-c4a5c0834958">小咖喝飽飽的品牌邏輯</h3><p class="" dir="auto" id="3dee5f94-5dce-81fe-a3ed-f3c1672201fe"><strong>小咖</strong> → <strong>品牌 IP</strong></p><p class="" dir="auto" id="3dee5f94-5dce-8142-92d4-d7ddc56a9e0e">＋</p><p class="" dir="auto" id="3dee5f94-5dce-81e2-89df-e607fe65cecd"><strong>喝飽飽</strong> → <strong>滿足、可愛、生活化</strong></p><p class="" dir="auto" id="3dee5f94-5dce-8101-a41f-d7cc9e58fe53">↓</p><p class="" dir="auto" id="3dee5f94-5dce-8117-b1b4-dfd24afbcb19"><strong>小咖喝飽飽</strong> → <strong>把品牌角色轉化成產品故事</strong></p><p class="" dir="auto" id="3dee5f94-5dce-8147-b66b-dd48f1af2931">公開菜單資料曾描述這款飲品為「小咖嚴選的療癒特調」，並搭配多種配料，讓產品名稱、角色與「療癒」概念產生連結。</p><hr dir="auto" id="3dee5f94-5dce-8198-ab60-ef17cf94b89b"/><h1 class="" dir="auto" id="3dee5f94-5dce-812f-8526-f6d28282ee80">十六、最具品牌特色的 3 款飲品</h1><p class="" dir="auto" id="3dee5f94-5dce-811d-9bad-c736dbf3d7e9">如果不是單純按照人氣，而是以「<strong>最能代表品牌設計概念</strong>」為標準，我會推薦：</p><table class="simple-table" dir="ltr" id="3dee5f94-5dce-8157-94a6-ea16b7ca9487"><thead class="simple-table-header"><tr dir="ltr" id="3dee5f94-5dce-8136-9c77-d5f6c97232d0"><th class="simple-table-header-color simple-table-header" id="j}H[">飲品</th><th class="simple-table-header-color simple-table-header" id="&lt;V@w">代表的品牌元素</th><th class="simple-table-header-color simple-table-header" id="bdSv">品牌特色</th></tr></thead><tbody><tr dir="ltr" id="3dee5f94-5dce-81f5-bb48-dfc6c015357e"><td class="" id="j}H["><strong>棉被午茉綠</strong></td><td class="" id="&lt;V@w">品牌名稱「再睡5分鐘」</td><td class="" id="bdSv">用「棉被」把睡覺意象轉換成飲品</td></tr><tr dir="ltr" id="3dee5f94-5dce-816d-8b2b-d881f785c43a"><td class="" id="j}H["><strong>小咖喝飽飽</strong></td><td class="" id="&lt;V@w">Logo／品牌 IP</td><td class="" id="bdSv">直接使用樹懶「小咖」命名</td></tr><tr dir="ltr" id="3dee5f94-5dce-8175-a685-d50a48d4a0d3"><td class="" id="j}H["><strong>日安紅歐蕾</strong></td><td class="" id="&lt;V@w">Slogan「讓每天多一點療癒」</td><td class="" id="bdSv">茶＋鮮奶，呈現日常放鬆的飲品體驗</td></tr></tbody></table><h3 class="" dir="auto" id="3dee5f94-5dce-81a6-99f1-ce7a66fe3f9b">三杯形成的品牌邏輯</h3><p class="" dir="auto" id="3dee5f94-5dce-8145-8c7b-f0b6f841f777"><strong>品牌名稱</strong> → <strong>Logo角色</strong> → <strong>Slogan</strong></p><p class="" dir="auto" id="3dee5f94-5dce-81d2-81bd-c5a9e1ecb1fb"><strong>再睡5分鐘</strong> → <strong>小咖</strong> → <strong>讓每天多一點療癒</strong></p><p class="" dir="auto" id="3dee5f94-5dce-81d8-a541-dd375e02dee5">對應：</p><p class="" dir="auto" id="3dee5f94-5dce-81aa-99a2-fa7822dd9995"><strong>棉被午茉綠</strong> → <strong>小咖喝飽飽</strong> → <strong>日安紅歐蕾</strong></p><hr dir="auto" id="3dee5f94-5dce-8194-8f52-ee8f61100602"/><h1 class="" dir="auto" id="3dee5f94-5dce-8185-85b9-f91254f7f0db">十七、最具品牌特色的飲品分析</h1><h2 class="" dir="auto" id="3dee5f94-5dce-8194-ac87-e96a8c60e70e">1. 棉被午茉綠</h2><h3 class="" dir="auto" id="3dee5f94-5dce-81ff-9b92-f6014e67f763">主要材料</h3><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8126-ae7e-d903c3a8b596"><li style="list-style-type:disc">午茉綠／茉莉綠茶</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81cd-9732-d7b791de8292"><li style="list-style-type:disc">厚奶蓋</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-817b-a0ea-f9c468406c21"><li style="list-style-type:disc">鮮奶油／乳製品</li></ul><h3 class="" dir="auto" id="3dee5f94-5dce-8160-8625-c67d6c1f87e7">特色</h3><p class="" dir="auto" id="3dee5f94-5dce-8190-921e-c15ab1c6eeea">「棉被」是最直接的品牌聯想。</p><p class="" dir="auto" id="3dee5f94-5dce-8123-91f6-c361c2eb7bab"><strong>再睡5分鐘 → 睡覺 → 棉被 → 厚奶蓋</strong></p><p class="" dir="auto" id="3dee5f94-5dce-81f0-87c4-d1231235676e">厚厚的奶蓋就像一層棉被蓋在茶上，因此產品名稱本身就延續了品牌的睡眠意象。</p><hr dir="auto" id="3dee5f94-5dce-81ae-b8e4-fb616b312b49"/><h2 class="" dir="auto" id="3dee5f94-5dce-816d-9bf2-c6f727197bca">2. 小咖喝飽飽</h2><h3 class="" dir="auto" id="3dee5f94-5dce-81e2-8749-f9b623edd5ba">主要材料</h3><p class="" dir="auto" id="3dee5f94-5dce-8178-a6bb-e99b0740c83a">公開菜單資料曾列出：</p><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81ee-8fba-eff2463088a7"><li style="list-style-type:disc">日安紅茶</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81a9-a242-de4e2adfebf1"><li style="list-style-type:disc">醇乳</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-816b-a4d8-f44884435aa6"><li style="list-style-type:disc">布丁</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81a4-b07a-eab2e7c39ba8"><li style="list-style-type:disc">蜜漬珍珠</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-817a-8b27-eb24f225c85d"><li style="list-style-type:disc">茶凍</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8123-afe2-e6757f1ae236"><li style="list-style-type:disc">黑糖漿</li></ul><h3 class="" dir="auto" id="3dee5f94-5dce-818b-8153-f735566f5f46">特色</h3><p class="" dir="auto" id="3dee5f94-5dce-8177-8ada-cfa2eee2b1b9">它最重要的不是某一個材料，而是：</p><blockquote class="" dir="auto" id="3dee5f94-5dce-8154-bd3f-f447248c3345"><strong>「小咖」這個品牌角色直接進入產品。</strong></blockquote><p class="" dir="auto" id="3dee5f94-5dce-81b7-b2e0-e34fcc60b071">因此可以用來說明：</p><p class="" dir="auto" id="3dee5f94-5dce-8108-9fea-f71a5c6a930d"><strong>Logo → 吉祥物 → 品牌 IP → 商品</strong></p><p class="" dir="auto" id="3dee5f94-5dce-81f2-b2b4-c3136cba7a8a">這是三款中與 Logo 關聯最直接的一杯。</p><hr dir="auto" id="3dee5f94-5dce-81cd-a0b9-f492f0943d2a"/><h2 class="" dir="auto" id="3dee5f94-5dce-8157-b135-c53eda308655">3. 日安紅歐蕾</h2><h3 class="" dir="auto" id="3dee5f94-5dce-8122-8e5f-e0a697effdbf">主要材料</h3><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8122-9415-c17a2614c285"><li style="list-style-type:disc">日安紅茶</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-815d-8294-e19e261f7c98"><li style="list-style-type:disc">鮮奶</li></ul><h3 class="" dir="auto" id="3dee5f94-5dce-8103-8691-c982f0fe62ee">特色</h3><p class="" dir="auto" id="3dee5f94-5dce-812c-9ad4-d80959c6b417">它代表的是品牌比較生活化的一面：</p><p class="" dir="auto" id="3dee5f94-5dce-819e-b976-d9e013f677d3"><strong>茶＋鮮奶 → 日常飲品 → 放慢一下 → 療癒</strong></p><p class="" dir="auto" id="3dee5f94-5dce-8109-a60b-e4336a84deae">與「棉被午茉綠」不同，它沒有直接把「睡覺」放進產品名稱，而是把「讓每天多一點療癒」轉化成日常喝茶的體驗。</p><hr dir="auto" id="3dee5f94-5dce-810c-83d8-eb24b7c734cb"/><h1 class="" dir="auto" id="3dee5f94-5dce-81d7-8477-df5396e5385d">十八、公開人氣排行 TOP 3</h1><p class="" dir="auto" id="3dee5f94-5dce-8166-90da-f5c732e6f4d9">根據前面查到的 Findrink 公開飲品排行：</p><table class="simple-table" dir="ltr" id="3dee5f94-5dce-8145-a203-cebe15fc1326"><thead class="simple-table-header"><tr dir="ltr" id="3dee5f94-5dce-81d3-ba30-e2384364cb5a"><th class="simple-table-header-color simple-table-header" id="&lt;aJQ">排名</th><th class="simple-table-header-color simple-table-header" id="{sS^">飲品</th><th class="simple-table-header-color simple-table-header" id="cue&gt;">公開排行數據</th></tr></thead><tbody><tr dir="ltr" id="3dee5f94-5dce-81fe-9ae7-dd7a0ecc15f2"><td class="" id="&lt;aJQ">🥇 1</td><td class="" id="{sS^"><strong>棉被午茉綠</strong></td><td class="" id="cue&gt;">28</td></tr><tr dir="ltr" id="3dee5f94-5dce-817d-a393-c8f14c9a411e"><td class="" id="&lt;aJQ">🥈 2</td><td class="" id="{sS^"><strong>日安紅歐蕾</strong></td><td class="" id="cue&gt;">12</td></tr><tr dir="ltr" id="3dee5f94-5dce-819a-b6a5-fe1fde649cfc"><td class="" id="&lt;aJQ">🥉 3</td><td class="" id="{sS^"><strong>棉被日安紅</strong></td><td class="" id="cue&gt;">9</td></tr></tbody></table><blockquote class="" dir="auto" id="3dee5f94-5dce-8179-bb8a-e237090be87e">注意：這是第三方平台的公開排行／互動數據，不能直接等同於品牌官方公布的全台實際銷售量。</blockquote><hr dir="auto" id="3dee5f94-5dce-8170-ae4d-f6370411272a"/><h1 class="" dir="auto" id="3dee5f94-5dce-8118-8c1a-c0c8356a39dd">十九、品牌特色 TOP 3 vs. 公開人氣 TOP 3</h1><table class="simple-table" dir="ltr" id="3dee5f94-5dce-8133-b75f-f700e23b3e25"><thead class="simple-table-header"><tr dir="ltr" id="3dee5f94-5dce-8149-bf1f-e2185163789c"><th class="simple-table-header-color simple-table-header" id="|}vY">分類</th><th class="simple-table-header-color simple-table-header" id="N\]s">第 1 名</th><th class="simple-table-header-color simple-table-header" id="q|OP">第 2 名</th><th class="simple-table-header-color simple-table-header" id="}hd:">第 3 名</th></tr></thead><tbody><tr dir="ltr" id="3dee5f94-5dce-8124-8aac-e9dabc46ad15"><td class="" id="|}vY"><strong>最具品牌特色</strong></td><td class="" id="N\]s">棉被午茉綠</td><td class="" id="q|OP">小咖喝飽飽</td><td class="" id="}hd:">日安紅歐蕾</td></tr><tr dir="ltr" id="3dee5f94-5dce-812a-952b-e0ff3dba2a80"><td class="" id="|}vY"><strong>主要代表</strong></td><td class="" id="N\]s">品牌名稱／棉被概念</td><td class="" id="q|OP">Logo／小咖 IP</td><td class="" id="}hd:">Slogan／療癒</td></tr><tr dir="ltr" id="3dee5f94-5dce-81d5-bd7d-d6153000e91f"><td class="" id="|}vY"><strong>公開人氣排行</strong></td><td class="" id="N\]s">棉被午茉綠</td><td class="" id="q|OP">日安紅歐蕾</td><td class="" id="}hd:">棉被日安紅</td></tr></tbody></table><hr dir="auto" id="3dee5f94-5dce-8194-bb09-e755c261134c"/><h1 class="" dir="auto" id="3dee5f94-5dce-8140-a7f5-d1625b2791e6">二十、三杯飲品與品牌設計的完整關係</h1><h3 class="" dir="auto" id="3dee5f94-5dce-81da-bb99-eef387259015"><strong>品牌名稱</strong></h3><p class="" dir="auto" id="3dee5f94-5dce-818a-baab-db2378b23d52"><strong>再睡5分鐘</strong></p><p class="" dir="auto" id="3dee5f94-5dce-81fa-8229-e67a5068b083">↓</p><h3 class="" dir="auto" id="3dee5f94-5dce-811d-9b48-ce1e19946465"><strong>Logo</strong></h3><p class="" dir="auto" id="3dee5f94-5dce-81d7-a02e-fc755df84379"><strong>樹懶</strong></p><p class="" dir="auto" id="3dee5f94-5dce-81a3-8373-c135c604cf22">↓</p><h3 class="" dir="auto" id="3dee5f94-5dce-8153-b191-c32765ff5024"><strong>品牌角色</strong></h3><p class="" dir="auto" id="3dee5f94-5dce-811b-a4fb-fa3dc92477a7"><strong>小咖</strong></p><p class="" dir="auto" id="3dee5f94-5dce-819a-867a-cec3d8187ca2">↓</p><h3 class="" dir="auto" id="3dee5f94-5dce-8185-96d8-ca02ac57f734"><strong>品牌精神</strong></h3><p class="" dir="auto" id="3dee5f94-5dce-810a-9105-e0fd798e384d"><strong>慵懶、慢活、放鬆</strong></p><p class="" dir="auto" id="3dee5f94-5dce-8173-867d-c72b2c8e9d7e">↓</p><h3 class="" dir="auto" id="3dee5f94-5dce-8100-819d-f80846eccb33"><strong>Slogan</strong></h3><p class="" dir="auto" id="3dee5f94-5dce-81bd-9402-ed7e7cf59ce1"><strong>讓每天多一點療癒</strong></p><p class="" dir="auto" id="3dee5f94-5dce-8114-bfde-c718f47e94a7">↓</p><h3 class="" dir="auto" id="3dee5f94-5dce-817b-8a0a-ee21b03b6904">飲品延伸</h3><p class="" dir="auto" id="3dee5f94-5dce-8109-9d7c-f5b259f9dbf2"><strong>棉被午茉綠</strong> → 「再睡」的睡眠／棉被意象</p><p class="" dir="auto" id="3dee5f94-5dce-8116-b9d1-f4081d6356cd"><strong>小咖喝飽飽</strong> → Logo 樹懶角色的 IP 化</p><p class="" dir="auto" id="3dee5f94-5dce-81c0-bfad-ed53d07a967a"><strong>日安紅歐蕾</strong> → 日常喝茶、放慢生活的療癒感</p><hr dir="auto" id="3dee5f94-5dce-8116-8a43-d353397722ac"/><h1 class="" dir="auto" id="3dee5f94-5dce-81f4-b2c0-f9606c3b076c">二十一、整體品牌設計總結</h1><p class="" dir="auto" id="3dee5f94-5dce-8103-8f09-e3153873aeac">「再睡5分鐘」的品牌設計並不是只有一個可愛的樹懶 Logo，而是將<strong>名稱、角色、字體、色彩、Slogan 與產品命名</strong>串成一套完整的品牌語言。</p><p class="" dir="auto" id="3dee5f94-5dce-8183-8e26-c49f399b2c22">最核心的邏輯可以濃縮成：</p><p class="" dir="auto" id="3dee5f94-5dce-8139-8047-d402ee0b10e4"><strong>「再睡5分鐘」 → 慵懶慢活 → 樹懶小咖 → 療癒 → 飲品體驗</strong></p><p class="" dir="auto" id="3dee5f94-5dce-8191-a252-dce4158f0ab2">其中：</p><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81be-abf7-d51fdf20d361"><li style="list-style-type:disc"><strong>品牌名稱</strong>讓人產生生活共鳴</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8110-b98a-fc342f3b8cb5"><li style="list-style-type:disc"><strong>樹懶 Logo</strong>把慵懶具象化</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-813d-8e81-c4025a896803"><li style="list-style-type:disc"><strong>小咖</strong>讓 Logo 發展成品牌 IP</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81b4-aecf-da564d9563b5"><li style="list-style-type:disc"><strong>手寫感字體</strong>增加親切、可愛的個性</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81f8-b526-f5908a034a00"><li style="list-style-type:disc"><strong>暖色系</strong>營造舒服、溫暖的氛圍</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-816d-ba27-e48fb805ef86"><li style="list-style-type:disc"><strong>Slogan「讓每天多一點療癒」</strong>說明品牌希望帶給消費者的價值</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8173-b41a-e8438a98ea88"><li style="list-style-type:disc"><strong>飲品命名</strong>則把這些概念真正延伸到產品</li></ul><p class="" dir="auto" id="3dee5f94-5dce-81e3-ba36-cf5e7e4ee9eb">因此可以用一句話總結：</p><blockquote class="" dir="auto" id="3dee5f94-5dce-8183-8f45-e2d645cd703b"><strong>「再睡5分鐘」把『想休息一下』的日常情緒，轉化成一個具有角色、視覺與產品故事的療癒型飲料品牌。</strong></blockquote><hr dir="auto" id="3dee5f94-5dce-81c2-8247-f1a25c81835c"/><h1 class="" dir="auto" id="3dee5f94-5dce-8150-acdf-eeedc7756490">二十二、心得</h1><p class="" dir="auto" id="3dee5f94-5dce-81ac-910b-c36ff5340127">透過認識一個台灣手搖飲品牌，其實相對一個國外的品牌更有實感，實地去探訪店和實際去喝喝看才更能體會品牌的用意，利用AI也能更精準的抓出資訊和了解背後的故事，一個LOGO的設計初衷不只是因為好看，而是想深入消費者的內心，讓消費者看到類似的圖案就能聯想到品牌，想喝某種飲料時能第一個想到這個品牌。我在嘗試和AI對話時也換了方法和AI模型，一開始使用Gemini，不過速度太慢而且容易亂回答（我有測試有沒有pro模型的差別 不太大 就是一樣笨笨的），因此後來改使用GPT免費版，結果效率和回答準確程度精準很多，當然我有特別去查證，不過GPT還有一個好處是他的回答後面會附上他查到資料的連結，方便查證，順便看是不是假消息。生成圖片我也有進行比對，若是字多的圖卡使用gemini會容易有很多錯字，甚至根本不是中文，但使用GPT前幾次都不太會有錯誤，且生成出來的東西效率高又相對準確。我也買了飲料推薦的品項’’棉被午茉綠’’來試喝，其實在做這個品牌前我從來沒有喝過，很感謝這次經驗讓我有機會嘗試，確實在喝上面的奶蓋時會有一種軟綿綿的感覺，很符合品牌的概念，這同時也讓我了解到原來不是為了做飲料而做品牌，而是為了品牌而去做飲料，傳達品牌方想的概念。</p><hr dir="auto" id="3dee5f94-5dce-8182-9f75-f95e40b61ed3"/><h1 class="" dir="auto" id="3dee5f94-5dce-8071-859d-e5c4e74f5448">二十三、實地店面探訪照＆生成圖卡</h1><figure class="image" data-notion-image="%E5%86%8D%E7%9D%A15%E5%88%86%E9%90%98_%E5%93%81%E7%89%8CLOGO%E8%A8%AD%E8%A8%88%E8%A7%A3%E6%9E%90/1000051347.jpg" dir="ltr" id="3dfe5f94-5dce-801e-a2d4-ee29526dd3cb"><a href="%E5%86%8D%E7%9D%A15%E5%88%86%E9%90%98_%E5%93%81%E7%89%8CLOGO%E8%A8%AD%E8%A8%88%E8%A7%A3%E6%9E%90/1000051347.jpg"><img src="%E5%86%8D%E7%9D%A15%E5%88%86%E9%90%98_%E5%93%81%E7%89%8CLOGO%E8%A8%AD%E8%A8%88%E8%A7%A3%E6%9E%90/1000051347.jpg" style="width:3060px"/></a></figure><figure class="image" data-notion-image="%E5%86%8D%E7%9D%A15%E5%88%86%E9%90%98_%E5%93%81%E7%89%8CLOGO%E8%A8%AD%E8%A8%88%E8%A7%A3%E6%9E%90/1000051348.jpg" dir="ltr" id="3dfe5f94-5dce-800c-a8ae-de23cbbb51cd"><a href="%E5%86%8D%E7%9D%A15%E5%88%86%E9%90%98_%E5%93%81%E7%89%8CLOGO%E8%A8%AD%E8%A8%88%E8%A7%A3%E6%9E%90/1000051348.jpg"><img src="%E5%86%8D%E7%9D%A15%E5%88%86%E9%90%98_%E5%93%81%E7%89%8CLOGO%E8%A8%AD%E8%A8%88%E8%A7%A3%E6%9E%90/1000051348.jpg" style="width:3060px"/></a></figure><p class="" dir="auto" id="3dfe5f94-5dce-800e-808b-c25794ada512">
+</p><figure class="image" data-notion-image="%E5%86%8D%E7%9D%A15%E5%88%86%E9%90%98_%E5%93%81%E7%89%8CLOGO%E8%A8%AD%E8%A8%88%E8%A7%A3%E6%9E%90/7091.png" dir="ltr" id="3dee5f94-5dce-808a-9294-db7599dcfe37"><a href="%E5%86%8D%E7%9D%A15%E5%88%86%E9%90%98_%E5%93%81%E7%89%8CLOGO%E8%A8%AD%E8%A8%88%E8%A7%A3%E6%9E%90/7091.png"><img src="%E5%86%8D%E7%9D%A15%E5%88%86%E9%90%98_%E5%93%81%E7%89%8CLOGO%E8%A8%AD%E8%A8%88%E8%A7%A3%E6%9E%90/7091.png" style="width:703.982177734375px"/></a></figure><hr dir="auto" id="3dee5f94-5dce-8012-9e32-ea5f4c2a77a6"/><h1 class="" dir="auto" id="3dee5f94-5dce-8153-a8d0-e673716a4f1f">二十四、資料來源／參考連結</h1><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8072-8da4-e25776c76932"><li style="list-style-type:disc">品牌LOGO及生成筆記本封面1：<a href="https://chatgpt.com/share/6aaa6360-c318-83ee-bc90-73ffe2c02918?ogimg=plain">GPT對話連結</a></li></ul><ul class="bulleted-list" dir="auto" id="3e1e5f94-5dce-8054-8062-cc9228c203a1"><li style="list-style-type:disc">筆記本封面2： <a href="https://chatgpt.com/share/6aaf9410-da6c-83e8-9817-12f88ef54f2e?ogimg=plain">對話連結</a></li></ul><ul class="bulleted-list" dir="auto" id="3e1e5f94-5dce-8003-b618-d8efc049508a"><li style="list-style-type:disc">筆記本封面3：（備註：因免費版Gpt有生成上限，所以切換帳號以利對話進行，會有多個對話連結。）<a href="https://chatgpt.com/share/6aaf8fa6-b324-83e8-80f6-61d2e44d2085?ogimg=plain">前半部分連結</a>、<a href="https://chatgpt.com/share/6aaf8de4-1c5c-83e8-b985-bbc3ce688de6?ogimg=plain">後半部分連結</a></li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81f4-bd6e-ff676dd6c2a6"><li style="list-style-type:disc">商瑪廣告（SUMMER CODE）：「再睡5分鐘」品牌設計案例</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-81f6-9d33-ffc11ad92137"><li style="list-style-type:disc">再睡5分鐘官方網站</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-811e-b6f2-dc0484df05b5"><li style="list-style-type:disc">再睡5分鐘官方社群／品牌資料</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8186-951b-c764088d6c80"><li style="list-style-type:disc">Findrink 品牌／飲品排行資料</li></ul><ul class="bulleted-list" dir="auto" id="3dee5f94-5dce-8132-b7a7-f1f3b8081f31"><li style="list-style-type:disc">其他品牌採訪與產品資料</li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
