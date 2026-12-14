@@ -1,0 +1,818 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>LOGO案例分析｜AI 共學紀錄</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="以 MAKE MY 為例，觀察品牌定位、LOGO 視覺設計、字體特色與市場區隔。" name="description"/><style>
+.ai-learning-return{position:fixed!important;right:18px!important;bottom:18px!important;z-index:999999!important;display:inline-flex!important;align-items:center!important;gap:8px!important;padding:10px 16px!important;border:2px solid #bd668b!important;border-radius:999px!important;background:#fffafc!important;color:#8f315c!important;text-decoration:none!important;font-family:'Zen Maru Gothic','Noto Sans TC',sans-serif!important;font-size:14px!important;font-weight:900!important;line-height:1.4!important;box-shadow:3px 4px 0 #dca1bc!important;transition:transform .2s,background .2s!important}
+.ai-learning-return:hover{background:#fff2bc!important;transform:translateY(-3px)!important}
+@media(max-width:600px){.ai-learning-return{right:10px!important;bottom:10px!important;padding:8px 12px!important;font-size:12px!important}}
+</style></head><body><a aria-label="返回個人作品集的 AI 共學區" class="ai-learning-return" href="../../index.html#ai-learning">← 返回 AI 共學</a><article class="page sans" id="c64e5f94-5dce-8392-a1ed-81433a332c1c"><header><h1 class="page-title" dir="auto">MAKE MY 品牌 LOGO 設計解析</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody></tbody></table></header><div class="page-body"><h1 class="" dir="auto" id="3d7e5f94-5dce-80b6-bbbb-c2e516c47137"></h1><blockquote class="" dir="auto" id="3d7e5f94-5dce-8040-a871-c970ac2dec83">品牌案例：MAKE MY LINKS UMEDA<p class="" dir="auto" id="3d7e5f94-5dce-80a4-915c-ff8ee84b6678">品牌類型：可麗餅、果汁與水果甜點</p><p class="" dir="auto" id="3d7e5f94-5dce-8062-9b72-c7706eff14eb">分析主題：LOGO 設計、視覺識別、品牌定位、市場區隔與商業策略</p></blockquote><hr dir="auto" id="3d7e5f94-5dce-8013-be65-ebe8b6b77be8"/><h2 class="" dir="auto" id="3d7e5f94-5dce-8035-93d2-fa10be9b4dfc">目錄</h2><ol class="numbered-list" dir="auto" id="3d7e5f94-5dce-8073-8adb-f831ddef56f3" start="1" type="1"><li>品牌基本資料</li></ol><ol class="numbered-list" dir="auto" id="3d7e5f94-5dce-80ac-8be3-d8079abcff67" start="2" type="1"><li>品牌設計概念</li></ol><ol class="numbered-list" dir="auto" id="3d7e5f94-5dce-8054-a6cd-c3e0fc1fdbed" start="3" type="1"><li>LOGO 視覺設計分析</li></ol><ol class="numbered-list" dir="auto" id="3d7e5f94-5dce-80fa-9227-f227ecaae210" start="4" type="1"><li>鏤空字體的設計意義</li></ol><ol class="numbered-list" dir="auto" id="3d7e5f94-5dce-80df-9773-ebc029f12e82" start="5" type="1"><li>MAKE MY 與 GO・HO・U・BI PARLOR 的品牌區隔</li></ol><ol class="numbered-list" dir="auto" id="3d7e5f94-5dce-8062-8ff8-f90f5f4a3e07" start="6" type="1"><li>視覺設計如何篩選客群</li></ol><ol class="numbered-list" dir="auto" id="3d7e5f94-5dce-8082-ad55-e5eddf64a3ed" start="7" type="1"><li>LOGO 的延展性與應用</li></ol><ol class="numbered-list" dir="auto" id="3d7e5f94-5dce-80c9-9c32-ec940bd67ee7" start="8" type="1"><li>品牌發展與停業因素</li></ol><ol class="numbered-list" dir="auto" id="3d7e5f94-5dce-8000-86b2-e8b5bfb9b0a1" start="9" type="1"><li>Dancin' Diner 的品牌轉型</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3d7e5f94-5dce-8056-9358-dc3a57e78169" start="10" type="1"><li>案例學習重點</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3d7e5f94-5dce-805e-a5f6-c55940051bfe" start="11" type="1"><li>總結</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3d7e5f94-5dce-8080-bf6f-d798b1c6c505" start="12" type="1"><li>心得</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3d7e5f94-5dce-8001-9aca-d39d8f37080b" start="13" type="1"><li>生成圖卡</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3d7e5f94-5dce-8003-bdb2-f4cc1d81abc8" start="14" type="1"><li><a href="https://share.gemini.google/jvlYUfK2KAfO">對話連結</a></li></ol><hr dir="auto" id="3d7e5f94-5dce-80e1-a6d6-d6566a1b7f88"/><h1 class="" dir="auto" id="3d7e5f94-5dce-8040-b33d-e586bd98dfb6">一、品牌基本資料</h1><table class="simple-table" dir="ltr" id="3d7e5f94-5dce-80bc-aba4-d35a3c4c8e4a"><thead class="simple-table-header"><tr dir="ltr" id="3d7e5f94-5dce-80e6-8bcb-f616496a441a"><th class="simple-table-header-color simple-table-header" id="OL[g">項目</th><th class="simple-table-header-color simple-table-header" id="s;y~">內容</th></tr></thead><tbody><tr dir="ltr" id="3d7e5f94-5dce-805d-8db9-de5afc28aa05"><td class="" id="OL[g">品牌名稱</td><td class="" id="s;y~">MAKE MY</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80b5-b32c-e77c5eb0c66e"><td class="" id="OL[g">完整名稱</td><td class="" id="s;y~">MAKE MY LINKS UMEDA</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80b1-954f-eb716a605356"><td class="" id="OL[g">品牌類型</td><td class="" id="s;y~">可麗餅、果汁與水果甜點</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80de-beb5-fc72cdd3c513"><td class="" id="OL[g">開始時間</td><td class="" id="s;y~">2019 年</td></tr><tr dir="ltr" id="3d7e5f94-5dce-8064-bb44-e9e9642f1d71"><td class="" id="OL[g">主要據點</td><td class="" id="s;y~">大阪 LINKS UMEDA</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80db-be0f-f71ea7408160"><td class="" id="OL[g">主要客群</td><td class="" id="s;y~">10～20 多歲的年輕女性與年輕族群</td></tr><tr dir="ltr" id="3d7e5f94-5dce-803a-9d56-c73a12319854"><td class="" id="OL[g">品牌核心概念</td><td class="" id="s;y~">自由選擇、個人喜好與客製化</td></tr><tr dir="ltr" id="3d7e5f94-5dce-8033-89c9-c27d3ec1713d"><td class="" id="OL[g">視覺關鍵字</td><td class="" id="s;y~">高彩度、普普風、鏤空字體、彩色陰影、年輕、活潑</td></tr><tr dir="ltr" id="3d7e5f94-5dce-8099-b19a-e6a7aebe0cd5"><td class="" id="OL[g">品牌狀況</td><td class="" id="s;y~">後續結束營業</td></tr></tbody></table><hr dir="auto" id="3d7e5f94-5dce-80eb-b384-d928b7823ab5"/><h1 class="" dir="auto" id="3d7e5f94-5dce-80c6-ae96-d5f830cab19c">二、品牌設計概念</h1><h2 class="" dir="auto" id="3d7e5f94-5dce-80b5-ab92-d89ca3a8a4fb">2.1 目標客群</h2><p class="" dir="auto" id="3d7e5f94-5dce-8042-bda0-c8e69005f168">MAKE MY 的主要目標客群設定為：</p><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8065-9634-ef638d18d14e"><li style="list-style-type:disc">10～20 多歲的年輕女性</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80d4-9b2d-f38911abaac1"><li style="list-style-type:disc">喜歡新鮮感與趣味性的年輕族群</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-807b-97f6-c263b4d3984f"><li style="list-style-type:disc">容易受到視覺吸引</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-806f-ba7b-d3e3194cbb3e"><li style="list-style-type:disc">喜歡拍照、打卡與分享</li></ul><p class="" dir="auto" id="3d7e5f94-5dce-8039-91c4-c221c2858737">因此，整體品牌視覺以<strong>年輕化、活潑與個性化</strong>為主要方向。</p><hr dir="auto" id="3d7e5f94-5dce-8010-be1f-e159f3f26e30"/><h2 class="" dir="auto" id="3d7e5f94-5dce-8028-b17e-c3323adb1f13">2.2 品牌核心精神</h2><p class="" dir="auto" id="3d7e5f94-5dce-801a-a9cf-f4be3a365092">LOGO 中每個英文字母都使用不同顏色的彩色效果。</p><p class="" dir="auto" id="3d7e5f94-5dce-80d5-ba15-f01ed6416dad">其概念可以理解為：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-80aa-8574-cd0ed2b834bd"><strong>「抹上屬於自己的顏色，享受自己的色彩。」</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-8090-91f1-d9eb0e03b096">這個概念也呼應產品本身的特色。</p><p class="" dir="auto" id="3d7e5f94-5dce-80d6-a652-f9280964ec72">顧客可以依照：</p><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8033-98c7-d6b059da6765"><li style="list-style-type:disc">當下的心情</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8086-ad97-e33461ed5266"><li style="list-style-type:disc">當下的胃口</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-805f-93cb-d039f4f756f4"><li style="list-style-type:disc">個人喜好</li></ul><p class="" dir="auto" id="3d7e5f94-5dce-80dd-bf96-da01b67ed3cb">自由選擇不同的產品與組合。</p><p class="" dir="auto" id="3d7e5f94-5dce-8059-865d-c213bc2fc6bb">因此，<strong>色彩不只是裝飾，而是品牌理念的一部分。</strong></p><hr dir="auto" id="3d7e5f94-5dce-802c-aaba-c7e70c528dce"/><h2 class="" dir="auto" id="3d7e5f94-5dce-80a4-a8df-c2c7f4baf410">2.3 市場區隔</h2><p class="" dir="auto" id="3d7e5f94-5dce-807d-be42-e1385d7fa3a0">由於同一家公司也經營其他水果甜點品牌，因此 MAKE MY 需要透過獨特的視覺形象，與其他品牌做出區隔。</p><p class="" dir="auto" id="3d7e5f94-5dce-8099-87fd-d4f64469fa13">核心策略可以概括為：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-805f-82bb-d0ec22185e50"><strong>相似的產品，不同的品牌個性。</strong></blockquote><hr dir="auto" id="3d7e5f94-5dce-8072-927b-fa4289559ab9"/><h1 class="" dir="auto" id="3d7e5f94-5dce-801d-a96d-c5b3c7f9a499">三、LOGO 視覺設計分析</h1><h2 class="" dir="auto" id="3d7e5f94-5dce-8042-9041-ce106615bfb0">3.1 色彩計畫</h2><p class="" dir="auto" id="3d7e5f94-5dce-8022-a0f0-c9e04a745670">LOGO 的色彩靈感來自於：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-80ac-a2df-c1de849868ed"><strong>色彩繽紛的水果</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-8041-aa18-d7726c62cbd4">透過高彩度、鮮豔的色彩來：</p><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80ae-a05f-e770aed0a6ca"><li style="list-style-type:disc">吸引消費者注意</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8015-b737-cab4bd2b6714"><li style="list-style-type:disc">創造年輕感</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8064-8d49-ec62ad7bb0ad"><li style="list-style-type:disc">增加品牌辨識度</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-807a-807b-e04999f2a1ea"><li style="list-style-type:disc">強化水果與甜點的聯想</li></ul><hr dir="auto" id="3d7e5f94-5dce-803a-9c79-e0af6e0ddd28"/><h2 class="" dir="auto" id="3d7e5f94-5dce-8074-85d7-eafeddd9e2f4">3.2 主品牌字體</h2><p class="" dir="auto" id="3d7e5f94-5dce-802e-a917-e45c743669ec">品牌名稱：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-80e9-ac7c-d9801a678ea2"><strong>MAKE MY</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-802f-95ca-cebee63faf07">主要具有以下特徵：</p><table class="simple-table" dir="ltr" id="3d7e5f94-5dce-80a7-8bd7-c5d5881c8b8f"><thead class="simple-table-header"><tr dir="ltr" id="3d7e5f94-5dce-80e6-8f37-cc862fd6151c"><th class="simple-table-header-color simple-table-header" id="cGBD">設計特徵</th><th class="simple-table-header-color simple-table-header" id="Crg?">視覺效果</th></tr></thead><tbody><tr dir="ltr" id="3d7e5f94-5dce-8097-8406-f04e6e023506"><td class="" id="cGBD">全部大寫</td><td class="" id="Crg?">強烈、直接、具有存在感</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80c3-bfc6-dbdd03ac9de9"><td class="" id="cGBD">無襯線</td><td class="" id="Crg?">現代、俐落</td></tr><tr dir="ltr" id="3d7e5f94-5dce-8054-bf3d-d8ae400d88fd"><td class="" id="cGBD">幾何結構</td><td class="" id="Crg?">理性、前衛</td></tr><tr dir="ltr" id="3d7e5f94-5dce-801b-a2d5-e721bbe26c9f"><td class="" id="cGBD">鏤空設計</td><td class="" id="Crg?">輕盈、開放</td></tr><tr dir="ltr" id="3d7e5f94-5dce-807f-8378-ff00ce39dc02"><td class="" id="cGBD">部分筆畫省略</td><td class="" id="Crg?">未完成、自由</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80a5-89ea-cc91acabb4e4"><td class="" id="cGBD">彩色陰影</td><td class="" id="Crg?">活潑、多樣、具有層次</td></tr></tbody></table><hr dir="auto" id="3d7e5f94-5dce-8069-a0b1-f5f8bac015f2"/><h2 class="" dir="auto" id="3d7e5f94-5dce-80b0-a492-d4734ec3847a">3.3 主標與副標的字體對比</h2><p class="" dir="auto" id="3d7e5f94-5dce-8001-a19a-edf372251bb6">主標：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-80ba-b11a-ea07ecb8a425"><strong>MAKE MY</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-808d-b597-feb1d7f6133d">使用較方正、幾何的現代字體。</p><p class="" dir="auto" id="3d7e5f94-5dce-808b-b648-e0aabbbfa486">副標：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8046-afba-c02b2e152bef"><strong>Crepe &amp; Juice</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-80dd-99b3-f42cbad857fb">則使用較流暢的手寫字體。</p><p class="" dir="auto" id="3d7e5f94-5dce-80ac-9158-c2f07d1acb6d">形成：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8014-b2df-d6037760612c"><strong>方正 × 柔和</strong><p class="" dir="auto" id="3d7e5f94-5dce-80a8-815f-e2600b6e1796"><strong>現代 × 手工感</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-80c8-a7f8-c0288fe1b4d4"><strong>街頭 × 甜美</strong></p></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-8052-b08b-f09645b33e0b">的視覺對比。</p><hr dir="auto" id="3d7e5f94-5dce-80c1-8e14-ea76571906a3"/><h1 class="" dir="auto" id="3d7e5f94-5dce-80dc-9df4-f4ed6c6f982b">四、鏤空字體的設計意義</h1><blockquote class="" dir="auto" id="3d7e5f94-5dce-8044-a463-cb273765872f">⚠️ 書籍內容並沒有直接說明「上下缺少線條」的具體含義，因此以下部分屬於根據視覺設計邏輯進行的推演。</blockquote><h2 class="" dir="auto" id="3d7e5f94-5dce-80cf-a45e-c217cfd8d10a">4.1 呼應「客製化」與「未完成」</h2><p class="" dir="auto" id="3d7e5f94-5dce-8057-9aa5-c03eac2e6092">上下部分缺少線條的字體，容易產生：</p><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-805d-b94b-f036af672f62"><li style="list-style-type:disc">開放感</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80c3-bf35-c528e59018b2"><li style="list-style-type:disc">未完成感</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-801e-aa35-c88ad3f83f27"><li style="list-style-type:disc">沒有固定框架</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8036-9fe1-d5be4d28d0a3"><li style="list-style-type:disc">自由延伸</li></ul><p class="" dir="auto" id="3d7e5f94-5dce-8038-b932-e4cfb0b62ce9">的視覺印象。</p><p class="" dir="auto" id="3d7e5f94-5dce-8086-bb7e-f4feae8e3572">這與：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-807d-9599-dfb2a37d943e"><strong>MAKE MY（製作我的……）</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-800b-8bd5-ded2b98d5392">以及：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-80f7-aff6-e072f74f6034"><strong>「抹上屬於自己的顏色」</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-8041-b20a-d5fbd761dde3">形成呼應。</p><p class="" dir="auto" id="3d7e5f94-5dce-8005-a3c0-e02b69cd6b38">可以理解為：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8042-8691-f5842ba19fb6">品牌提供一個基本框架，剩下的內容由顧客自己完成。</blockquote><hr dir="auto" id="3d7e5f94-5dce-80b3-a68c-d059c4dfd7ee"/><h2 class="" dir="auto" id="3d7e5f94-5dce-8093-b7ce-dcd0d9b99f93">4.2 傳達 DIY 與隨性感</h2><p class="" dir="auto" id="3d7e5f94-5dce-8000-86c6-df6d0e32d2cf">類似 Stencil（型染）的斷線字體容易產生：</p><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80c5-9944-f90708bb6f1a"><li style="list-style-type:disc">手工感</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-802d-a15c-faaf600a21bb"><li style="list-style-type:disc">DIY 感</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-808d-9c0c-c4ba731ce619"><li style="list-style-type:disc">隨性感</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8053-9cd5-d56134044fc5"><li style="list-style-type:disc">客製化感</li></ul><p class="" dir="auto" id="3d7e5f94-5dce-8004-ba91-d6b899329c8c">因此符合品牌「自由選擇、自由搭配」的特色。</p><hr dir="auto" id="3d7e5f94-5dce-8084-a98a-d5b1edf52960"/><h2 class="" dir="auto" id="3d7e5f94-5dce-801d-a838-d17344729b24">4.3 讓色彩成為視覺主角</h2><p class="" dir="auto" id="3d7e5f94-5dce-800d-be3e-e7dabfacc7a5">如果黑色字體過於完整、厚重，可能會搶走彩色陰影的視覺焦點。</p><p class="" dir="auto" id="3d7e5f94-5dce-803d-b12c-eb72d7a331c0">因此：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8050-b54d-c0a8a38a7a04">鏤空字體<p class="" dir="auto" id="3d7e5f94-5dce-8010-8a90-d0404ad6a5d8">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-80e2-8ada-f22a7443badc">減少黑色重量</p><p class="" dir="auto" id="3d7e5f94-5dce-80cd-8cee-f5907203393c">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-80ce-a10f-d3c2a6d18906">增加呼吸感</p><p class="" dir="auto" id="3d7e5f94-5dce-80fd-879e-e99e7fe8e350">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-80fc-8fb1-c32bf5938dae">突出彩色陰影</p></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-800f-9c1f-e5d71500c686">可以將這個概念濃縮成一句話：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-80c2-a648-d5e28e4dd89a"><strong>「字體的空，是為了讓色彩的滿被看見。」</strong></blockquote><hr dir="auto" id="3d7e5f94-5dce-8041-8dd1-f670c6fa473b"/><h1 class="" dir="auto" id="3d7e5f94-5dce-800b-b439-fb5dfd0cf92f">五、MAKE MY 與 GO・HO・U・BI PARLOR 的品牌區隔</h1><p class="" dir="auto" id="3d7e5f94-5dce-806c-8f5c-d743176feca1">MAKE MY 背後的營運公司 Dancin' Diner 同時經營另一個水果甜點品牌：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8074-93c4-e5b240fd6c74"><strong>GO・HO・U・BI PARLOR</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-801a-b498-d4e124117c75">兩個品牌的產品具有一定程度的相似性，因此需要透過品牌定位與視覺設計進行區隔。</p><table class="simple-table" dir="ltr" id="3d7e5f94-5dce-80af-842b-d61fd0c557a0"><thead class="simple-table-header"><tr dir="ltr" id="3d7e5f94-5dce-802d-b7b2-ec37aff27c48"><th class="simple-table-header-color simple-table-header" id="uwg?">比較項目</th><th class="simple-table-header-color simple-table-header" id="&lt;F`q">MAKE MY</th><th class="simple-table-header-color simple-table-header" id="Otho">GO・HO・U・BI PARLOR</th></tr></thead><tbody><tr dir="ltr" id="3d7e5f94-5dce-803e-af2d-ce3608f76eca"><td class="" id="uwg?">品牌定位</td><td class="" id="&lt;F`q">年輕、活力、自由、客製化</td><td class="" id="Otho">精緻、優雅、自我犒賞</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80c3-ba0b-ce23fab0ad2f"><td class="" id="uwg?">視覺風格</td><td class="" id="&lt;F`q">普普風、街頭感、高彩度</td><td class="" id="Otho">簡約、留白、沉穩</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80a4-8bcb-f41f565e1e5a"><td class="" id="uwg?">LOGO 印象</td><td class="" id="&lt;F`q">鏤空字體、彩色陰影</td><td class="" id="Otho">優雅、簡約</td></tr><tr dir="ltr" id="3d7e5f94-5dce-8015-a923-d2f3a9b4863f"><td class="" id="uwg?">色彩</td><td class="" id="&lt;F`q">高彩度、鮮豔</td><td class="" id="Otho">沉穩、低調</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80b1-af4a-e8d7b089363d"><td class="" id="uwg?">字體印象</td><td class="" id="&lt;F`q">幾何、前衛、活潑</td><td class="" id="Otho">優雅、成熟</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80cb-9ded-e16ef918d77c"><td class="" id="uwg?">主要客群</td><td class="" id="&lt;F`q">10～20 多歲年輕族群</td><td class="" id="Otho">20 代後半以上、上班族</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80e4-a43f-c17a57f563ad"><td class="" id="uwg?">消費動機</td><td class="" id="&lt;F`q">好玩、好看、自由選擇</td><td class="" id="Otho">犒賞自己、享受品質</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80c4-80cd-f410284969fd"><td class="" id="uwg?">消費情境</td><td class="" id="&lt;F`q">逛街、邊走邊吃</td><td class="" id="Otho">下午茶、自我犒賞</td></tr><tr dir="ltr" id="3d7e5f94-5dce-8029-8188-dcc0fe9a45e7"><td class="" id="uwg?">品牌個性</td><td class="" id="&lt;F`q">活潑、年輕</td><td class="" id="Otho">精緻、成熟</td></tr></tbody></table><h3 class="" dir="auto" id="3d7e5f94-5dce-8001-afd8-f248544f01a1">核心觀念</h3><blockquote class="" dir="auto" id="3d7e5f94-5dce-80df-86af-c3335f9cc8b4"><strong>商品可以相似，但消費理由可以不同。</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-80d2-998e-f6c6e68f3ccc">這就是品牌透過視覺設計進行**市場區隔（Market Segmentation）**的案例。</p><hr dir="auto" id="3d7e5f94-5dce-80fa-9716-fc153f2b9336"/><h1 class="" dir="auto" id="3d7e5f94-5dce-806a-a05b-c1aa6bfe371d">六、視覺設計如何篩選客群</h1><p class="" dir="auto" id="3d7e5f94-5dce-80af-ae6c-fb50f541433d">品牌 LOGO 與色彩其實可以成為一種：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8011-be36-f94ba8ee28ee"><strong>「客群過濾器」</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-805b-a37e-ff553f7c40ce">消費者甚至還沒有仔細閱讀品牌介紹，就可能透過視覺判斷：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8021-81e2-f782a3923b60">「這是不是適合我的品牌？」</blockquote><table class="simple-table" dir="ltr" id="3d7e5f94-5dce-80d3-a992-c0a65b6e69ec"><thead class="simple-table-header"><tr dir="ltr" id="3d7e5f94-5dce-8066-9411-fb002b7a0f44"><th class="simple-table-header-color simple-table-header" id="IVi~">視覺元素</th><th class="simple-table-header-color simple-table-header" id="n[OJ">消費者感受</th><th class="simple-table-header-color simple-table-header" id="_v{U">容易吸引的客群</th></tr></thead><tbody><tr dir="ltr" id="3d7e5f94-5dce-805b-bba0-d4ab3235a874"><td class="" id="IVi~">高彩度色彩</td><td class="" id="n[OJ">活潑、年輕、有趣</td><td class="" id="_v{U">年輕族群</td></tr><tr dir="ltr" id="3d7e5f94-5dce-802c-a7e0-c560b0a3547e"><td class="" id="IVi~">普普風</td><td class="" id="n[OJ">潮流、個性、街頭</td><td class="" id="_v{U">喜歡新鮮感的人</td></tr><tr dir="ltr" id="3d7e5f94-5dce-8074-821b-c4112b56d5ef"><td class="" id="IVi~">鏤空字體</td><td class="" id="n[OJ">前衛、自由</td><td class="" id="_v{U">喜歡設計與潮流的人</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80f5-a9a5-fdb6e05abb05"><td class="" id="IVi~">大量留白</td><td class="" id="n[OJ">高級、安靜、精緻</td><td class="" id="_v{U">成熟消費者</td></tr><tr dir="ltr" id="3d7e5f94-5dce-8074-9bec-dab3cc6ba17d"><td class="" id="IVi~">優雅字體</td><td class="" id="n[OJ">品質、品味</td><td class="" id="_v{U">上班族、成熟族群</td></tr><tr dir="ltr" id="3d7e5f94-5dce-8079-93cc-eec102d39609"><td class="" id="IVi~">沉穩色調</td><td class="" id="n[OJ">安定、高級</td><td class="" id="_v{U">重視品質與氛圍的人</td></tr></tbody></table><h3 class="" dir="auto" id="3d7e5f94-5dce-80f3-a250-fc51ea4cb5f1">視覺篩選流程</h3><p class="" dir="auto" id="3d7e5f94-5dce-80d6-8f44-cdd64a373520"><strong>視覺風格</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-80a0-b5c8-de27327082e9">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-80a4-bfec-c0d95f591ebd"><strong>產生第一印象</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-80b9-b0f4-ecdbf9f21b4e">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-8097-8819-d9bba0b8e93e"><strong>消費者判斷「這是不是我的品牌？」</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-806c-8eda-c51f2df01828">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-80aa-b2d8-d6518a881b82"><strong>吸引符合定位的客群</strong></p><hr dir="auto" id="3d7e5f94-5dce-80a7-93a6-c4c86749a6c5"/><h1 class="" dir="auto" id="3d7e5f94-5dce-8058-a975-e61e1c0375ac">七、LOGO 的延展性與應用</h1><p class="" dir="auto" id="3d7e5f94-5dce-8057-b4ed-feb1662370f7">MAKE MY 的 LOGO 具有高度的應用彈性。</p><table class="simple-table" dir="ltr" id="3d7e5f94-5dce-80a9-82c2-cbbcf2540b88"><thead class="simple-table-header"><tr dir="ltr" id="3d7e5f94-5dce-8004-a703-d52bd14367c0"><th class="simple-table-header-color simple-table-header" id="hGl}">應用場景</th><th class="simple-table-header-color simple-table-header" id="TM^Y">設計方式</th><th class="simple-table-header-color simple-table-header" id="&lt;?vA">主要目的</th></tr></thead><tbody><tr dir="ltr" id="3d7e5f94-5dce-803e-be8e-c3cb89449d1d"><td class="" id="hGl}">海報</td><td class="" id="TM^Y">完整彩色 LOGO</td><td class="" id="&lt;?vA">創造視覺焦點</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80b4-9bec-fd8391908069"><td class="" id="hGl}">商品</td><td class="" id="TM^Y">搭配黑色圓形標籤</td><td class="" id="&lt;?vA">增加辨識度</td></tr><tr dir="ltr" id="3d7e5f94-5dce-8097-929a-da68580e99dc"><td class="" id="hGl}">制服</td><td class="" id="TM^Y">單色線條版本</td><td class="" id="&lt;?vA">保持識別度</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80c4-b7ff-db65df37d21d"><td class="" id="hGl}">帽子</td><td class="" id="TM^Y">簡化 LOGO</td><td class="" id="&lt;?vA">建立品牌一致性</td></tr><tr dir="ltr" id="3d7e5f94-5dce-807f-8e6f-fade0d73667d"><td class="" id="hGl}">T-shirt</td><td class="" id="TM^Y">單色圖形</td><td class="" id="&lt;?vA">增加實用性</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80eb-81d3-e4afe0b2dfea"><td class="" id="hGl}">包裝紙</td><td class="" id="TM^Y">延伸成 Pattern</td><td class="" id="&lt;?vA">建立品牌記憶</td></tr><tr dir="ltr" id="3d7e5f94-5dce-8003-b5c3-fc0fa4d2236f"><td class="" id="hGl}">提袋</td><td class="" id="TM^Y">重複排列 LOGO</td><td class="" id="&lt;?vA">增加品牌曝光</td></tr></tbody></table><h3 class="" dir="auto" id="3d7e5f94-5dce-80a4-aaa7-c8ce22f1e4c0">學習重點</h3><p class="" dir="auto" id="3d7e5f94-5dce-8006-926b-ca647131f81a">好的 LOGO 不應該只考慮：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-801e-819a-fe3ba5bea223"><strong>「放在設計稿上好不好看？」</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-8063-ac51-ccc245acb322">還必須思考：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8075-bb8c-d6fa1f8d05ad"><strong>「能不能縮小？能不能單色使用？能不能延伸成圖案？」</strong></blockquote><hr dir="auto" id="3d7e5f94-5dce-80ba-b332-f3fccede3e6e"/><h1 class="" dir="auto" id="3d7e5f94-5dce-8030-aad0-edc169549e08">八、品牌發展與停業因素</h1><p class="" dir="auto" id="3d7e5f94-5dce-8048-bd02-e61208cef0ee">MAKE MY LINKS UMEDA 約於 <strong>2019 年 11 月</strong>開幕。</p><p class="" dir="auto" id="3d7e5f94-5dce-80f4-932b-fde256496a56">這個時間點距離 COVID-19 疫情爆發非常接近。</p><h2 class="" dir="auto" id="3d7e5f94-5dce-805d-b526-c73288930f6e">8.1 疫情造成的影響</h2><p class="" dir="auto" id="3d7e5f94-5dce-80a1-b2a6-ceaec588da2c">MAKE MY 位於大阪梅田車站附近的 LINKS UMEDA。</p><p class="" dir="auto" id="3d7e5f94-5dce-803b-97fb-ee47b63e0dfa">其消費模式高度依賴：</p><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80e5-9b6c-de49207fad86"><li style="list-style-type:disc">商場人流</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80f5-a884-dbe6976442f0"><li style="list-style-type:disc">通勤族</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-806d-8330-fffee2ae6817"><li style="list-style-type:disc">觀光客</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8081-86b8-d8dc170d68c6"><li style="list-style-type:disc">逛街消費</li></ul><p class="" dir="auto" id="3d7e5f94-5dce-80c3-b30a-dcc4acb12a3f">疫情後，人流與消費行為受到重大影響。</p><hr dir="auto" id="3d7e5f94-5dce-806b-828d-cfe37b280a36"/><h2 class="" dir="auto" id="3d7e5f94-5dce-8097-b948-cd75a3641208">8.2 「邊走邊吃」產品屬性的問題</h2><p class="" dir="auto" id="3d7e5f94-5dce-80bd-b0ea-e0ea1e28876a">MAKE MY 的產品包括：</p><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8094-a85a-d55244ab6f25"><li style="list-style-type:disc">可麗餅</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8059-8681-dbed6b233efa"><li style="list-style-type:disc">果汁</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8003-96a8-c0374e5270a4"><li style="list-style-type:disc">水果甜點</li></ul><p class="" dir="auto" id="3d7e5f94-5dce-80c2-8a35-db0417bcba86">這些產品具有明顯的：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-80ad-8936-fc3534a322d6"><strong>邊走邊吃（食べ歩き）</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-80ea-bf1f-e107430fc8be">特性。</p><p class="" dir="auto" id="3d7e5f94-5dce-8015-8651-c5f992d80593">疫情期間的防疫規範與消費習慣改變，使這類產品受到衝擊。</p><hr dir="auto" id="3d7e5f94-5dce-80b0-b79e-cc2423701ef2"/><h2 class="" dir="auto" id="3d7e5f94-5dce-80b9-83d8-fcf230c2f613">8.3 嘗試轉型</h2><p class="" dir="auto" id="3d7e5f94-5dce-80dc-abb7-c4e0c99db4c0">營運公司曾嘗試將品牌轉型。</p><h3 class="" dir="auto" id="3d7e5f94-5dce-80fc-a9ab-f84198a76402">2021 年 10 月</h3><p class="" dir="auto" id="3d7e5f94-5dce-8047-bd64-c4e6d66e20b4">開設：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8078-a632-e6f474e3cd4f"><strong>MAKE MY Cafe</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-8067-bd42-d1eda474e403">從原本偏向：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8049-8293-ca4717dc191e">外帶型甜點店</blockquote><p class="" dir="auto" id="3d7e5f94-5dce-8098-a4ef-fe4210c226be">轉向：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8086-8f25-c831efc6f731">具有內用空間的咖啡廳</blockquote><p class="" dir="auto" id="3d7e5f94-5dce-80e3-98c7-e87b449ef4af">但最終仍未能長期維持。</p><h3 class="" dir="auto" id="3d7e5f94-5dce-8086-8876-f1a1a867a191">2024 年 6 月</h3><p class="" dir="auto" id="3d7e5f94-5dce-807f-926a-ea547cbf3f51">MAKE MY Cafe 最終宣布永久停業。</p><hr dir="auto" id="3d7e5f94-5dce-80ba-bd22-db160da9290f"/><h1 class="" dir="auto" id="3d7e5f94-5dce-80fa-988e-f60c1db2cb82">九、Dancin' Diner 的品牌轉型</h1><p class="" dir="auto" id="3d7e5f94-5dce-80c3-bfd6-ded42da48e1f">MAKE MY 背後的營運公司：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-805e-8262-d52451b8acaa"><strong>Dancin' Diner</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-80ff-b714-d85b39ab7da3">在疫情與市場變化後，經營重心逐漸轉向：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-806b-816c-c56bd28a8e64"><strong>肉類料理與牛肉相關餐飲</strong></blockquote><h2 class="" dir="auto" id="3d7e5f94-5dce-806c-b037-c9ef8e6b801b">主要品牌</h2><table class="simple-table" dir="ltr" id="3d7e5f94-5dce-80e5-939e-dcfc476a7dd0"><thead class="simple-table-header"><tr dir="ltr" id="3d7e5f94-5dce-8006-8d5d-ca4d13066031"><th class="simple-table-header-color simple-table-header" id="}OXm">類型</th><th class="simple-table-header-color simple-table-header" id="`yNs">品牌</th></tr></thead><tbody><tr dir="ltr" id="3d7e5f94-5dce-801b-b343-e88207115be3"><td class="" id="}OXm">燒肉／鍋物</td><td class="" id="`yNs">但馬屋</td></tr><tr dir="ltr" id="3d7e5f94-5dce-8050-8c0b-ca16ecfd4c63"><td class="" id="}OXm">燒肉</td><td class="" id="`yNs">焼肉の牛太 本陣、焼肉ジャパン</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80e6-92a2-d686483f15e0"><td class="" id="}OXm">鐵板燒</td><td class="" id="`yNs">博多天神ホルモン</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80ae-aee5-e8b6b399c3eb"><td class="" id="}OXm">牛排</td><td class="" id="`yNs">BLT STEAK OSAKA</td></tr><tr dir="ltr" id="3d7e5f94-5dce-80d6-876f-d03d81594f1b"><td class="" id="}OXm">高級和牛</td><td class="" id="`yNs">神戸牛石田、但馬屋 蔓萬、神戸牛ステーキ 村かみ</td></tr></tbody></table><h3 class="" dir="auto" id="3d7e5f94-5dce-8021-afda-f0afe86db66a">商業策略上的啟發</h3><p class="" dir="auto" id="3d7e5f94-5dce-801d-a0e5-eeed0b1ff93d">從企業發展可以看到：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-808a-875a-f05efa10fbd1"><strong>當大環境發生重大變化時，企業可能會選擇收掉非核心品牌，把資源集中到更穩定的核心事業。</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-802a-927f-e1f956c3442f">這可以視為一種：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8050-aab6-c80e0c32d44f"><strong>「斷尾求生」的商業決策。</strong></blockquote><hr dir="auto" id="3d7e5f94-5dce-80d7-84c3-e6a1c91041df"/><h1 class="" dir="auto" id="3d7e5f94-5dce-80cd-ba99-d67f4f412539">十、案例學習重點</h1><h2 class="" dir="auto" id="3d7e5f94-5dce-80c5-b9da-e6d52de05d85">10.1 色彩可以承載品牌意義</h2><p class="" dir="auto" id="3d7e5f94-5dce-80af-8a0e-e8cd8fcd9d23">MAKE MY 並不是單純使用大量顏色來讓畫面變漂亮。</p><p class="" dir="auto" id="3d7e5f94-5dce-80b8-879d-cbe60322c820">而是將：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8026-9d8a-c3f39c801b4e">水果的多樣色彩<p class="" dir="auto" id="3d7e5f94-5dce-80f0-afa4-d10e56069799">＋</p><p class="" dir="auto" id="3d7e5f94-5dce-80e7-8706-eb77ebc8652e">顧客自由選擇</p><p class="" dir="auto" id="3d7e5f94-5dce-8071-bd67-d8a868d7fd8a">＋</p><p class="" dir="auto" id="3d7e5f94-5dce-80f1-9ac6-e611c1260942">自己的個人色彩</p></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-80a7-8df3-f162f7f11b59">轉化成 LOGO 的視覺語言。</p><h3 class="" dir="auto" id="3d7e5f94-5dce-807b-84f4-eeed1da0cf47">學習重點</h3><blockquote class="" dir="auto" id="3d7e5f94-5dce-8087-a612-ca83b3a1652e"><strong>好的色彩設計，不只是好看，而是能夠說故事。</strong></blockquote><hr dir="auto" id="3d7e5f94-5dce-806d-8aae-cbc6acf68836"/><h2 class="" dir="auto" id="3d7e5f94-5dce-8083-a217-d0f7c3556223">10.2 字體對比創造視覺張力</h2><p class="" dir="auto" id="3d7e5f94-5dce-80af-a1b8-f5fb742fb3e4">透過：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8091-bd67-c167b3f55797">幾何方正的主標<p class="" dir="auto" id="3d7e5f94-5dce-809e-a896-cc182544634c">＋</p><p class="" dir="auto" id="3d7e5f94-5dce-80fc-b368-c385b402ea0f">柔和流暢的手寫副標</p></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-80d4-acbd-f0829960ea60">形成鮮明對比。</p><p class="" dir="auto" id="3d7e5f94-5dce-80ca-ab7e-c2873071be6e">這讓品牌同時具備：</p><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8016-ad63-e0514775c5af"><li style="list-style-type:disc">現代感</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80c2-8edf-df0959ee41dc"><li style="list-style-type:disc">街頭感</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-805c-9382-e504483f0ba4"><li style="list-style-type:disc">親切感</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80dc-a756-da4c8b41b028"><li style="list-style-type:disc">甜點品牌的柔和感</li></ul><hr dir="auto" id="3d7e5f94-5dce-80d5-b152-c191480b0c11"/><h2 class="" dir="auto" id="3d7e5f94-5dce-808c-ad2e-dab56ad6eec8">10.3 「空白」也是設計元素</h2><p class="" dir="auto" id="3d7e5f94-5dce-8007-a07a-c1f008d338b8">MAKE MY 很值得研究的一點是：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-80c9-a0f5-d89174a1becc"><strong>不是把字體填滿，而是刻意留下空間。</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-803a-81c9-fe439096af67">鏤空與缺少部分筆畫可以：</p><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-803d-abfe-d665415ed8b7"><li style="list-style-type:disc">減輕字體重量</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8016-9b31-f8466533faad"><li style="list-style-type:disc">增加呼吸感</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8085-be4c-f5763e87a7f7"><li style="list-style-type:disc">突出彩色陰影</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-800b-ad3c-eb6585b3c66d"><li style="list-style-type:disc">創造未完成感</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80c5-8f27-c1594baad325"><li style="list-style-type:disc">增加年輕與前衛感</li></ul><hr dir="auto" id="3d7e5f94-5dce-801a-a2a0-d761e94010f5"/><h2 class="" dir="auto" id="3d7e5f94-5dce-8042-8007-eeebea5be710">10.4 LOGO 必須考慮實際應用</h2><p class="" dir="auto" id="3d7e5f94-5dce-8037-a702-e06ddd83f4d9">品牌識別設計不能只考慮 LOGO 本身。</p><p class="" dir="auto" id="3d7e5f94-5dce-806b-9905-eee08d41109e">還需要思考：</p><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8093-8e80-d0de211a6421"><li style="list-style-type:disc">包裝</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8073-b7f4-fe678e38b7be"><li style="list-style-type:disc">制服</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80f7-baf3-d0e4b3bce585"><li style="list-style-type:disc">提袋</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80ef-89ba-ecfd05248312"><li style="list-style-type:disc">海報</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-804f-9c5a-ea80776ed8c5"><li style="list-style-type:disc">社群媒體</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80af-8f43-f1c3665841b8"><li style="list-style-type:disc">商品</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-8049-b9f6-dc4d806b1c85"><li style="list-style-type:disc">數位介面</li></ul><p class="" dir="auto" id="3d7e5f94-5dce-80e4-bfbe-d0014471279b">也就是：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-80ec-84bd-d5257d712707"><strong>LOGO → 延伸 → 建立完整的品牌視覺系統</strong></blockquote><hr dir="auto" id="3d7e5f94-5dce-80b5-8f4d-fc1e700adb16"/><h1 class="" dir="auto" id="3d7e5f94-5dce-804e-b9fc-fccb42b1de5d">十一、總結</h1><p class="" dir="auto" id="3d7e5f94-5dce-808c-9ac4-f12f326be5b3">MAKE MY 是一個很適合研究：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-8049-bd60-d726cee35d81"><strong>「視覺設計如何服務品牌策略」</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-807d-b278-e8f6b9b0acfe">的案例。</p><p class="" dir="auto" id="3d7e5f94-5dce-80bf-9b85-efc493b51d8e">它並不是單純設計一個醒目的 LOGO，而是將：</p><p class="" dir="auto" id="3d7e5f94-5dce-80a1-bae6-ced670a4b163"><strong>品牌定位</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-8066-8668-ddc43344a2a2">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-8087-8a41-e9d8ef617509"><strong>目標客群</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-80b0-b050-c78f4ff3142c">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-80e4-844c-c7c547e6fde6"><strong>產品特色</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-80af-9537-d7c58004e6d4">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-800e-903b-fc2457ad6be6"><strong>色彩概念</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-8014-af62-c6b6cff7d87f">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-8014-bd13-d47af25c4cb4"><strong>字體設計</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-80eb-93b5-e92b09ff21f7">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-80c1-ba9f-e4b759a631c3"><strong>視覺識別</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-801d-a520-d0e7eba6b46e">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-801b-9597-cfa80e431737"><strong>包裝與實體應用</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-80f6-b6d8-ef5ceb43ae1e">↓</p><p class="" dir="auto" id="3d7e5f94-5dce-80e4-8008-e3c54c1f71c4"><strong>市場區隔</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-80a3-8238-eb18c7b7ed22">串聯成一套完整的品牌邏輯。</p><hr dir="auto" id="3d7e5f94-5dce-80b8-8b99-c97daaad496f"/><h2 class="" dir="auto" id="3d7e5f94-5dce-8092-83ff-e307604b7292">核心關鍵字</h2><blockquote class="" dir="auto" id="3d7e5f94-5dce-80d8-882a-f5083fbc3ac1"><strong>色彩 × 鏤空 × 自我 × 客製化 × 年輕 × 市場區隔 × 視覺延展</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-80fd-99d4-e0d8a8d4b342">其中最值得記住的概念是：</p><blockquote class="" dir="auto" id="3d7e5f94-5dce-80f3-a3f4-ca739c3efbbc"><strong>「品牌提供框架，消費者填入自己的色彩。」</strong></blockquote><p class="" dir="auto" id="3d7e5f94-5dce-800c-bce3-c72c133949a0">因此：</p><p class="" dir="auto" id="3d7e5f94-5dce-80b3-abef-e8deac1cb302"><strong>鏤空字體 → 提供框架</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-801d-8efc-e36bc7189e2d"><strong>彩色陰影 → 提供色彩</strong></p><p class="" dir="auto" id="3d7e5f94-5dce-80cc-809e-f1243c53118c"><strong>顧客選擇 → 完成自己的 MAKE MY</strong></p><hr dir="auto" id="3d7e5f94-5dce-8069-9e00-cab54ce6b21e"/><h1 class="" dir="auto" id="3d7e5f94-5dce-8017-95d8-f53d8c38cac8">十二、心得</h1><p class="" dir="auto" id="3d7e5f94-5dce-8016-a98a-ea6d5250970f">透過與AI的對話，我了解到關於整個品牌的理念和LOGO的設計，背後有很多的因素，不只是因為好看而製作，而是針對客群和評估公司其他品牌後再思考如何創新和避免同公司競爭。當然利用AI我省去很多整理和梳理想法的時間，不過沒有購買pro的使用者就要想辦法在對話次數內製作圖片和問問題。</p><hr dir="auto" id="3d7e5f94-5dce-8025-9b6e-fd07155fd723"/><h1 class="" dir="auto" id="3d7e5f94-5dce-808c-8e70-f61e2e606e5f">十三、生成圖卡</h1><figure class="image" data-notion-image="MAKE%20MY%20%E5%93%81%E7%89%8C%20LOGO%20%E8%A8%AD%E8%A8%88%E8%A7%A3%E6%9E%90/ChatGPT_Image_2026%E5%B9%B49%E6%9C%8810%E6%97%A5_%E4%B8%8B%E5%8D%8804_39_11.png" dir="ltr" id="3d7e5f94-5dce-802d-93a8-c55a8fc58c0f"><a href="MAKE%20MY%20%E5%93%81%E7%89%8C%20LOGO%20%E8%A8%AD%E8%A8%88%E8%A7%A3%E6%9E%90/ChatGPT_Image_2026%E5%B9%B49%E6%9C%8810%E6%97%A5_%E4%B8%8B%E5%8D%8804_39_11.png"><img src="MAKE%20MY%20%E5%93%81%E7%89%8C%20LOGO%20%E8%A8%AD%E8%A8%88%E8%A7%A3%E6%9E%90/ChatGPT_Image_2026%E5%B9%B49%E6%9C%8810%E6%97%A5_%E4%B8%8B%E5%8D%8804_39_11.png" style="width:703.9874877929688px"/></a></figure><h3 class="" dir="auto" id="3d7e5f94-5dce-809a-90b5-c48b2820cdb7">原始 AI 對話</h3><p class="" dir="auto" id="3d7e5f94-5dce-8012-bd68-db5197e52fc7"><a href="https://share.gemini.google/jvlYUfK2KAfO">Gemini｜MAKE MY 品牌 LOGO 設計解析</a></p><h3 class="" dir="auto" id="3d7e5f94-5dce-802f-bc25-daeb9d008809">參考資料</h3><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-80d2-bd6b-edc72fa7e428"><li style="list-style-type:disc">《日本好LOGO研究室》</li></ul><ul class="bulleted-list" dir="auto" id="3d7e5f94-5dce-804f-9807-dc91880cc090"><li style="list-style-type:disc">MAKE MY LINKS UMEDA 品牌案例</li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
