@@ -1,0 +1,822 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>色彩搭配與字體探索｜AI 共學紀錄</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="整理馬卡龍配色的色彩學基礎、視覺特色、生活應用與相關設計觀察。" name="description"/><style>
+.ai-learning-return{position:fixed!important;right:18px!important;bottom:18px!important;z-index:999999!important;display:inline-flex!important;align-items:center!important;gap:8px!important;padding:10px 16px!important;border:2px solid #bd668b!important;border-radius:999px!important;background:#fffafc!important;color:#8f315c!important;text-decoration:none!important;font-family:'Zen Maru Gothic','Noto Sans TC',sans-serif!important;font-size:14px!important;font-weight:900!important;line-height:1.4!important;box-shadow:3px 4px 0 #dca1bc!important;transition:transform .2s,background .2s!important}
+.ai-learning-return:hover{background:#fff2bc!important;transform:translateY(-3px)!important}
+@media(max-width:600px){.ai-learning-return{right:10px!important;bottom:10px!important;padding:8px 12px!important;font-size:12px!important}}
+</style></head><body><a aria-label="返回個人作品集的 AI 共學區" class="ai-learning-return" href="../../index.html#ai-learning">← 返回 AI 共學</a><article class="page sans" id="30be5f94-5dce-8217-a0c0-016c83ea8407"><header><h1 class="page-title" dir="auto">馬卡龍配色重點整理</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody></tbody></table></header><div class="page-body"><h1 class="" dir="auto" id="3e5e5f94-5dce-8173-a868-f5b09e43ec9a">馬卡龍配色｜色彩特色、生活應用與流行趨勢整理</h1><blockquote class="" dir="auto" id="3e5e5f94-5dce-8146-9795-c37375fb4a46"><a href="https://chatgpt.com/share/6ab5190d-cd38-83ee-a847-9afa38a4e43c?ogimg=plain">GPT對話連結</a></blockquote><hr dir="auto" id="3e5e5f94-5dce-8130-bf92-d1843b3a2772"/><h2 class="" dir="auto" id="3e5e5f94-5dce-8146-90ba-d038455a5be7">目錄</h2><ol class="numbered-list" dir="auto" id="3e5e5f94-5dce-8129-a1ad-e91a2823cf5c" start="1" type="1"><li>色彩學基礎</li></ol><ol class="numbered-list" dir="auto" id="3e5e5f94-5dce-8189-ba83-d7d35e680b3a" start="2" type="1"><li>什麼是馬卡龍配色</li></ol><ol class="numbered-list" dir="auto" id="3e5e5f94-5dce-818b-9f72-fe2c7a53ec2d" start="3" type="1"><li>馬卡龍色的六個重點特色</li></ol><ol class="numbered-list" dir="auto" id="3e5e5f94-5dce-818e-9ade-d1f9c02d68d7" start="4" type="1"><li>馬卡龍配色的組成方式</li></ol><ol class="numbered-list" dir="auto" id="3e5e5f94-5dce-8181-a418-e58ce268f8e2" start="5" type="1"><li>名稱的由來</li></ol><ol class="numbered-list" dir="auto" id="3e5e5f94-5dce-819e-9b3a-ef2925ce4e15" start="6" type="1"><li>生活中的馬卡龍配色</li></ol><ol class="numbered-list" dir="auto" id="3e5e5f94-5dce-81c7-9e0b-ce52931ff47f" start="7" type="1"><li>為什麼咖啡廳與甜點常使用馬卡龍色</li></ol><ol class="numbered-list" dir="auto" id="3e5e5f94-5dce-8151-9b0b-f0a054683ca8" start="8" type="1"><li>其他生活用品為什麼使用馬卡龍色</li></ol><ol class="numbered-list" dir="auto" id="3e5e5f94-5dce-8167-80a6-d1b3d348c56c" start="9" type="1"><li>極簡風與黑白灰的流行</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3e5e5f94-5dce-81e0-9745-fb36b5767c16" start="10" type="1"><li>千禧年鮮豔色、極簡風與馬卡龍色的關係</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3e5e5f94-5dce-8120-bfa7-e5e2403e0e4b" start="11" type="1"><li>馬卡龍色與極簡風的比較</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3e5e5f94-5dce-81a9-b337-d2eeadd57f75" start="12" type="1"><li>圖卡區</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3e5e5f94-5dce-811a-98f9-d012756d3016" start="13" type="1"><li>心得區</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3e5e5f94-5dce-8105-8a68-f49b6e3d4560" start="14" type="1"><li>一句話總結</li></ol><hr dir="auto" id="3e5e5f94-5dce-8174-beae-c3fc06b840f0"/><h1 class="" dir="auto" id="3e5e5f94-5dce-81f1-914f-e8991f487c93">1. 色彩學基礎</h1><p class="" dir="auto" id="3e5e5f94-5dce-8143-ba37-cc145eb5e6d6">在理解馬卡龍配色之前，先了解幾個基本的色彩學名詞。</p><h2 class="" dir="auto" id="3e5e5f94-5dce-8166-bdad-fc8793d6686b">1.1 色相 Hue</h2><p class="" dir="auto" id="3e5e5f94-5dce-8135-9900-e94fd0e4e73d"><strong>色相就是「這是什麼顏色」。</strong></p><p class="" dir="auto" id="3e5e5f94-5dce-81d8-9656-df742e7886e3">例如：</p><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81d7-9820-f71678d76526"><li style="list-style-type:disc">紅色</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81e2-b314-d87651c744e5"><li style="list-style-type:disc">橘色</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8179-a8df-c6583f30c383"><li style="list-style-type:disc">黃色</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-815a-b24e-f8dc41433778"><li style="list-style-type:disc">綠色</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81f3-b743-f7ef13d9f2e3"><li style="list-style-type:disc">藍色</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-813a-a8f4-c63861611082"><li style="list-style-type:disc">紫色</li></ul><p class="" dir="auto" id="3e5e5f94-5dce-8101-bc35-fa3ed6cc8d0d">可以把色相想成彩色圓環上的不同位置。</p><hr dir="auto" id="3e5e5f94-5dce-816b-b3c9-f62c7c5db07c"/><h2 class="" dir="auto" id="3e5e5f94-5dce-81d8-ad63-e814c8618f64">1.2 明度 Value / Lightness</h2><p class="" dir="auto" id="3e5e5f94-5dce-81b0-9758-c20c7d45b5cb"><strong>明度就是「顏色有多亮或多暗」。</strong></p><p class="" dir="auto" id="3e5e5f94-5dce-818b-aa1b-e2909bdab6f1">例如同樣是藍色：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81fa-846a-e6d27db0a831">深藍 → 藍 → 淡藍</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-81db-88ff-f9b65323cf7c">深藍的明度較低，淡藍的明度較高。</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-8110-8763-d09a22de4ee3"><strong>明度高 = 看起來比較亮</strong><p class="" dir="auto" id="3e5e5f94-5dce-811b-bdd6-c5c94508ffe7"><strong>明度低 = 看起來比較暗</strong></p></blockquote><hr dir="auto" id="3e5e5f94-5dce-81ea-95a4-e3c78da635eb"/><h2 class="" dir="auto" id="3e5e5f94-5dce-81d5-903d-d8a43b7c8140">1.3 飽和度 Saturation</h2><p class="" dir="auto" id="3e5e5f94-5dce-8148-b803-c476cd335fc8"><strong>飽和度就是「顏色有多鮮豔」。</strong></p><p class="" dir="auto" id="3e5e5f94-5dce-8143-a6c2-cf72c767af32">例如：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-8174-97f5-c777168984cd">鮮豔紅 → 柔和紅 → 灰紅</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8187-81ef-fccf542690b2">飽和度越高，顏色通常越鮮明、強烈；飽和度越低，顏色會比較灰、柔和。</p><h3 class="" dir="auto" id="3e5e5f94-5dce-8132-8561-f5f9a3b690aa">注意</h3><p class="" dir="auto" id="3e5e5f94-5dce-8100-a040-f91e53a06c80">日常設計中常把「彩度」和「飽和度」混用；較嚴謹的色彩學中兩者並不完全相同。初學時可以先把它們理解為「顏色有多鮮豔」的相關概念。</p><hr dir="auto" id="3e5e5f94-5dce-81f5-b58d-c5d359b38346"/><h2 class="" dir="auto" id="3e5e5f94-5dce-81bd-a25b-ddca4f8be60e">1.4 Tint、Shade、Tone</h2><table class="simple-table" dir="ltr" id="3e5e5f94-5dce-8127-9262-ff6e90224491"><thead class="simple-table-header"><tr dir="ltr" id="3e5e5f94-5dce-81cd-bd6a-e6c459ca55b4"><th class="simple-table-header-color simple-table-header" id="OKtT">名稱</th><th class="simple-table-header-color simple-table-header" id="e;WB">簡單理解</th><th class="simple-table-header-color simple-table-header" id="pEKZ">視覺效果</th></tr></thead><tbody><tr dir="ltr" id="3e5e5f94-5dce-8140-851a-f555e3cfa468"><td class="" id="OKtT"><strong>Tint</strong></td><td class="" id="e;WB">加白</td><td class="" id="pEKZ">顏色變淡、變亮</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8170-ac68-e482fd5612e6"><td class="" id="OKtT"><strong>Shade</strong></td><td class="" id="e;WB">加黑</td><td class="" id="pEKZ">顏色變深</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8100-8056-f5600d85bc5d"><td class="" id="OKtT"><strong>Tone</strong></td><td class="" id="e;WB">加灰</td><td class="" id="pEKZ">顏色變柔和、偏灰</td></tr></tbody></table><p class="" dir="auto" id="3e5e5f94-5dce-8183-aaea-cd7a6477409a">馬卡龍色經常具有明顯的 <strong>Tint（加白）</strong> 特徵。</p><p class="" dir="auto" id="3e5e5f94-5dce-8117-9f63-fd42b8e9a62b">例如：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-8156-bf8e-f4e336df37a6">紅色 + 白色 → 粉紅色<p class="" dir="auto" id="3e5e5f94-5dce-813c-aa3f-f2083828501c">藍色 + 白色 → 淡藍色</p><p class="" dir="auto" id="3e5e5f94-5dce-8173-9c74-d5e0c7e34fd9">紫色 + 白色 → 薰衣草紫</p></blockquote><hr dir="auto" id="3e5e5f94-5dce-815b-9d37-c09f12924f07"/><h2 class="" dir="auto" id="3e5e5f94-5dce-815c-9c6a-e885a7408564">1.5 暖色與冷色</h2><table class="simple-table" dir="ltr" id="3e5e5f94-5dce-8178-8bd0-ccee5e2ab5d7"><thead class="simple-table-header"><tr dir="ltr" id="3e5e5f94-5dce-81f5-9e21-c5b5ceef8d4e"><th class="simple-table-header-color simple-table-header" id="=BgG">類型</th><th class="simple-table-header-color simple-table-header" id="LbEx">常見色彩</th><th class="simple-table-header-color simple-table-header" id="&lt;sJM">常見視覺聯想</th></tr></thead><tbody><tr dir="ltr" id="3e5e5f94-5dce-8154-a32b-c0e35afbea06"><td class="" id="=BgG"><strong>暖色</strong></td><td class="" id="LbEx">紅、橘、黃</td><td class="" id="&lt;sJM">溫暖、活潑、熱情</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8188-8198-d57e4ae94464"><td class="" id="=BgG"><strong>冷色</strong></td><td class="" id="LbEx">藍、綠、紫</td><td class="" id="&lt;sJM">清爽、安靜、冷靜</td></tr></tbody></table><p class="" dir="auto" id="3e5e5f94-5dce-8104-a639-eccbcbc96ef0">同一個色相也可能有冷暖差異，例如偏橘的紅通常比偏紫的紅更暖。</p><hr dir="auto" id="3e5e5f94-5dce-812d-9b18-e7c98e373b65"/><h1 class="" dir="auto" id="3e5e5f94-5dce-816a-8167-e20630c2c9e3">2. 什麼是馬卡龍配色</h1><p class="" dir="auto" id="3e5e5f94-5dce-81cd-9119-f62418f45aab"><strong>馬卡龍配色不是一套非常嚴格的正式色彩標準，而是設計中常用來描述一種色彩風格的名稱。</strong></p><p class="" dir="auto" id="3e5e5f94-5dce-81e8-a985-fc5eb00936ed">它通常具有：</p><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81b7-b8cb-d3dbf5814442"><li style="list-style-type:disc">高明度</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8135-afe7-c8f0ac847f93"><li style="list-style-type:disc">低～中低飽和度</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8167-a9ec-fa7567cb5414"><li style="list-style-type:disc">柔和的色彩</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-819e-b88c-c6658d7ec95a"><li style="list-style-type:disc">多種淡色搭配</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8184-8ee3-c0b2a10d9e29"><li style="list-style-type:disc">不同色相之間具有相近的明度與鮮豔程度</li></ul><p class="" dir="auto" id="3e5e5f94-5dce-81c4-a725-ce58a12b50a0">常見顏色包括：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81ad-965b-f8e0fdf14b77">粉紅、淡藍、薄荷綠、淡紫、奶油黃、蜜桃色等。</blockquote><h3 class="" dir="auto" id="3e5e5f94-5dce-8147-8444-fc54a3572f15">最簡單的理解</h3><blockquote class="" dir="auto" id="3e5e5f94-5dce-814f-9db5-c9960454064a"><strong>馬卡龍色 = 明亮 + 柔和 + 低飽和 + 多種淡色和諧搭配</strong></blockquote><hr dir="auto" id="3e5e5f94-5dce-811f-a0d0-e28d001b0710"/><h1 class="" dir="auto" id="3e5e5f94-5dce-8105-8872-c6b59b0cb7e8">3. 馬卡龍色的六個重點特色</h1><h2 class="" dir="auto" id="3e5e5f94-5dce-8189-a613-f49a99c89c95">3.1 明度高</h2><p class="" dir="auto" id="3e5e5f94-5dce-814d-a1b6-d74d7df77a9b">馬卡龍色通常明亮、輕盈。</p><p class="" dir="auto" id="3e5e5f94-5dce-8152-a3bf-fd87e44879a7">例如：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81b6-b39a-f61179b30153">深藍 → 淡藍<p class="" dir="auto" id="3e5e5f94-5dce-81ca-9093-d1d092ee72e0">深紫 → 薰衣草紫</p><p class="" dir="auto" id="3e5e5f94-5dce-8156-833a-fbac34dc49da">深紅 → 粉紅</p></blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8186-96e6-f96269999655">所以整體較少大量使用非常深的顏色。</p><hr dir="auto" id="3e5e5f94-5dce-817d-9b18-f0ef0e5ede9a"/><h2 class="" dir="auto" id="3e5e5f94-5dce-81d0-9783-deb5806c96aa">3.2 飽和度偏低～中低</h2><p class="" dir="auto" id="3e5e5f94-5dce-81d2-8bed-f554aac66c10">馬卡龍色通常不追求強烈、刺眼的色彩。</p><p class="" dir="auto" id="3e5e5f94-5dce-8115-a580-cd7fc2a9402f">重點是：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81a5-a619-cbc36c1880d5"><strong>有顏色，但不要太刺激。</strong></blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8161-9a85-da6eb27168b1">因此容易產生柔和、舒服的感覺。</p><hr dir="auto" id="3e5e5f94-5dce-8121-ab59-d6b310ec53ae"/><h2 class="" dir="auto" id="3e5e5f94-5dce-81b1-bdb8-db2c2736978f">3.3 常具有 Tint（加白）的效果</h2><p class="" dir="auto" id="3e5e5f94-5dce-81df-acc1-c2f92686b53a">很多典型馬卡龍色可以想成：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81f5-8193-e38fa69e55b4"><strong>原本的色彩 + 白色</strong></blockquote><p class="" dir="auto" id="3e5e5f94-5dce-81fd-b466-c0ecf6ef9a15">例如：</p><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8169-9ce2-c15efef9c7de"><li style="list-style-type:disc">紅 + 白 → 粉紅</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8182-b20b-d62e38dd2818"><li style="list-style-type:disc">藍 + 白 → 淡藍</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81fd-981c-e10278d08c58"><li style="list-style-type:disc">綠 + 白 → 薄荷綠</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8194-8a6e-c25b8647f0a7"><li style="list-style-type:disc">紫 + 白 → 薰衣草紫</li></ul><hr dir="auto" id="3e5e5f94-5dce-8161-a5ae-fed70bb31cd7"/><h2 class="" dir="auto" id="3e5e5f94-5dce-81d6-85e4-de3c4147a856">3.4 可以有很多不同色相</h2><p class="" dir="auto" id="3e5e5f94-5dce-815c-bf40-e0636e3af7cb">馬卡龍配色不代表「全部都是粉紅色」。</p><p class="" dir="auto" id="3e5e5f94-5dce-81aa-8682-fe4155caed46">例如：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-8125-b4c0-c781d1183b91">粉紅 + 淡藍 + 淡紫 + 薄荷綠 + 奶油黃</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8174-8e69-f9cca8e20675">雖然色相不同，但如果明度和飽和度接近，就能形成和諧的馬卡龍配色。</p><hr dir="auto" id="3e5e5f94-5dce-81ff-95e7-fc0e6794ea58"/><h2 class="" dir="auto" id="3e5e5f94-5dce-815c-aed7-f8f61d84a579">3.5 通常不使用非常強烈的明度對比</h2><p class="" dir="auto" id="3e5e5f94-5dce-81e2-8e6c-e1655652f280">例如：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-819e-a017-f790fbd55568">黑 + 粉紅</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8149-a5eb-db390f9b4255">粉紅本身可以是馬卡龍色，但黑色會產生強烈對比，使整體視覺變得更有戲劇性。</p><p class="" dir="auto" id="3e5e5f94-5dce-81e6-85ee-c304c59696a9">相較之下：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81fa-86df-cbbdb665194e">奶油白 + 粉紅 + 淡藍 + 淡紫</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8175-af8f-e12f0b3a8335">更接近典型的馬卡龍感。</p><hr dir="auto" id="3e5e5f94-5dce-8146-8e58-d71937d01656"/><h2 class="" dir="auto" id="3e5e5f94-5dce-8121-9eec-d2d90ce0b783">3.6 整體感覺輕、甜、柔</h2><p class="" dir="auto" id="3e5e5f94-5dce-81bd-a144-fae434c2a32c">常見的視覺聯想包括：</p><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81ef-8cd2-cecbf8fe5f68"><li style="list-style-type:disc">甜美</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8138-a11d-fb1872baa11f"><li style="list-style-type:disc">可愛</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8143-a5c9-c627aef0582b"><li style="list-style-type:disc">輕盈</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81d0-9684-fb70fe1f9d9a"><li style="list-style-type:disc">柔軟</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8167-a26e-cd72de881623"><li style="list-style-type:disc">清新</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-811f-9a3e-c0c6d7bbc5a0"><li style="list-style-type:disc">療癒</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8110-b587-e1729a447779"><li style="list-style-type:disc">精緻</li></ul><p class="" dir="auto" id="3e5e5f94-5dce-81d6-b87b-d7b40ece5c23">但馬卡龍色也可以透過灰藍、淡鼠尾草綠、灰紫等顏色，做出較成熟或清冷的風格。</p><hr dir="auto" id="3e5e5f94-5dce-811f-9ea6-f7fa3ac5c191"/><h1 class="" dir="auto" id="3e5e5f94-5dce-8198-9f1b-de090cf535ca">4. 馬卡龍配色的組成方式</h1><p class="" dir="auto" id="3e5e5f94-5dce-81f8-a042-d4f274e3aaeb">馬卡龍配色大致可以分成兩種常見方式。</p><h2 class="" dir="auto" id="3e5e5f94-5dce-8135-8d51-df2894d2d17e">4.1 同色系馬卡龍</h2><p class="" dir="auto" id="3e5e5f94-5dce-81d5-9ae4-df9037fe473e">使用同一色相附近的不同明度與濃淡。</p><p class="" dir="auto" id="3e5e5f94-5dce-816e-9871-c664d30a05fd">例如：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81eb-9812-cb89b1968359">淡紫 → 薰衣草紫 → 粉紫 → 白紫</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-81ee-9c12-f8d090ddbef3">特點是統一、柔和。</p><hr dir="auto" id="3e5e5f94-5dce-81db-9d36-e0ffbe053c0a"/><h2 class="" dir="auto" id="3e5e5f94-5dce-812a-b81a-c567260e0fde">4.2 多色馬卡龍</h2><p class="" dir="auto" id="3e5e5f94-5dce-8133-971f-fdefa8b02f2f">使用多種不同色相，但控制它們的明度與飽和度。</p><p class="" dir="auto" id="3e5e5f94-5dce-81d0-a4d3-da9ab73ebb43">例如：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-8197-b4e9-e5d570247bd3">粉紅 + 淡藍 + 薄荷綠 + 淡紫 + 奶油黃</blockquote><h3 class="" dir="auto" id="3e5e5f94-5dce-8100-ae42-f699c936e54d">核心原理</h3><blockquote class="" dir="auto" id="3e5e5f94-5dce-81f8-a255-ef3c5327f3ad"><strong>色相可以不同，但明度與飽和度最好彼此接近。</strong></blockquote><p class="" dir="auto" id="3e5e5f94-5dce-814c-9e48-d1b375c6e362">這就是馬卡龍配色能夠「顏色很多，卻不凌亂」的重要原因。</p><hr dir="auto" id="3e5e5f94-5dce-81d4-ba32-d2586d8109a9"/><h1 class="" dir="auto" id="3e5e5f94-5dce-81a6-9f16-e676dc985db9">5. 名稱的由來</h1><p class="" dir="auto" id="3e5e5f94-5dce-81b0-94c7-c07b1b49b5e0">「馬卡龍配色」的名稱來自甜點 <strong>Macaron（馬卡龍）</strong>。</p><p class="" dir="auto" id="3e5e5f94-5dce-81be-8eb4-fc78609b84ab">馬卡龍甜點經常使用：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81ee-a73c-fad90aff4050">粉紅、淡藍、淡黃、淡綠、淡紫等柔和色彩。</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8195-8099-e38dc4eae3fb">將不同顏色的馬卡龍放在一起，就會形成：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-813e-b123-cd8742229082"><strong>粉嫩、明亮、柔和、多彩的視覺印象。</strong></blockquote><p class="" dir="auto" id="3e5e5f94-5dce-81c5-b3ef-c6b348f7c54c">因此設計界借用馬卡龍甜點的形象，將類似的色彩風格稱為：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-814c-a02e-cae55b8165d7"><strong>馬卡龍色 / 馬卡龍配色</strong></blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8175-b853-c12aa5b2341e">所以它比較接近一個<strong>設計風格名稱</strong>，而不是嚴格固定的色彩系統。</p><hr dir="auto" id="3e5e5f94-5dce-8194-ab61-edacda804825"/><h1 class="" dir="auto" id="3e5e5f94-5dce-8197-a622-e67c0cf05201">6. 生活中的馬卡龍配色</h1><p class="" dir="auto" id="3e5e5f94-5dce-8113-8570-f0a5bd73a447">馬卡龍配色其實很常出現在日常生活中。</p><table class="simple-table" dir="ltr" id="3e5e5f94-5dce-8152-96ad-eca90afce9cd"><thead class="simple-table-header"><tr dir="ltr" id="3e5e5f94-5dce-810f-88b8-c4a484783d5f"><th class="simple-table-header-color simple-table-header" id="nHOQ">生活用品</th><th class="simple-table-header-color simple-table-header" id="^`k^">常見配色</th><th class="simple-table-header-color simple-table-header" id="@QY`">帶來的感覺</th></tr></thead><tbody><tr dir="ltr" id="3e5e5f94-5dce-812b-9991-e0eb6ce22b68"><td class="" id="nHOQ">📒 文具、手帳</td><td class="" id="^`k^">粉紅、淡紫、薄荷綠、淡藍</td><td class="" id="@QY`">可愛、活潑</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8176-b21b-ead2a487cadc"><td class="" id="nHOQ">📱 手機殼</td><td class="" id="^`k^">粉色、淡紫、奶油白</td><td class="" id="@QY`">柔和、生活感</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8146-88dd-f0b510b1a42f"><td class="" id="nHOQ">🎧 3C 配件</td><td class="" id="^`k^">薄荷綠、淡藍、淡紫</td><td class="" id="@QY`">親切、年輕</td></tr><tr dir="ltr" id="3e5e5f94-5dce-81c2-b52c-faa38f18adc3"><td class="" id="nHOQ">🧸 玩偶</td><td class="" id="^`k^">淡粉、淡藍、淡紫</td><td class="" id="@QY`">可愛、療癒</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8122-97f9-e80688caed2a"><td class="" id="nHOQ">🏠 家居用品</td><td class="" id="^`k^">奶油色、淡綠、霧藍</td><td class="" id="@QY`">舒服、放鬆</td></tr><tr dir="ltr" id="3e5e5f94-5dce-814f-9aba-dc7ca5c65bb4"><td class="" id="nHOQ">🍽️ 餐具</td><td class="" id="^`k^">淡粉、奶油黃、薄荷綠</td><td class="" id="@QY`">清新、甜美</td></tr><tr dir="ltr" id="3e5e5f94-5dce-81e6-9614-cd41c75b0ae2"><td class="" id="nHOQ">👕 服飾</td><td class="" id="^`k^">淡黃、粉藍、薰衣草紫</td><td class="" id="@QY`">輕盈、柔和</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8111-a684-e28ac462363b"><td class="" id="nHOQ">🧴 美妝／保養包裝</td><td class="" id="^`k^">粉紅、淡紫、蜜桃色</td><td class="" id="@QY`">精緻、柔和</td></tr></tbody></table><h3 class="" dir="auto" id="3e5e5f94-5dce-810d-8bde-ca908d71995e">判斷方法</h3><p class="" dir="auto" id="3e5e5f94-5dce-8186-a4fb-dd04957bab97">看到一組商品時，可以問：</p><ol class="numbered-list" dir="auto" id="3e5e5f94-5dce-8127-9893-cfdcacd04c77" start="1" type="1"><li>顏色亮不亮？</li></ol><ol class="numbered-list" dir="auto" id="3e5e5f94-5dce-811e-bd12-f41aced006b9" start="2" type="1"><li>顏色刺不刺眼？</li></ol><ol class="numbered-list" dir="auto" id="3e5e5f94-5dce-817b-8f31-c17592a20b4b" start="3" type="1"><li>不同顏色的明度、飽和度是否接近？</li></ol><p class="" dir="auto" id="3e5e5f94-5dce-81a3-b4d9-e2f6375774c4">如果大多符合，就很接近馬卡龍配色。</p><hr dir="auto" id="3e5e5f94-5dce-814d-bd24-ff5565fdb8eb"/><h1 class="" dir="auto" id="3e5e5f94-5dce-81c0-b7f9-dc2bbb61996c">7. 為什麼咖啡廳與甜點常使用馬卡龍色</h1><h2 class="" dir="auto" id="3e5e5f94-5dce-812f-8ffb-dbeb8d47e020">7.1 讓人產生味覺聯想</h2><p class="" dir="auto" id="3e5e5f94-5dce-8100-9d01-feb55a324ca8">顏色會影響人對食物的第一印象。</p><p class="" dir="auto" id="3e5e5f94-5dce-818f-b105-f8e7a5409cdc">例如：</p><table class="simple-table" dir="ltr" id="3e5e5f94-5dce-8175-b780-d89bb8b9ef42"><thead class="simple-table-header"><tr dir="ltr" id="3e5e5f94-5dce-8147-8241-e3416d9d1c37"><th class="simple-table-header-color simple-table-header" id="``Jk">顏色</th><th class="simple-table-header-color simple-table-header" id="lUsj">常見味覺／食物聯想</th></tr></thead><tbody><tr dir="ltr" id="3e5e5f94-5dce-8115-85c3-dc1c464c8c50"><td class="" id="``Jk">🩷 粉紅</td><td class="" id="lUsj">草莓、櫻桃、甜味</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8144-82a9-d1e90fee7bb7"><td class="" id="``Jk">💛 淡黃</td><td class="" id="lUsj">檸檬、香草、奶油</td></tr><tr dir="ltr" id="3e5e5f94-5dce-81bf-a60f-daafbc8ab3d5"><td class="" id="``Jk">🌱 淡綠</td><td class="" id="lUsj">抹茶、薄荷、開心果</td></tr><tr dir="ltr" id="3e5e5f94-5dce-81c2-b300-f1b9b8bb4053"><td class="" id="``Jk">🩵 淡藍</td><td class="" id="lUsj">藍莓、汽水、清爽</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8103-9ba0-c8bb1627a116"><td class="" id="``Jk">🤎 咖啡色</td><td class="" id="lUsj">巧克力、咖啡、焦糖</td></tr></tbody></table><p class="" dir="auto" id="3e5e5f94-5dce-8191-a363-db67afc7ea2a">這不代表顏色真的會改變味道，而是會影響<strong>食用前的期待與視覺印象</strong>。</p><hr dir="auto" id="3e5e5f94-5dce-815f-a7c4-eaa36c8f53bd"/><h2 class="" dir="auto" id="3e5e5f94-5dce-8179-868b-e144f3d12887">7.2 很適合表現「甜」</h2><p class="" dir="auto" id="3e5e5f94-5dce-81e1-a68a-db5914619b06">馬卡龍色的：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81a7-acb9-ffb7e9f1ef7d">高明度 + 柔和 + 低～中低飽和度</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8165-b82c-e925662dab62">容易讓人聯想到：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81f4-8875-f597d691a714">甜、柔軟、可愛、精緻、輕盈</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8199-bbb4-cb21af74a097">這與蛋糕、餅乾、糖霜等甜點的產品形象很吻合。</p><hr dir="auto" id="3e5e5f94-5dce-8130-b629-e20640f74a11"/><h2 class="" dir="auto" id="3e5e5f94-5dce-81b4-9693-c725adf7b1e1">7.3 容易形成好看的照片</h2><p class="" dir="auto" id="3e5e5f94-5dce-81cf-a408-de4fe5ab3148">馬卡龍色常具有明確但柔和的色彩差異。</p><p class="" dir="auto" id="3e5e5f94-5dce-8139-8050-d6db81753b86">例如：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-8178-b0ba-e4c043bb9474">粉紅蛋糕 + 薄荷綠奶油 + 淡藍裝飾 + 紅色櫻桃</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-81d0-b494-e7401c2dae36">容易形成視覺焦點，也適合拍照與社群分享。</p><hr dir="auto" id="3e5e5f94-5dce-8146-ae4f-cea78ac8e639"/><h2 class="" dir="auto" id="3e5e5f94-5dce-8160-9d85-eaa5f2709d48">7.4 有助於品牌辨識</h2><p class="" dir="auto" id="3e5e5f94-5dce-81ac-b01b-f761a1415cf2">如果一家甜點店長期使用：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81a3-91fe-f7fa341791ad">粉紅 + 淡藍 + 薄荷綠 + 奶油白</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8167-a3c9-e0410c21fb71">消費者可能逐漸形成：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-8141-83f1-de5ffda63cb2">「那家粉嫩粉嫩的甜點店。」</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-81e0-8a32-f1e8cac47e0a">這就是色彩在品牌識別上的作用。</p><hr dir="auto" id="3e5e5f94-5dce-8191-b63f-cbebfa63d823"/><h2 class="" dir="auto" id="3e5e5f94-5dce-811d-b424-fc0bf64a6a71">7.5 範例：蛋糕圖片</h2><h3 class="" dir="auto" id="3e5e5f94-5dce-8172-96a9-c3995747fbd4">🍰 這類蛋糕算不算馬卡龍配色？</h3><p class="" dir="auto" id="3e5e5f94-5dce-8140-add4-c16c65adedac">如果蛋糕主要使用：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81ba-82d6-e8684414375f">🩷 粉紅 + 🌱 薄荷綠 + 🩵 淡藍 + 🤍 奶油白</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-81c9-a8af-e3cb2f50f7ab">通常可以視為很典型的馬卡龍配色。</p><p class="" dir="auto" id="3e5e5f94-5dce-812f-b1d6-d098a89f15af">若另外使用少量：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81c9-968e-eb31833dc5e0">🍒 高飽和紅色</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8151-8b1d-d4d177b8b924">也不會破壞整體馬卡龍感，反而可以成為<strong>強調色</strong>。</p><h3 class="" dir="auto" id="3e5e5f94-5dce-81af-a4f8-ca33ade0d41d">重點</h3><blockquote class="" dir="auto" id="3e5e5f94-5dce-81e6-9847-cd446c2ce989"><strong>馬卡龍配色不代表每一個顏色都必須低飽和。</strong><p class="" dir="auto" id="3e5e5f94-5dce-8137-a31d-f1cbb49fbba8">大面積可以使用柔和色，小面積使用較鮮豔的顏色作為視覺焦點。</p></blockquote><hr dir="auto" id="3e5e5f94-5dce-818c-b1dd-ef37f795b7c8"/><h1 class="" dir="auto" id="3e5e5f94-5dce-81c1-bd65-f5a3647996ca">8. 為什麼其他生活用品也使用馬卡龍色</h1><p class="" dir="auto" id="3e5e5f94-5dce-8127-9a78-ed1e7bc84a3b">生活用品使用馬卡龍色，主要不是因為「比較好吃」，而是因為它能傳達特定的視覺與情緒。</p><table class="simple-table" dir="ltr" id="3e5e5f94-5dce-812e-8b8d-e564e057a1cc"><thead class="simple-table-header"><tr dir="ltr" id="3e5e5f94-5dce-8139-baaf-d854ece6df03"><th class="simple-table-header-color simple-table-header" id=":Blv">目的</th><th class="simple-table-header-color simple-table-header" id="?Kte">馬卡龍色能帶來的效果</th></tr></thead><tbody><tr dir="ltr" id="3e5e5f94-5dce-81ec-b84b-cbb23807d6f3"><td class="" id=":Blv">讓產品可愛</td><td class="" id="?Kte">柔和、活潑</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8120-a36d-dc521d99d2af"><td class="" id=":Blv">增加親近感</td><td class="" id="?Kte">不像深色那麼嚴肅</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8195-9351-ee11ca9d6891"><td class="" id=":Blv">營造療癒感</td><td class="" id="?Kte">低刺激、柔和</td></tr><tr dir="ltr" id="3e5e5f94-5dce-81b3-8418-f4fdf199a3ba"><td class="" id=":Blv">降低科技感的冰冷</td><td class="" id="?Kte">讓 3C 產品更生活化</td></tr><tr dir="ltr" id="3e5e5f94-5dce-816e-af6b-d5480f72c86f"><td class="" id=":Blv">增加辨識度</td><td class="" id="?Kte">在黑白灰商品中更容易被注意</td></tr><tr dir="ltr" id="3e5e5f94-5dce-812d-bea9-e0893ee4aff1"><td class="" id=":Blv">建立品牌風格</td><td class="" id="?Kte">多種柔和色可形成系列</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8107-b1af-db7979baf927"><td class="" id=":Blv">表現年輕感</td><td class="" id="?Kte">輕盈、活潑、有趣</td></tr></tbody></table><p class="" dir="auto" id="3e5e5f94-5dce-8198-8337-d0381464fad5">例如：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-814e-bcdf-f8d7b1cde994">黑／灰／銀色 3C → 容易產生科技、專業感<p class="" dir="auto" id="3e5e5f94-5dce-8110-8a66-d7246200b4d9">粉／藍／紫／薄荷綠 3C → 容易產生親切、生活化的感覺</p></blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8158-a186-fda227b26dfb">這些是常見的<strong>視覺聯想</strong>，並不是固定規則。</p><hr dir="auto" id="3e5e5f94-5dce-818f-a1c0-c9883d30a5f9"/><h1 class="" dir="auto" id="3e5e5f94-5dce-8173-bc82-fa83c91527f1">9. 極簡風與黑白灰的流行</h1><p class="" dir="auto" id="3e5e5f94-5dce-8113-aa00-e62dc6cd6b72">近年的另一個明顯設計趨勢，是：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81af-9064-fb15d1e31235"><strong>白 + 黑 + 灰 + 銀 + 米色等中性色</strong></blockquote><p class="" dir="auto" id="3e5e5f94-5dce-819f-856f-fbaa670cb0e3">極簡風通常強調：</p><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-819a-a161-f1b6711f2827"><li style="list-style-type:disc">少顏色</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81a7-89dd-f8cc8737300b"><li style="list-style-type:disc">少裝飾</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-810a-9385-d4cb2cab46be"><li style="list-style-type:disc">留白</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8175-854b-f6d1e15fbb97"><li style="list-style-type:disc">簡潔線條</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8164-aa77-ed05ff132b73"><li style="list-style-type:disc">材質</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8198-ab4d-f745497a11e9"><li style="list-style-type:disc">光線</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81a8-ac67-fdd01df5d317"><li style="list-style-type:disc">空間比例</li></ul><p class="" dir="auto" id="3e5e5f94-5dce-817b-8d69-e29ba66ca122">因此「空白」本身也可以成為設計的一部分。</p><hr dir="auto" id="3e5e5f94-5dce-8100-bf8a-d4b8c56e0ba2"/><h2 class="" dir="auto" id="3e5e5f94-5dce-8172-b939-fc07cff396a5">為什麼中性色常被使用？</h2><h3 class="" dir="auto" id="3e5e5f94-5dce-81d0-98f8-ec350f84afb0">① 看起來乾淨</h3><p class="" dir="auto" id="3e5e5f94-5dce-81b3-be9c-ed893900a038">白、灰、黑比較不會產生大量色彩資訊。</p><h3 class="" dir="auto" id="3e5e5f94-5dce-8179-85d1-c000bec034e7">② 商品容易成為主角</h3><p class="" dir="auto" id="3e5e5f94-5dce-81e0-8de1-c4b8f6cb7609">中性色可以當背景，讓商品本身的顏色突出。</p><h3 class="" dir="auto" id="3e5e5f94-5dce-814a-ae06-ca93e494c4e2">③ 容易長期使用</h3><p class="" dir="auto" id="3e5e5f94-5dce-8135-94f0-da86cf5705e0">中性色較不容易被看出明確的流行年代，因此適合品牌長期使用。</p><h3 class="" dir="auto" id="3e5e5f94-5dce-81a1-9282-e8e10da51a7d">④ 容易建立高級、專業感</h3><p class="" dir="auto" id="3e5e5f94-5dce-81b7-ae9c-dc659bb5c1e9">黑、白、灰、金屬色常被用來傳達：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-814a-bd8d-c388effa709b">精緻、專業、現代、理性、科技</blockquote><h3 class="" dir="auto" id="3e5e5f94-5dce-8142-a463-c4f450ac6f4a">⑤ 容易建立一致的品牌視覺</h3><p class="" dir="auto" id="3e5e5f94-5dce-81e7-90b8-cbf7a8a8a59b">同一套黑白灰色系可以延伸到：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-8157-bc5d-fd0c7668fbc3">店面、包裝、網站、App、社群、產品</blockquote><hr dir="auto" id="3e5e5f94-5dce-81c8-a06b-cdff0e8073df"/><h1 class="" dir="auto" id="3e5e5f94-5dce-813d-a857-ef3547ef8844">10. 千禧年鮮豔色、極簡風與馬卡龍色的關係</h1><p class="" dir="auto" id="3e5e5f94-5dce-81d5-8447-c0d7f0cb1157">這三種風格其實不是單純的「有顏色 → 沒顏色」。</p><p class="" dir="auto" id="3e5e5f94-5dce-818a-af69-ee5ce576299e">可以粗略理解成：</p><h3 class="" dir="auto" id="3e5e5f94-5dce-814c-bc2c-f3c1f2c68d02">千禧年／Y2K</h3><blockquote class="" dir="auto" id="3e5e5f94-5dce-81be-9868-ede670269caf">🟥 🟧 🟨 🟩 🟦 🟪</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-8195-99d1-fdf5c1c72041">特色：</p><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81fd-998e-c0c76eee0d54"><li style="list-style-type:disc">高彩度</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81f3-9a97-d82d743666ca"><li style="list-style-type:disc">強烈</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-814f-8561-e5043a7b67d0"><li style="list-style-type:disc">鮮豔</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-813d-a492-d7c7f2451c24"><li style="list-style-type:disc">金屬銀</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81ba-999e-f946920a71fe"><li style="list-style-type:disc">透明材質</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-814f-a6ad-c5808f3f5984"><li style="list-style-type:disc">發光、漸層等效果</li></ul><p class="" dir="auto" id="3e5e5f94-5dce-8134-b72b-ea6bb0d3a786">當時的科技想像常常是：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-81b1-81d2-dca8cfb66467"><strong>未來 = 酷、閃亮、充滿色彩</strong></blockquote><hr dir="auto" id="3e5e5f94-5dce-81b3-ab18-f1e23d967311"/><h3 class="" dir="auto" id="3e5e5f94-5dce-81f3-9f7e-e6b304e56d42">極簡風</h3><blockquote class="" dir="auto" id="3e5e5f94-5dce-8101-adda-fbad44761a4d">⬜ 🩶 ⬛</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-816a-9e12-f49509beef34">特色：</p><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81f2-9acd-d5ca948d3af4"><li style="list-style-type:disc">中性色</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-812f-aca2-fcf4bbb75e99"><li style="list-style-type:disc">留白</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81e3-9812-eb08414c10ba"><li style="list-style-type:disc">簡潔</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81d6-a901-e58a574a094c"><li style="list-style-type:disc">俐落</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81d1-a4a8-c5ee40926c6d"><li style="list-style-type:disc">理性</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8140-abd8-d36dcf7408d9"><li style="list-style-type:disc">現代</li></ul><p class="" dir="auto" id="3e5e5f94-5dce-817f-aa17-e333207174b4">它比較強調：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-8186-adec-fc9c380d39c7"><strong>高級感與秩序可以來自「少」。</strong></blockquote><hr dir="auto" id="3e5e5f94-5dce-8147-a59e-fc9a4b69d212"/><h3 class="" dir="auto" id="3e5e5f94-5dce-81c2-80f5-e4b5f6c5572c">馬卡龍色</h3><blockquote class="" dir="auto" id="3e5e5f94-5dce-8162-9130-e2f9366c3794">🩷 🩵 💜 🌱 💛</blockquote><p class="" dir="auto" id="3e5e5f94-5dce-815d-9acc-d0150032e261">特色：</p><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-8168-a860-e307f90c2556"><li style="list-style-type:disc">有顏色</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81d4-b869-c6ca0fae50e2"><li style="list-style-type:disc">高明度</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81d6-8c2a-f3e765fe6985"><li style="list-style-type:disc">低～中低飽和度</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-811b-a637-f3e4b9b2b18e"><li style="list-style-type:disc">柔和</li></ul><ul class="bulleted-list" dir="auto" id="3e5e5f94-5dce-81fa-9366-c479b761186f"><li style="list-style-type:disc">輕盈</li></ul><p class="" dir="auto" id="3e5e5f94-5dce-816f-9023-f0d5037b5956">它可以被理解成：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-8156-8d25-f945598d4613"><strong>「我想要顏色，但不要太刺激。」</strong></blockquote><p class="" dir="auto" id="3e5e5f94-5dce-814d-afaf-d4e36c965960">因此馬卡龍色與極簡風並不完全衝突。</p><hr dir="auto" id="3e5e5f94-5dce-8171-8bb8-d38acb7fa47b"/><h1 class="" dir="auto" id="3e5e5f94-5dce-8165-99d2-e1d6ceaafafa">11. 馬卡龍色與極簡風的比較</h1><table class="simple-table" dir="ltr" id="3e5e5f94-5dce-81d5-8f3d-c446075ab6f7"><thead class="simple-table-header"><tr dir="ltr" id="3e5e5f94-5dce-8115-9a1d-f994277060fb"><th class="simple-table-header-color simple-table-header" id="qQ{L">特徵</th><th class="simple-table-header-color simple-table-header" id="TaT~">🍬 馬卡龍配色</th><th class="simple-table-header-color simple-table-header" id="}=~T">🖤🤍 極簡中性色</th></tr></thead><tbody><tr dir="ltr" id="3e5e5f94-5dce-81f7-9d17-feb46612bade"><td class="" id="qQ{L">常見顏色</td><td class="" id="TaT~">粉、淡藍、淡紫、薄荷綠、淡黃</td><td class="" id="}=~T">白、黑、灰、米、銀</td></tr><tr dir="ltr" id="3e5e5f94-5dce-814a-9fe1-d7471e4c158a"><td class="" id="qQ{L">明度</td><td class="" id="TaT~">通常高</td><td class="" id="}=~T">可高可低</td></tr><tr dir="ltr" id="3e5e5f94-5dce-812f-a3ae-f07e2336d6f8"><td class="" id="qQ{L">飽和度</td><td class="" id="TaT~">通常低～中低</td><td class="" id="}=~T">通常低</td></tr><tr dir="ltr" id="3e5e5f94-5dce-819b-932a-cecdad36a31c"><td class="" id="qQ{L">視覺感受</td><td class="" id="TaT~">柔和、甜美、活潑</td><td class="" id="}=~T">安靜、俐落、理性</td></tr><tr dir="ltr" id="3e5e5f94-5dce-81c8-9760-c189c0e27470"><td class="" id="qQ{L">視覺資訊</td><td class="" id="TaT~">顏色較多</td><td class="" id="}=~T">顏色較少</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8172-bbe8-d9787ea78906"><td class="" id="qQ{L">常見用途</td><td class="" id="TaT~">甜點、文具、生活用品、包裝</td><td class="" id="}=~T">店面、精品、科技、家居</td></tr><tr dir="ltr" id="3e5e5f94-5dce-81ad-b90b-cd76e2427db0"><td class="" id="qQ{L">容易產生的聯想</td><td class="" id="TaT~">可愛、療癒、年輕</td><td class="" id="}=~T">專業、高級、現代</td></tr><tr dir="ltr" id="3e5e5f94-5dce-8197-8f9f-f4afe714702b"><td class="" id="qQ{L">優點</td><td class="" id="TaT~">有親和力、有色彩感</td><td class="" id="}=~T">乾淨、耐看、好搭配</td></tr><tr dir="ltr" id="3e5e5f94-5dce-81a6-bd43-f2676199af52"><td class="" id="qQ{L">可能的感覺</td><td class="" id="TaT~">太多時可能顯得甜膩</td><td class="" id="}=~T">太少時可能顯得冷淡、難親近</td></tr></tbody></table><h3 class="" dir="auto" id="3e5e5f94-5dce-8164-acda-dcf59d5cec16">一個重要觀察</h3><p class="" dir="auto" id="3e5e5f94-5dce-8145-8a82-ca689f506ebd">極簡風並不代表「一定不能有顏色」。</p><p class="" dir="auto" id="3e5e5f94-5dce-810d-b361-d379cec47f81">現在常見的做法反而是：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-8156-833d-fd155cca8cff"><strong>極簡的背景 + 少量明顯的色彩</strong></blockquote><p class="" dir="auto" id="3e5e5f94-5dce-81ec-bde0-e0b69d99013f">例如：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-818b-a828-def9044690d5">🤍 白色空間 + 🩷 一張粉紅椅子<p class="" dir="auto" id="3e5e5f94-5dce-81d0-ba5d-f8827c610585">🩶 灰色店面 + 💙 一個藍色招牌</p></blockquote><p class="" dir="auto" id="3e5e5f94-5dce-81bf-992f-eb19af20587b">這樣可以同時保有：</p><blockquote class="" dir="auto" id="3e5e5f94-5dce-8107-843f-d449422b5238"><strong>乾淨 + 個性 + 親近感</strong></blockquote><hr dir="auto" id="3e5e5f94-5dce-810f-8342-f67996fb41fc"/><h1 class="" dir="auto" id="3e5e5f94-5dce-8123-9d25-dc7ce7481089">12. 圖卡區</h1><figure class="image" data-notion-image="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7334.png" dir="ltr" id="3e5e5f94-5dce-80d1-a372-fb1d174fbf42"><a href="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7334.png"><img src="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7334.png" style="width:703.982177734375px"/></a></figure><hr dir="auto" id="3e5e5f94-5dce-81ed-91eb-c60254fe2c62"/><h1 class="" dir="auto" id="3e5e5f94-5dce-81e3-838b-decb33067b1b">13. 心得區</h1><blockquote class="" dir="auto" id="3e5e5f94-5dce-8176-b765-e09a274a3bfe"><strong>我對馬卡龍配色的理解其實原本只有知道顏色淡淡的，粉粉的，但與AI來回討論之後我又想到生活中觀察到的馬卡龍配色好像多半出現在咖啡廳，尤其是網美咖啡廳，很喜歡把蛋糕做成五顏六色又有圖案的，好不好吃好像不是他的目的，只是因為顏色漂亮，可以吸引到對應的客群。我覺得馬卡龍色帶給我的感覺就是很輕鬆，很有活力，也很可愛，很多可愛的物品或是文具也很喜歡使用這種配色，不過我對於顏色在這幾年的變換感到納悶，所以又跳脫原本討論馬卡龍配色之外，又問了極簡風與色彩流行的原因，我感覺現代的顏色逐漸消失了，為了追求科技感和現代感，感覺少了顏色就少了人情味，尤其是在都市這種本來就冷漠的地方更是，這次的討論讓我對於配色的緣由和使用地有了新的突破，討論和思考是很重要的一環，有時候自己想不出來又沒人討論，和AI就是一個很好的學習方法。</strong></blockquote><hr dir="auto" id="3e5e5f94-5dce-81b5-bbcc-c4a7a9c4c2fa"/><h1 class="" dir="auto" id="3e5e5f94-5dce-81cd-ab84-f8eb895682aa">14. 一句話總結</h1><blockquote class="" dir="auto" id="3e5e5f94-5dce-817d-aae7-e76803dc319b"><strong>🍬 馬卡龍配色</strong><p class="" dir="auto" id="3e5e5f94-5dce-8124-8150-da1b782de152"><strong>馬卡龍配色是一種以高明度、低～中低飽和度的柔和色彩為主，將不同淡色和諧搭配在一起的設計風格；名稱來自馬卡龍甜點粉嫩、多彩的外觀。</strong></p><p class="" dir="auto" id="3e5e5f94-5dce-81c9-a4f1-e2fb102c4829">它之所以常出現在甜點、咖啡廳與生活用品中，是因為這種色彩容易傳達<strong>甜美、柔和、可愛、親切、療癒與年輕感</strong>。</p><p class="" dir="auto" id="3e5e5f94-5dce-818c-bb7a-ed07f49572bc">而近年的極簡黑白灰風格，則更強調<strong>乾淨、秩序、專業、現代與高級感</strong>。</p><p class="" dir="auto" id="3e5e5f94-5dce-81c9-87fd-ec7f75191c72">兩者並不是完全對立：<strong>馬卡龍色可以在極簡的框架中加入色彩與溫度，而極簡風也可以利用少量色彩增加個性。</strong></p></blockquote><h1 class="" dir="auto" id="430e5f94-5dce-8011-8043-f6399469a4e6">哥德字體（Blackletter）討論重點整理</h1><p class="" dir="auto" id="430e5f94-5dce-8051-9af1-ea484711e191"><a href="https://chatgpt.com/share/6ab518b0-8f14-83ee-b0a6-5beca2834f72?ogimg=plain">GPT對話連結</a></p><p class="" dir="auto" id="430e5f94-5dce-8018-87d8-d8670509caf5"><a href="https://chatgpt.com/share/6ab52794-6b44-83ee-9554-c84e768a13d5?ogimg=plain">字體設計對話連結</a></p><hr dir="auto" id="430e5f94-5dce-80b8-86ad-d3cc27c027b5"/><h2 class="" dir="auto" id="430e5f94-5dce-8085-91b6-d774ef7e30cd">目錄</h2><ol class="numbered-list" dir="auto" id="430e5f94-5dce-8072-8955-c179a69d4bc0" start="1" type="1"><li>哥德字體是什麼？</li></ol><ol class="numbered-list" dir="auto" id="430e5f94-5dce-8083-9a17-d14ffdbd6195" start="2" type="1"><li>設計上的核心特色</li></ol><ol class="numbered-list" dir="auto" id="430e5f94-5dce-8093-a27d-d5b65ec3f0b4" start="3" type="1"><li>名稱由來</li></ol><ol class="numbered-list" dir="auto" id="430e5f94-5dce-8036-9ed0-fe4d8c80ba5d" start="4" type="1"><li>Blackletter、Gothic、Old English 的差別</li></ol><ol class="numbered-list" dir="auto" id="430e5f94-5dce-80e9-968d-d299c6a51694" start="5" type="1"><li>生活中的應用</li></ol><ol class="numbered-list" dir="auto" id="430e5f94-5dce-80d9-be03-e727aeb6aab0" start="6" type="1"><li>品牌案例：哪些算、哪些不能直接算</li></ol><ol class="numbered-list" dir="auto" id="430e5f94-5dce-8085-be3e-f501b10ae134" start="7" type="1"><li>Chrome Hearts 設計拆解</li></ol><ol class="numbered-list" dir="auto" id="430e5f94-5dce-803d-ad62-dd148a6449a1" start="8" type="1"><li>最重要的設計觀念</li></ol><ol class="numbered-list" dir="auto" id="430e5f94-5dce-8075-81e3-e6aaf718a78d" start="9" type="1"><li>心得</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="430e5f94-5dce-802b-a301-e10571656c65" start="10" type="1"><li>圖卡放置區<hr dir="auto" id="430e5f94-5dce-8066-985d-db096955807b"/></li></ol><h1 class="" dir="auto" id="430e5f94-5dce-8048-ad79-c09007b6a3f5">1. 哥德字體是什麼？</h1><p class="" dir="auto" id="430e5f94-5dce-8086-bd22-f8f804fe7821">我們討論的「哥德字體」，主要指：</p><p class="" dir="auto" id="430e5f94-5dce-80fb-aa3b-f897d3256737"><strong>Blackletter（黑書體）</strong></p><p class="" dir="auto" id="430e5f94-5dce-8020-974d-ddb0688d81df">你提供的字母範例屬於 Blackletter 家族的視覺語言，常見於 Gothic、Old English 等稱呼之下。</p><h3 class="" dir="auto" id="430e5f94-5dce-802d-b86a-fc9315608317">一句話理解</h3><blockquote class="" dir="auto" id="430e5f94-5dce-802c-9197-f0f547e74b15"><strong>Blackletter 不只是「復古字體」，而是利用尖角、垂直結構、高黑度與粗細對比，讓文字本身成為視覺圖形。</strong></blockquote><hr dir="auto" id="430e5f94-5dce-80ce-96bd-eef306842582"/><h1 class="" dir="auto" id="430e5f94-5dce-802e-9507-dba82ea27ce6">2. 設計上的核心特色</h1><table class="simple-table" dir="ltr" id="430e5f94-5dce-802e-873c-da3ee8ec52c5"><thead class="simple-table-header"><tr dir="ltr" id="430e5f94-5dce-80d8-ac82-eb21339f0f1d"><th class="simple-table-header-color simple-table-header" id="rlfc">設計特色</th><th class="simple-table-header-color simple-table-header" id="lc}M">簡單理解</th><th class="simple-table-header-color simple-table-header" id="V]a]">產生的視覺感受</th></tr></thead><tbody><tr dir="ltr" id="430e5f94-5dce-8059-9c21-faca8774f04f"><td class="" id="rlfc"><strong>高黑度</strong></td><td class="" id="lc}M">黑色筆畫很多、白色空間較少</td><td class="" id="V]a]">厚重、強烈</td></tr><tr dir="ltr" id="430e5f94-5dce-806f-9eb9-f22535a1cb1a"><td class="" id="rlfc"><strong>垂直感</strong></td><td class="" id="lc}M">大量直立筆畫</td><td class="" id="V]a]">莊嚴、挺拔</td></tr><tr dir="ltr" id="430e5f94-5dce-8016-b6dd-de6679a25cdb"><td class="" id="rlfc"><strong>尖角</strong></td><td class="" id="lc}M">尖銳、斜切、菱形結構</td><td class="" id="V]a]">銳利、強勢</td></tr><tr dir="ltr" id="430e5f94-5dce-805d-a848-f990f6615e43"><td class="" id="rlfc"><strong>粗細對比</strong></td><td class="" id="lc}M">粗筆與細筆差距明顯</td><td class="" id="V]a]">華麗、戲劇性</td></tr><tr dir="ltr" id="430e5f94-5dce-80e1-9cd7-e356e4e6e5c6"><td class="" id="rlfc"><strong>緊密負空間</strong></td><td class="" id="lc}M">字內與字間空白較少</td><td class="" id="V]a]">密集、神秘</td></tr><tr dir="ltr" id="430e5f94-5dce-8024-8741-df416384450d"><td class="" id="rlfc"><strong>裝飾性大寫</strong></td><td class="" id="lc}M">大寫字母常具有華麗造型</td><td class="" id="V]a]">古典、正式</td></tr></tbody></table><h3 class="" dir="auto" id="430e5f94-5dce-8079-a6fb-f4511c7c116a">最重要的觀念</h3><p class="" dir="auto" id="430e5f94-5dce-804a-9027-fc73472f48af">Blackletter 的價值不只是「好不好讀」，而是：</p><blockquote class="" dir="auto" id="430e5f94-5dce-80cb-b7b8-dbc5acec77a7"><strong>把文字從單純的閱讀工具，變成畫面的一部分。</strong></blockquote><hr dir="auto" id="430e5f94-5dce-80dc-b3b9-d9f1c4fbb9a1"/><h1 class="" dir="auto" id="430e5f94-5dce-808d-8465-c3d99684eafd">3. 名稱由來</h1><h2 class="" dir="auto" id="430e5f94-5dce-80cb-a4fc-c91b915c109f">Gothic</h2><p class="" dir="auto" id="430e5f94-5dce-802d-bda2-f2c34c9dcfa2">「Gothic」不是指哥德人發明了這種字體。</p><p class="" dir="auto" id="430e5f94-5dce-80d9-8425-f0b1e876596d">文藝復興時期的義大利人崇尚古希臘、古羅馬文化，將中世紀藝術視為較「野蠻」的風格，因此以 <strong>Gothic</strong> 稱呼它。</p><p class="" dir="auto" id="430e5f94-5dce-80cc-9e1c-ddabe3204576">所以「Gothic」這個名稱最初帶有歷史上的貶義。</p><h2 class="" dir="auto" id="430e5f94-5dce-8007-a306-f7dfa448123e">Blackletter</h2><p class="" dir="auto" id="430e5f94-5dce-8086-b3d8-ed943fb47ef4">Blackletter 比較直接描述視覺特徵：</p><blockquote class="" dir="auto" id="430e5f94-5dce-80d1-88fa-ceaaef019040"><strong>Black + Letter = 黑色密度很高的文字</strong></blockquote><p class="" dir="auto" id="430e5f94-5dce-8024-bc56-c9d27dbc0358">重點不是「字一定是黑色」，而是整頁文字呈現高黑度。</p><hr dir="auto" id="430e5f94-5dce-8084-9870-c2cf03ed2ac2"/><h1 class="" dir="auto" id="430e5f94-5dce-80f5-9848-f30456433418">4. Blackletter、Gothic、Old English 的差別</h1><table class="simple-table" dir="ltr" id="430e5f94-5dce-8005-acb3-c130ff73fe0f"><thead class="simple-table-header"><tr dir="ltr" id="430e5f94-5dce-80a0-be3e-e06bfab3db0c"><th class="simple-table-header-color simple-table-header" id="lahq">名稱</th><th class="simple-table-header-color simple-table-header" id="@BR;">可以怎麼理解</th><th class="simple-table-header-color simple-table-header" id=";pMC">注意</th></tr></thead><tbody><tr dir="ltr" id="430e5f94-5dce-8002-a5b4-db1c67e7b8bc"><td class="" id="lahq"><strong>Blackletter</strong></td><td class="" id="@BR;">字體／書寫風格的大分類</td><td class="" id=";pMC">最適合當主要總稱</td></tr><tr dir="ltr" id="430e5f94-5dce-8001-bd26-eb01e55c304c"><td class="" id="lahq"><strong>Gothic</strong></td><td class="" id="@BR;">歷史與風格上的稱呼</td><td class="" id=";pMC">不等於單一字體</td></tr><tr dir="ltr" id="430e5f94-5dce-80bf-bc4c-f10552c7a227"><td class="" id="lahq"><strong>Old English</strong></td><td class="" id="@BR;">現代常見的俗稱</td><td class="" id=";pMC">歷史上其實不是 Blackletter 的完全同義詞</td></tr><tr dir="ltr" id="430e5f94-5dce-807c-995b-f6a177d95dfe"><td class="" id="lahq"><strong>Fraktur</strong></td><td class="" id="@BR;">Blackletter 的重要分支</td><td class="" id=";pMC">有自己的結構特色</td></tr><tr dir="ltr" id="430e5f94-5dce-80bb-8161-fc19be009b32"><td class="" id="lahq"><strong>Textura</strong></td><td class="" id="@BR;">較早期、密集、垂直的 Blackletter 類型</td><td class="" id=";pMC">黑度高、規整</td></tr><tr dir="ltr" id="430e5f94-5dce-80fd-b67a-eb81f123d17e"><td class="" id="lahq"><strong>Schwabacher</strong></td><td class="" id="@BR;">另一種 Blackletter 類型</td><td class="" id=";pMC">相對圓潤、活潑</td></tr><tr dir="ltr" id="430e5f94-5dce-8052-88ea-f0e379e20449"><td class="" id="lahq"><strong>Rotunda</strong></td><td class="" id="@BR;">較圓潤的 Blackletter 類型</td><td class="" id=";pMC">與尖銳型有所不同</td></tr></tbody></table><h3 class="" dir="auto" id="430e5f94-5dce-80b2-8d80-d7eb2bfdc373">最簡單記法</h3><blockquote class="" dir="auto" id="430e5f94-5dce-80ae-bf36-c46693cf82c6"><strong>Blackletter = 大分類</strong><p class="" dir="auto" id="430e5f94-5dce-808c-a4da-d6828562e079"><strong>Gothic = 歷史／風格稱呼</strong></p><p class="" dir="auto" id="430e5f94-5dce-8012-8edf-cf25bbaed0c8"><strong>Old English = 現代常見俗稱</strong></p></blockquote><hr dir="auto" id="430e5f94-5dce-80ed-bb88-f988caa1854f"/><h1 class="" dir="auto" id="430e5f94-5dce-806b-8708-c071be390436">5. 生活中的應用</h1><p class="" dir="auto" id="430e5f94-5dce-80d9-8385-df4e6f8aebac">哥德／Blackletter 視覺語言常被用來建立特定氣氛：</p><table class="simple-table" dir="ltr" id="430e5f94-5dce-8086-a1b8-c9bfeb7ae98a"><thead class="simple-table-header"><tr dir="ltr" id="430e5f94-5dce-80c5-8339-cda1e66690b6"><th class="simple-table-header-color simple-table-header" id="&gt;hMM">應用</th><th class="simple-table-header-color simple-table-header" id="Q|yq">常見效果</th></tr></thead><tbody><tr dir="ltr" id="430e5f94-5dce-805e-a57e-d87b734c7dcf"><td class="" id="&gt;hMM">啤酒、酒類</td><td class="" id="Q|yq">傳統、歷史、工藝</td></tr><tr dir="ltr" id="430e5f94-5dce-8080-98ad-daaecd8148af"><td class="" id="&gt;hMM">重金屬、音樂</td><td class="" id="Q|yq">強烈、黑暗、神秘</td></tr><tr dir="ltr" id="430e5f94-5dce-80c9-bd62-dbc86449d9d8"><td class="" id="&gt;hMM">潮流服飾</td><td class="" id="Q|yq">復古、叛逆、街頭</td></tr><tr dir="ltr" id="430e5f94-5dce-807e-893e-ed3f3f41afe5"><td class="" id="&gt;hMM">刺青</td><td class="" id="Q|yq">個人、強烈、神秘</td></tr><tr dir="ltr" id="430e5f94-5dce-8017-9ac9-f9c912551248"><td class="" id="&gt;hMM">Gothic 次文化</td><td class="" id="Q|yq">黑暗、古典、神秘</td></tr><tr dir="ltr" id="430e5f94-5dce-80bc-868f-e9d02589bb68"><td class="" id="&gt;hMM">城堡／餐廳／酒館</td><td class="" id="Q|yq">中世紀、歐洲、古堡感</td></tr><tr dir="ltr" id="430e5f94-5dce-80b2-b9d2-ce476edd007f"><td class="" id="&gt;hMM">萬聖節</td><td class="" id="Q|yq">黑暗、魔幻</td></tr><tr dir="ltr" id="430e5f94-5dce-801d-8036-e1c54819df5c"><td class="" id="&gt;hMM">奇幻／恐怖作品</td><td class="" id="Q|yq">古老、神秘、戲劇性</td></tr></tbody></table><hr dir="auto" id="430e5f94-5dce-809a-a3b9-e99cf638981c"/><h1 class="" dir="auto" id="430e5f94-5dce-80b1-bc6f-dbb60d856e5e">6. 品牌案例：哪些算、哪些不能直接算</h1><p class="" dir="auto" id="430e5f94-5dce-80c5-b618-f651c844b3a4">這部分是我們討論中特別重要的修正。</p><p class="" dir="auto" id="430e5f94-5dce-80b9-be1f-d4f11fcbbe28">一開始我們把「具有哥德氣質」的品牌和「真正使用 Blackletter」混在一起。後來重新區分成三層：</p><table class="simple-table" dir="ltr" id="430e5f94-5dce-80e0-864e-fec421680763"><thead class="simple-table-header"><tr dir="ltr" id="430e5f94-5dce-8057-90af-d060f209eff7"><th class="simple-table-header-color simple-table-header" id="]pmD">類型</th><th class="simple-table-header-color simple-table-header" id="hkhK">定義</th><th class="simple-table-header-color simple-table-header" id="qzxg">例子／說明</th></tr></thead><tbody><tr dir="ltr" id="430e5f94-5dce-805c-9c96-d4f4548af522"><td class="" id="]pmD"><strong>① 真正 Blackletter</strong></td><td class="" id="hkhK">字母本身具有 Blackletter 結構</td><td class="" id="qzxg">最接近你提供的字母範例</td></tr><tr dir="ltr" id="430e5f94-5dce-80ed-8c2f-ea1b32d719ec"><td class="" id="]pmD"><strong>② Blackletter-inspired</strong></td><td class="" id="hkhK">受到 Blackletter 影響，但重新設計</td><td class="" id="qzxg">部分音樂、潮流品牌 Logo</td></tr><tr dir="ltr" id="430e5f94-5dce-80ae-b24b-fc76e6d74cc5"><td class="" id="]pmD"><strong>③ 只是古典／復古</strong></td><td class="" id="hkhK">有歷史感，但不一定是 Blackletter</td><td class="" id="qzxg">部分啤酒、酒標、餐廳字體</td></tr></tbody></table><h3 class="" dir="auto" id="430e5f94-5dce-8049-bd7a-d9037f59c457">特別修正</h3><p class="" dir="auto" id="430e5f94-5dce-808c-bd9e-eafe211b1575"><strong>Metallica：</strong></p><p class="" dir="auto" id="430e5f94-5dce-8087-832a-e15c40384265">不能直接說「就是 Blackletter」。它更準確地說是具有尖銳、金屬、Gothic 視覺影響的自訂字標。</p><p class="" dir="auto" id="430e5f94-5dce-80de-bfa7-d9d48460012c"><strong>Paulaner：</strong></p><p class="" dir="auto" id="430e5f94-5dce-80c4-99db-cd8f5f923b81">具有傳統德國啤酒的古典視覺語言，但不能單純因為「看起來古老」就判定為 Blackletter。</p><h3 class="" dir="auto" id="430e5f94-5dce-8071-9999-f6e8695fec99">重要判斷原則</h3><blockquote class="" dir="auto" id="430e5f94-5dce-808a-919b-d50d47383fda"><strong>「看起來像」≠「字體分類上就是」。</strong></blockquote><p class="" dir="auto" id="430e5f94-5dce-80a9-9f5b-fe780a338f9e">判斷時應該看字母的實際結構，而不是只看它是否有「古老、黑暗、復古」的氣氛。</p><hr dir="auto" id="430e5f94-5dce-80e9-a917-f4a2a7026d49"/><h1 class="" dir="auto" id="430e5f94-5dce-802a-88a7-ede3d0cd61b0">7. Chrome Hearts 設計拆解</h1><p class="" dir="auto" id="430e5f94-5dce-803e-9634-e26c4ec8020f">Chrome Hearts 是我們實際拿來分析的案例。</p><h2 class="" dir="auto" id="430e5f94-5dce-80cc-af68-c1d3d36ad213">① 字體</h2><p class="" dir="auto" id="430e5f94-5dce-8024-960d-c15c344e7b46">Logo 的「Chrome Hearts」具有明顯的 Blackletter／Old English 視覺特徵：</p><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-8074-a8de-c9cb00075772"><li style="list-style-type:disc">尖角</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-80bc-9c02-e7de58f63456"><li style="list-style-type:disc">粗細對比</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-80b9-877e-e5f412d75a3a"><li style="list-style-type:disc">高黑度</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-8092-8d2d-df89ff6048d0"><li style="list-style-type:disc">強烈的裝飾性</li></ul><p class="" dir="auto" id="430e5f94-5dce-8079-9c71-fbc87909bef7">所以文字本身就具有很高的辨識度。</p><h2 class="" dir="auto" id="430e5f94-5dce-804e-b3f6-c1c9dd0c6d35">② 十字架</h2><p class="" dir="auto" id="430e5f94-5dce-8020-bb13-fa361132a0e3">Logo 中的十字架不是單純裝飾。</p><p class="" dir="auto" id="430e5f94-5dce-80d9-8d1c-d6d76b6f04d5">它與 Blackletter 的中世紀、宗教聯想互相強化：</p><blockquote class="" dir="auto" id="430e5f94-5dce-80ae-930f-f448e0d51a64"><strong>Blackletter ＋ 十字架 → 中世紀／宗教／古典文化聯想</strong></blockquote><h2 class="" dir="auto" id="430e5f94-5dce-8040-bfec-c24f7724f6ec">③ 黑白配色</h2><p class="" dir="auto" id="430e5f94-5dce-8060-b40d-c9b883076aa8">主要使用：</p><blockquote class="" dir="auto" id="430e5f94-5dce-802a-ac4b-e7443ee9d3ed"><strong>黑底＋白字＋白色圖形</strong></blockquote><p class="" dir="auto" id="430e5f94-5dce-804f-8090-fdd2fd8f8228">因此視覺注意力集中在：</p><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-806a-b07c-f9bbf433f8b1"><li style="list-style-type:disc">字形</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-807c-93ba-cf4b8d582db1"><li style="list-style-type:disc">線條</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-80f2-bc89-cd359366c470"><li style="list-style-type:disc">圖形</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-80c2-863b-ffd3fb208a92"><li style="list-style-type:disc">黑白對比</li></ul><p class="" dir="auto" id="430e5f94-5dce-80fb-aac3-f9bcb95b01a1">而不是複雜的色彩。</p><h2 class="" dir="auto" id="430e5f94-5dce-8018-be2a-e86b200196e5">④ 徽章式構圖</h2><p class="" dir="auto" id="430e5f94-5dce-8098-a949-e4cfc4f590e8">可以簡化成：</p><script crossorigin="anonymous" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" referrerpolicy="no-referrer" rel="stylesheet"/><pre class="code code-wrap" id="430e5f94-5dce-8037-afa8-e6759cfb8711"><code style="white-space:pre-wrap;word-break:break-all">       CHROME HEARTS
+      ╱             ╲
+
+          ✝  ✚  ✝</code></pre><p class="" dir="auto" id="430e5f94-5dce-80e1-88f9-d9a5445729e9">品牌名稱＋中央圖形＋左右元素，使它不像普通文字，而更像一個完整的<strong>徽章／標誌</strong>。</p><h2 class="" dir="auto" id="430e5f94-5dce-8082-9ab4-d50367670785">⑤ 為什麼辨識度高？</h2><p class="" dir="auto" id="430e5f94-5dce-8052-8aca-f303e6444fd3">它不是只靠「哥德字體」。</p><p class="" dir="auto" id="430e5f94-5dce-80a2-b667-cad792fed077">而是把：</p><blockquote class="" dir="auto" id="430e5f94-5dce-8066-b8e3-c29e93580272"><strong>Blackletter ＋ 十字架 ＋ 黑白配色 ＋ 徽章構圖</strong></blockquote><p class="" dir="auto" id="430e5f94-5dce-80f7-9598-e08b8b0e1126">組成一套完整的品牌視覺語言。</p><hr dir="auto" id="430e5f94-5dce-80df-98c5-decc9b98a53b"/><h1 class="" dir="auto" id="430e5f94-5dce-8013-9ac9-f7fe486f225c">8. 最重要的設計觀念</h1><h2 class="" dir="auto" id="430e5f94-5dce-80f2-a27b-c635543e7d3e">① Blackletter 是「氣氛工具」</h2><p class="" dir="auto" id="430e5f94-5dce-8004-8c41-ddd1818195db">它可以讓文字產生：</p><p class="" dir="auto" id="430e5f94-5dce-807f-8a4b-c8673fe73e42"><strong>古典／神秘／歷史／莊嚴／強烈</strong></p><p class="" dir="auto" id="430e5f94-5dce-8008-ae17-e31eda8586ee">等聯想。</p><p class="" dir="auto" id="430e5f94-5dce-8081-a4d4-ff87fdb3876e">但實際感受會受到：</p><blockquote class="" dir="auto" id="430e5f94-5dce-8003-86ca-d62e730f689c">配色＋圖形＋構圖＋品牌內容</blockquote><p class="" dir="auto" id="430e5f94-5dce-8056-b7c3-d6f2931b9bc7">影響。</p><hr dir="auto" id="430e5f94-5dce-80c9-b9b4-e43eef51ada9"/><h2 class="" dir="auto" id="430e5f94-5dce-8027-a99d-f3a87b38cd43">② 字體本身沒有固定的情緒</h2><p class="" dir="auto" id="430e5f94-5dce-80cb-828a-d723e265b1fd">同樣的 Blackletter：</p><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-8025-80c4-d169ef7ab1bb"><li style="list-style-type:disc">配宗教符號 → 古典、宗教</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-80ad-8e1f-fe33d41bfdf2"><li style="list-style-type:disc">配黑色 → 神秘、強烈</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-8086-b5ca-efd3daf6b99f"><li style="list-style-type:disc">配街頭服飾 → 潮流、叛逆</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-802e-976a-f5ff5ac23828"><li style="list-style-type:disc">配金屬音樂 → 黑暗、力量</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-80b5-abb8-f06f87ce780d"><li style="list-style-type:disc">配啤酒包裝 → 傳統、工藝</li></ul><p class="" dir="auto" id="430e5f94-5dce-801a-b57a-ef8c8c790e6b">所以：</p><blockquote class="" dir="auto" id="430e5f94-5dce-808d-94bc-c91040cb2af1"><strong>不是「哥德字體＝黑暗」，而是設計師利用它的歷史聯想來建立品牌氣氛。</strong></blockquote><hr dir="auto" id="430e5f94-5dce-80a0-914b-e6fc8ab1d3e0"/><h2 class="" dir="auto" id="430e5f94-5dce-80b5-bc93-cdcfb1256c03">③ 「可讀性」與「造型性」之間存在取捨</h2><p class="" dir="auto" id="430e5f94-5dce-8038-b7a2-dc54d8596ecf">Blackletter 常會把一部分注意力從：</p><p class="" dir="auto" id="430e5f94-5dce-807f-91c3-d8a62d56206f"><strong>容易閱讀</strong></p><p class="" dir="auto" id="430e5f94-5dce-8025-a198-d4c3fb127192">轉向：</p><p class="" dir="auto" id="430e5f94-5dce-803e-a539-c65042a0ab36"><strong>造型與視覺辨識度</strong></p><p class="" dir="auto" id="430e5f94-5dce-804b-81be-cd3a28cec81e">因此很適合：</p><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-80ec-9fae-f75e9d19fe9f"><li style="list-style-type:disc">Logo</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-80d1-93eb-c6e1c711d1f0"><li style="list-style-type:disc">標題</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-8068-9bff-e0872fc5f418"><li style="list-style-type:disc">海報</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-805e-af32-d6e61aff07bb"><li style="list-style-type:disc">品牌識別</li></ul><ul class="bulleted-list" dir="auto" id="430e5f94-5dce-803a-9c0e-f61780d47873"><li style="list-style-type:disc">裝飾文字</li></ul><p class="" dir="auto" id="430e5f94-5dce-8077-b80b-d0d73335a8a2">但不一定適合長篇正文。</p><hr dir="auto" id="430e5f94-5dce-800d-a25a-d59022c99774"/><h2 class="" dir="auto" id="430e5f94-5dce-80d5-b966-fe13a3266af1">④ 中文也可以做出哥德風</h2><p class="" dir="auto" id="430e5f94-5dce-80ff-9224-cd51e64de0cc">英文 Blackletter 是改造拉丁字母的骨架。</p><p class="" dir="auto" id="430e5f94-5dce-80c4-8792-fec8132f4a60">中文不能直接套用英文字母結構，而是可以改造：</p><table class="simple-table" dir="ltr" id="430e5f94-5dce-80a7-8a82-f33b500ba593"><thead class="simple-table-header"><tr dir="ltr" id="430e5f94-5dce-80f9-8953-c92487b4f1ca"><th class="simple-table-header-color simple-table-header" id="X]m[">Blackletter 特徵</th><th class="simple-table-header-color simple-table-header" id="[eQl">中文轉換方式</th></tr></thead><tbody><tr dir="ltr" id="430e5f94-5dce-80a8-84c0-f44f34f2f4c6"><td class="" id="X]m[">尖角</td><td class="" id="[eQl">筆畫末端尖化、斜切</td></tr><tr dir="ltr" id="430e5f94-5dce-801d-a49c-f5bdf0acb866"><td class="" id="X]m[">粗細對比</td><td class="" id="[eQl">增加粗細差異</td></tr><tr dir="ltr" id="430e5f94-5dce-80a3-bd09-e69127ddffc5"><td class="" id="X]m[">垂直感</td><td class="" id="[eQl">強調直立筆畫</td></tr><tr dir="ltr" id="430e5f94-5dce-804b-ba24-dd9dc1bee6e1"><td class="" id="X]m[">高黑度</td><td class="" id="[eQl">減少空白、增加重量</td></tr><tr dir="ltr" id="430e5f94-5dce-8001-b353-de0d462666b1"><td class="" id="X]m[">裝飾性</td><td class="" id="[eQl">加入少量尖角與裝飾</td></tr><tr dir="ltr" id="430e5f94-5dce-80cf-8e78-edf85597a267"><td class="" id="X]m[">緊密感</td><td class="" id="[eQl">調整字距與整體排列</td></tr></tbody></table><p class="" dir="auto" id="430e5f94-5dce-800a-82d1-f29bed1be818">最重要的是：</p><blockquote class="" dir="auto" id="430e5f94-5dce-80e7-9859-e310581c188d"><strong>先讓人看得懂中文字，再讓人感受到哥德風。</strong></blockquote><hr dir="auto" id="430e5f94-5dce-80f1-8e49-ef539ce4fcd8"/><h1 class="" dir="auto" id="430e5f94-5dce-80ac-b259-c68a730024d4">9. 心得</h1><blockquote class="" dir="auto" id="430e5f94-5dce-80f7-98cc-f55c803b088c">近幾次使用GPT發現蠻多新的功能，可以連結CANVA跟生成次數增加以及思考模式（因為我是免費版用戶），不用過多的形容詞去形容我想生成的圖片，而是用淺顯易懂的文字會讓AI更好去理解我們的需求，而且做修正也要盡量說明清楚，不然會有生成錯誤的風險，尤其是免費版用戶更是需要省次數，我稍微查過關於哥德字體的運用，不過中文似乎很少會使用帶有裝飾和尖銳的字體，而且哥德字體多半給人一種莊嚴而神聖的歐洲中世紀感，所以我將代表可愛的馬卡龍配色加到尖銳的哥德文字裡，看起來既有設計感又不失原本的尖銳，也請AI在遇到特殊詞彙時，能有相對應的裝飾和風格配在文字裡，對於使用AI感覺變得更順手，也查到蠻多特別的，關於字體的由來。</blockquote><hr dir="auto" id="430e5f94-5dce-8057-aad7-f2aab888db8b"/><h1 class="" dir="auto" id="430e5f94-5dce-80ab-b95a-d049f01ca03d">10. 圖卡放置區</h1><h3 class="" dir="auto" id="430e5f94-5dce-8062-a7eb-e6ad1870436d">圖卡 01｜哥德字體核心特色</h3><figure class="image" data-notion-image="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7352.png" dir="ltr" id="430e5f94-5dce-8021-a1ee-c9e1f1480058"><a href="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7352.png"><img src="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7352.png" style="width:703.982177734375px"/></a></figure><hr dir="auto" id="430e5f94-5dce-80b9-b400-d1b5c2621a5d"/><h3 class="" dir="auto" id="430e5f94-5dce-8014-9c02-fa9b11612627">圖卡 02｜Blackletter／Gothic／Old English 差異</h3><figure class="image" data-notion-image="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7351.png" dir="ltr" id="430e5f94-5dce-8041-b2fd-c69d50135d2c"><a href="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7351.png"><img src="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7351.png" style="width:703.982177734375px"/></a></figure><hr dir="auto" id="430e5f94-5dce-80ba-a527-d35d9fa1768e"/><hr dir="auto" id="430e5f94-5dce-80e8-a031-f625a2a7edbc"/><h3 class="" dir="auto" id="430e5f94-5dce-8040-bbfb-f743f1692c83">圖卡 03｜Chrome Hearts 設計拆解</h3><figure class="image" data-notion-image="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7350.png" dir="ltr" id="430e5f94-5dce-80a8-b17f-f77e0a7ad502"><a href="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7350.png"><img src="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7350.png" style="width:703.9910888671875px"/></a></figure><hr dir="auto" id="430e5f94-5dce-80a0-836e-e8d68ce4e6cb"/><h3 class="" dir="auto" id="430e5f94-5dce-8077-bf5e-f5fd034a68bc">圖卡 04｜其他圖卡</h3><p class="" dir="auto" id="430e5f94-5dce-8090-8c3a-fc9fa3ebeaf7">兩張圖片分別為：比較不同風格的哥德字體在中文的差異，請AI以完全哥德風製作惡魔字樣。</p><figure class="image" data-notion-image="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7349.png" dir="ltr" id="430e5f94-5dce-808b-b2bc-e49b6604b830"><a href="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7349.png"><img src="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7349.png" style="width:703.9910888671875px"/></a></figure><hr dir="auto" id="430e5f94-5dce-80ed-9d58-d5b69c78bb77"/><figure class="image" data-notion-image="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7348.png" dir="ltr" id="430e5f94-5dce-80f3-8ea2-de337d82e7e3"><a href="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7348.png"><img src="%E9%A6%AC%E5%8D%A1%E9%BE%8D%E9%85%8D%E8%89%B2%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86/7348.png" style="width:703.9910888671875px"/></a></figure><h1 class="" dir="auto" id="430e5f94-5dce-809b-a7f4-c475e1baa619"><mark class="highlight-default" data-notion-highlight="default">最後濃縮成一句話</mark></h1><blockquote class="" dir="auto" id="430e5f94-5dce-80c0-9765-fbcb76669ae9"><strong>哥德字體（Blackletter）最大的特色，是利用高黑度、垂直結構、尖角、粗細對比與裝飾性，把「文字」變成具有歷史感與個性的「視覺圖形」。</strong></blockquote><p class="" dir="auto" id="430e5f94-5dce-8015-97c5-c49c7b924c6c">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
